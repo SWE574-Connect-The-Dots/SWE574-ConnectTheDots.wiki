@@ -5,10 +5,10 @@ Welcome to the SWE574-ConnectTheDots wiki!
 
 ## 📄 Design
 
-[DesignDecisions](DesignDecisions)
+[Design Decisions](DesignDecisions)
 
-[RequirementsSpecification](RequirementsSpecification)
+[Requirements Specification](RequirementsSpecification)
 
 [Mockup](Mockup)
 
-[UserStories](UserStories)
+[User Stories](UserStories)
