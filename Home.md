@@ -1,5 +1,7 @@
 Welcome to the SWE574-ConnectTheDots wiki!
 
+✅ [Tasks Board](https://github.com/orgs/SWE574-Connect-The-Dots/projects/1/views/1)
+
 ## 📄 Design
 
 [Design Decisions](DesignDecisions)
