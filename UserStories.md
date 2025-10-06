@@ -62,6 +62,8 @@ Ayşe is delighted! She can understand the historical connections without seeing
 - Responds to both touch and keyboard input
 - Clear audio feedback for actions
 
+The flow chart for the Text-to-Speech (TTS) functionality
+<img width="1129" height="1215" alt="mermaid-diagram-2025-10-05-115912" src="https://github.com/user-attachments/assets/10c5135f-3de2-4039-9a89-757f8e8f23ab" />
 
 
 # 2 - Color Blind Accessibility User Story
@@ -124,3 +126,7 @@ Jennifer can finally see the graph structure clearly and contribute to her team'
 - Updates all visual elements: nodes, edges, UI components, tags
 - High contrast ratios meet WCAG AA standards
 - Works on both web and Android platforms
+
+The flow chart for the proposed color blind mode
+<img alt="mermaid-diagram-2025-10-05-115720" src="https://github.com/user-attachments/assets/ac030ace-69b2-41da-8ba7-8a7712abf9f0" />
+
