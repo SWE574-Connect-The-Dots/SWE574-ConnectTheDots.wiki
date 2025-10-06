@@ -10,11 +10,11 @@ feature -> feature implementation workspace
 
 ## Naming Convention
 
-feature/#2-feature-description
+feature/2-feature-description
 
-bugfix/#3-bug-description
+bugfix/3-bug-description
 
-refactor/#3-refactor-description
+refactor/3-refactor-description
 
 ## Commit Convention
 
