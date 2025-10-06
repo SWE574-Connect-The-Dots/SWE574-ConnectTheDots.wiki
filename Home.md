@@ -2,7 +2,11 @@ Welcome to the SWE574-ConnectTheDots wiki!
 
 ✅ [Task Board](https://github.com/orgs/SWE574-Connect-The-Dots/projects/1/views/1)
 
-## 📄 Design
+## 📄 Documentation
+
+[Labeling Guidelines](LabelingGuidelines)
+
+## 🖌️ Design
 
 [Design Decisions](DesignDecisions)
 
