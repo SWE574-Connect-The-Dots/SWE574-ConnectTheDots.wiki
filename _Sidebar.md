@@ -2,7 +2,9 @@
 ### **:house:** HOME
 ### **🎠** Project
 * [Requirements Specification Document](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Requirements-Specification-Document) 
-### **:page_facing_up:** Research
+### **:page_facing_up:** Documentation
+* [Labeling Guidelines](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/LabelingGuidelines)
+### **🖌️** Design
 ### **:memo:** Meeting Notes SWE574
 * **Team Meetings**
   * [Meeting Notes #1](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Meeting-Notes-%231-(27.09.2025))
