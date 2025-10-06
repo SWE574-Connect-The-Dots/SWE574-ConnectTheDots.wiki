@@ -61,3 +61,66 @@ Ayşe is delighted! She can understand the historical connections without seeing
 - Compatible with Android accessibility features
 - Responds to both touch and keyboard input
 - Clear audio feedback for actions
+
+
+
+# 2 - Color Blind Accessibility User Story
+
+## User Persona: Jennifer Martinez
+
+**Age:** 28
+
+**Profession:** UX Designer
+
+**Location:** Los Angeles, California
+
+**Condition:** Deuteranomaly (red-green color blindness in moderate level)
+
+**Tech Experience:** Expert, works with design tools daily, advocates for accessibility
+
+Goals: Want to join discussions and contribute to graphs that interests her
+
+**Background Story:**
+
+Jennifer is a UX designer at a tech startup in LA. She was diagnosed with deuteranomaly as a child. Throughout her career, she's encountered countless interfaces that rely solely on color to convey information such as red/green status indicators, color-coded categories, and graphs that are impossible for her to read. This has made her passionate about accessible design.
+
+When she starts using Connect The Dots, she's immediately concerned when she sees the default color scheme uses variants that isn’t distinguishable by color blind people to indicate different types of nodes and connections. She knows from experience that she'll struggle to distinguish between important elements if the platform relies on these colors.
+
+---
+
+## User Story: Jennifer Enables Color Blind Mode
+
+**As** Jennifer, a UX designer with red-green color blindness
+
+**I want to** enable a color blind friendly theme from the settings
+
+**So that** I can easily distinguish between nodes, edges, and UI elements without confusion
+
+### Jennifer's Journey
+
+Jennifer creates an account and joins a space called "Design System Trends in 2025". She immediately notices that node categories are not easy to distinguish.
+
+The problem? Most of the colors look almost identical to her, a muddy brownish color. This is frustrating because understanding component hierarchy is crucial for her work.
+
+She finds "Color Blind Theme" with a simple toggle switch. She turns it on, and instantly the entire interface updates to a color scheme she can distinguish clearly.
+
+The system saves her preference automatically and persists across sessions.
+
+Jennifer can finally see the graph structure clearly and contribute to her team's knowledge base without constantly asking colleagues "What color is this?"
+
+### Acceptance Criteria
+
+**Settings Toggle:**
+
+- Web page has "Color Blind Theme" toggle switch
+- Toggle can be turned on/off with single click/tap
+- Preference is saved to user profile automatically
+- Persists across sessions
+
+**Theme Changes:**
+
+- Color scheme applies immediately when enabled
+- Uses colors easily distinguishable for color blind users (avoids red/green combinations)
+- Updates all visual elements: nodes, edges, UI components, tags
+- High contrast ratios meet WCAG AA standards
+- Works on both web and Android platforms
