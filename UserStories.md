@@ -127,6 +127,6 @@ Jennifer can finally see the graph structure clearly and contribute to her team'
 - High contrast ratios meet WCAG AA standards
 - Works on both web and Android platforms
 
-The flow chart for the proposed color blind mode
-<img alt="mermaid-diagram-2025-10-05-115720" src="https://github.com/user-attachments/assets/ac030ace-69b2-41da-8ba7-8a7712abf9f0" />
+The flow chart for the proposed color blind functionality
+<img width="853" height="1311" alt="mermaid-diagram-2025-10-05-115720" src="https://github.com/user-attachments/assets/b86c2441-ab14-46b8-918d-e506f424f7a7" />
 
