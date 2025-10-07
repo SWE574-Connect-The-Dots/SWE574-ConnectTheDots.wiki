@@ -1,9 +1,11 @@
 ![boun](https://github.com/user-attachments/assets/d1411d04-f55d-4a82-a8b6-0ed6dff8b694)
 ### **:house:** HOME
 ### **🎠** Project
-* [Requirements Specification Document](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Requirements-Specification-Document) 
+
 ### **:page_facing_up:** Documentation
 * [Labeling Guidelines](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/LabelingGuidelines)
+* [Requirements Specification Document](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/RequirementsSpecification) 
+
 ### **🖌️** Design
 ### **:memo:** Meeting Notes SWE574
 * **Team Meetings**
