@@ -16,7 +16,7 @@ Welcome to the SWE574-ConnectTheDots wiki!
 
 [User Stories](UserStories)
 
-[Color Palettes & Visual Elements](ColorPalettesVisualElements)
+[Color Palettes & Visual Elements (Will be edited, not finalized)](ColorPalettesVisualElements)
 
 
 ## 💻 Development
