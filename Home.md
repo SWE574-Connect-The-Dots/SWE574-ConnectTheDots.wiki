@@ -4,21 +4,28 @@ Welcome to the SWE574-ConnectTheDots wiki!
 
 ## 📄 Documentation
 
-[Labeling Guidelines](LabelingGuidelines)
+* [Labeling Guidelines](LabelingGuidelines)
+* [Requirements Specification Document](RequirementsSpecification) 
 
 ## 🖌️ Design
 
-[Design Decisions](DesignDecisions)
-
-[Requirements Specification](RequirementsSpecification)
-
-[Mockup](Mockup)
-
-[User Stories](UserStories)
-
-[Color Palettes & Visual Elements (Will be edited, not finalized)](ColorPalettesVisualElements)
-
+* [Design Decisions](DesignDecisions)
+* [Requirements Specification](RequirementsSpecification)
+* [Mockup](Mockup)
+* [User Stories](UserStories)
+* [Color Palettes & Visual Elements (Will be edited, not finalized)](ColorPalettesVisualElements)
 
 ## 💻 Development
 
-[Development Workflow](DevelopmentWorkflow)
+* [Development Workflow](DevelopmentWorkflow)
+
+## **:memo:** Meeting Notes
+* **Team Meetings**
+  * [Meeting Notes #1](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Meeting-Notes-%231-(27.09.2025))
+  * [Meeting Notes #2](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Meeting-Notes-%232-29.09.2025)
+  * [Meeting Notes #3](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Meeting-Notes-%233-04.10.2025)
+
+* **Customer Meetings**
+
+### **:page_facing_up:** User Stories
+ * [Text-to-Speech (TTS) User Stories](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/UserStories)
