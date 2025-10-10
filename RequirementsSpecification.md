@@ -1,120 +1,181 @@
-## Purpose
+## **Software Requirements Specification: Connect The Dots**
+
+### **Purpose**
 
 The purpose of this document is to present a detailed description of the “Connect The Dots” project. This document will explain the purpose, scope, boundaries, and features of the system. It contains the answers to questions such as what the system will do, how the system should react to external stimuli, and under which constraints the system should operate. This document is intended for both the stakeholders and developers of the system.
 
-## Scope of The Project
+### **Scope of The Project**
 
 The aim of this project is to provide an environment for users to study, research, gain, and share knowledge in a collaborative manner. Users will be able to create, contribute, and have discussions on any topic they are interested in. This project will provide data visualization of related discussion items in a connected manner.
 
-## Glossary
-* **Regular User:** A standard user who can create and participate in collaboration spaces.
-* **Moderator User:** A more privileged user who can modify, or remove inappropriate content.
-* **Admin User:** A privileged user with the ability to manage spaces, discussions, and user-generated content.
-* **Space:** A collaborative environment where users can add nodes, create discussions, and interact.
-* **Graph Visualization:** A visual representation of nodes and edges within a collaboration space.
-* **Discussion:** A threaded conversation within a space where users can post, reply, and vote.
-* **Node:** A graphical element in a space representing a concept, idea, or piece of information.
-* **Edge:** A connection between two nodes, representing relationships in the graphical visualization.
-* **Tag:** Keywords assigned to spaces for categorization and searchability.
-* **Search:** A functionality allowing users to find spaces by title/tags and other users by username.
-* **Report:** A functionality allowing users to flag inappropriate content for moderators to check.
-* **Wikidata:** An external structured knowledge base integrated as a data source for the system.
+### **Glossary**
 
-## <a name="1-Functional-Requirements"></a> 1. Functional Requirements
+- **Regular User**: A standard user who can create and participate in collaboration spaces.
+- **Moderator User**: A privileged user who can modify or remove inappropriate content within a specific, assigned space.
+- **Admin User**: A privileged user with the ability to manage spaces, discussions, and user-generated content across the entire system.
+- **Space**: A collaborative environment where users can add nodes, create discussions, and interact.
+- **Graph Visualization**: A visual representation of nodes and edges within a collaboration space.
+- **Discussion**: A threaded conversation within a space where users can post, reply, and vote.
+- **Node**: A graphical element in a space representing a concept, idea, or piece of information.
+- **Edge**: A connection between two nodes, representing relationships in the graphical visualization.
+- **Tag**: Keywords assigned to spaces for categorization and searchability.
+- **Search**: A functionality allowing users to find spaces by title/tags and other users by username.
+- **Report**: A functionality allowing users to flag inappropriate content for moderators to check.
+- **Wikidata**: An external structured knowledge base integrated as a data source for the system.
 
-### <a name="1-1-Registration And Login"></a> 1.1. Registration And Login
-* **1.1.1.** Users shall be able to register to the system with an unique e-mail, unique username, password, age and profession information.
-* **1.1.2.** Users shall be over 18 years old.
-* **1.1.3.** Users shall be able to login using their e-mail and password.
+---
 
-### <a name="1-2-Authorization"></a> 1.2. Authorization
-* **1.2.1.** There shall be three types of users in the system; admins, moderators and regular users.
-* **1.2.2.** An admin shall be able to do everything a regular user can.
-* **1.2.3.** An admin shall be able to delete any irrelevant, inappropriate or incorrect content throughout the app. Also, an admin shall be able to remove users from the system.
-* **1.2.4.** A moderator shall be able to archive nodes, spaces, user comments throughout the system.
-* **1.2.5.** An admin shall be able to re-include archived content to the system.
-* **1.2.6.** An admin shall be able to manage users' role from profile page.
-* **1.2.7.** The system shall provide a back-office dashboard for admins and moderators for content management.
+### **1. Functional Requirements**
 
-### <a name="1-3-Collaboration Spaces"></a> 1.3. Collaboration Spaces
-* **1.3.1.** A user shall be able to create spaces by providing title, description and tags.
-* **1.3.2.** A user shall be able to join spaces as collaborator.
-* **1.3.5.** A user shall be able to reply to discussions in a joined space.
-* **1.3.6.** A space shall have a title, graphical visualization and discussion.
-* **1.3.7.** A space should have tags to make it easier for users to categorize, search and find spaces in an easier manner.
-* **1.3.8.** The system shall store discussions with version history.
-* **1.3.9.** Users shall be able to view the recent activity in a space. This activity shall list recently added content, recent discussions, recently joined collaborators by chronological order.
-* **1.3.10.** The system shall display number of votes in space content.
-* **1.3.11.** The user shall be able to report spaces, nodes and user comments for inappropriate content.
+### **1.1. Registration And Login**
 
-### <a name="1-4-Graph Presentation"></a> 1.4. Graph Presentation
-* **1.4.1.** The system shall layout the graphical visualization of a space which shows relation between contents of the space by nodes and edges.
-* **1.4.2.** Users shall be able to add new nodes by connecting them to existing nodes in a space.
-* **1.4.3.** The system shall show bi-directional connection between two nodes as an edge.
-* **1.4.4.** The system shall show relation property of an edge on the graph representation.
-* **1.4.5.** A user shall be able to add, delete or modify nodes in a joined space.
-* **1.4.6.** A user shall be able to add or remove connection between nodes in a joined space.
-* **1.4.7.** The system shall support mobile display in a user friendly and accessible way.
+- 1.1.1. Users shall be able to register to the system with a unique e-mail, unique username, and password.
+- 1.1.2. As part of the registration, users shall be required to provide their profession/work title and their current location.
+- 1.1.3. The system shall capture location data in a structured GeoLocation format (e.g., latitude, longitude, or standardized place name).
+- 1.1.4. The system shall require users to confirm they are over 18 years old via a mandatory checkbox.
+- 1.1.5. Users shall be able to log in using their e-mail and password.
 
-### <a name="1-5-In-Space Search"></a> 1.5. In-Space Search
-* **1.5.1.** A user shall be able to search in spaces by title, description and tags.
-* **1.5.2.** The system shall apply similarity search among nodes and edges of that space according to user input.
-* **1.5.3.** A user shall be able to navigate to a node or edge result using in-space search result.
+### **1.2. Authorization**
 
-### <a name="1-6-In-App Search"></a> 1.6. In-App Search
-* **1.6.1.** A user shall be able to search for spaces, nodes, edges and profile by text or keyword.
-* **1.6.2.** The system shall find related content using similarity search.
-* **1.6.3.** The system shall display search result according to matching type of content(space, node etc).
-* **1.6.4.** A user shall be able to navigate to a profile from search results.
-* **1.6.5.** A user shall be able to navigate to a space from search results.
+- 1.2.1. There shall be three types of user roles in the system: System Admin, Moderator, and Regular User.
+- 1.2.2. A Regular User is a standard user who can create spaces, join spaces, and contribute content.
+- 1.2.3. A Moderator is a role assigned on a per-space basis. A user can be a Moderator in one space and a Regular User in another.
+- 1.2.4. A Moderator shall have all the privileges of a Regular User within their assigned space, plus the ability to archive nodes, discussions, and comments within that space.
+- 1.2.5. A System Admin shall have universal privileges across the entire system, including all abilities of a Regular User and a Moderator in any space.
+- 1.2.6. The creator of a space (the "Space Owner") shall be able to assign or revoke the Moderator role to any other collaborator within that space.
+- 1.2.7. When a Moderator or Space Owner archives content, the system shall require them to provide a brief justification for the action.
+- 1.2.8. A System Admin shall be able to archive any content (spaces, nodes, comments) or remove users from the system. This action will function as a "soft delete," making the content invisible to users but restorable from the back-office.
+- 1.2.9. A System Admin shall be able to restore previously archived content, making it visible within the system again.
+- 1.2.10. A System Admin shall be able to manage any user's role (e.g., promote a user to be another System Admin) from the back-office.
+- 1.2.11. The system shall provide a back-office dashboard for Admins to manage users, roles, and review archived or reported content.
 
-### <a name="1-7-Browsing"></a> 1.7. Browsing
-* **1.7.1.** A user shall be able to browse new spaces.
-* **1.7.2.** A user shall be able to browse trending spaces.
+### **1.3. Collaboration Spaces**
 
-### <a name="1-8-User Profile"></a> 1.8. User Profile
-* **1.8.1.** The system shall not expose users’ real name or any sensitive information.
-* **1.8.2.** The system shall show users’ information related to the application such as username, age and profession.
-* **1.8.3.** The system shall list users’ spaces, collaborations, activities on profile screen.
-* **1.8.4.** A user shall be able to view other users' profile page.
-* **1.8.5.** A user shall be able to edit their profile information.
+- 1.3.1. A user shall be able to create spaces by providing a title, description, and tags.
+- 1.3.2. A user shall be able to join existing spaces as a collaborator.
+- 1.3.3. Within the discussion area of a space, a collaborator shall be able to propose merging their space with another similar space.
+- 1.3.4. When two spaces are merged, the discussion threads from both spaces shall be combined and displayed in a single, chronologically sorted thread.
+- 1.3.5. A user shall be able to reply to discussions in a joined space.
+- 1.3.6. A space shall have a title, graphical visualization, and discussion area.
+- 1.3.7. A space shall have tags to make it easier for users to categorize, search, and find spaces.
+- 1.3.8. The system shall store discussions with version history.
+- 1.3.9. The system shall display an In-Space Activity Stream within each space, listing key events relevant to that space in reverse chronological order.
+- 1.3.10. The In-Space Activity Stream shall log, at a minimum, the following event types:
+    - A new collaborator joining the space.
+    - A new node being added.
+    - A new edge (connection) being created.
+    - A new discussion comment being posted.
+    - A space being formed from a merge, naming the source spaces.
+- 1.3.11. The system shall display the number of votes on space content.
+- 1.3.12. The user shall be able to report spaces, nodes, and user comments for inappropriate content.
 
-### <a name="1-9-Discussion"></a> 1.9. Discussion
-* **1.9.1.** The system shall display discussion of a space in format of activity stream.
-* **1.9.2.** Users shall be able to add comments to discussion in a joined space.
-* **1.9.3.** A user shall be able to vote up or down on discussions in a joined space.
+### **1.4. Graph Presentation**
 
-## <a name="2-Non-functional Requirements"></a> 2. Non-functional Requirements
+- 1.4.1. The system shall lay out the graphical visualization of a space which shows the relation between contents of the space by nodes and edges.
+- 1.4.2. Users shall be able to add new nodes by connecting them to existing nodes in a space.
+- 1.4.3. The system shall show a bi-directional connection between two nodes as an edge.
+- 1.4.4. The system shall show the relation property of an edge on the graph representation.
+- 1.4.5. A user shall be able to add, delete, or modify nodes in a joined space.
+- 1.4.6. A user shall be able to add or remove a connection between nodes in a joined space.
 
-### <a name="2-1-Performance"></a> 2.1. Performance
-* **2.1.1.** The system should have a responsive UI to support using the project on mobile devices.
-* **2.1.2.** The system shall have smooth and accessible UI/UX.
+### **1.5. In-Space Search**
 
-### <a name="2-2-Reliability"></a> 2.2. Reliability
-* **2.2.1.** The system shall ensure 99.9% uptime.
+- 1.5.1. A user shall be able to search in spaces by title, description, and tags.
+- 1.5.2. The system shall apply a similarity search among nodes and edges of that space according to user input.
+- 1.5.3. A user shall be able to navigate to a node or edge result using the in-space search result.
 
-### <a name="2-3-Security"></a> 2.3. Security
-* **2.3.1.** The collected sensitive data shall be encrypted and then saved in database.
-* **2.3.2.** The system shall use HTTPS as communication protocol.
+### **1.6. In-App Search**
 
-### <a name="2-4-Accessibility"></a> 2.4. Accessibility
-* **2.4.1.** The system shall have English as main language.
-* **2.4.2.** The system shall have localization for different languages.
-* **2.4.3.** The system shall provide activity stream in compliance of W3C standards.
-* **2.4.4.** The system shall present content in a format that is accessible and easily distinguishable for users with color vision deficiency.
-* **2.4.5.** The system shall allow users to customize font and content size to enhance readability and usability.
-* **2.4.6.** The system shall support voice-based search through speech-to-text input.
-* **2.4.7.** The system shall include audible feedback functionality that reads on-screen content aloud, enabling users with visual impairments interact with the interface through audio output.
+- 1.6.1. A user shall be able to search for spaces, nodes, edges, and profiles by text or keyword.
+- 1.6.2. The system shall find related content using a similarity search.
+- 1.6.3. The system shall display search results according to the matching type of content (space, node, etc.).
+- 1.6.4. A user shall be able to navigate to a profile from search results.
+- 1.6.5. A user shall be able to navigate to a space from search results.
 
-## <a name="3-System Architecture"></a> 3. System Architecture
+### **1.7. Browsing**
 
-### <a name="3-1-Architecture"></a> 3.1. Architecture
-* **3.1.1.** The system shall be available as a web & Android application.
-* **3.1.2.** The system shall have backend with Django Python or Spring Boot Java.
-* **3.1.3.** The system shall use a relational database Postgre SQL to store data such as user, space and discussions.
-* **3.1.4.** The system shall have two different deployment environments, one for development & testing and one for production.
-* **3.1.5.** The system shall be deployed on AWS EC2 Instance.
-* **3.1.6.** The system for Android client shall be distributed as APK through Firebase App Distribution.
+- 1.7.1. A user shall be able to browse new spaces.
+- 1.7.2. A user shall be able to browse trending spaces.
 
-### <a name="3-2-Integration"></a> 3.2. Integration
-* **3.2.1.**  The system shall utilize Wikidata as data source.
+### **1.8. User Profile**
+
+- 1.8.1. The system shall not expose users’ sensitive information, such as their email address, on their public profile.
+- 1.8.2. The system shall show users’ application-related information such as username, age, profession, and location.
+- 1.8.3. The system shall list a user's created spaces, collaborations, and activities on their profile screen.
+- 1.8.4. A user shall be able to view other users' profile pages.
+- 1.8.5. A user shall be able to edit their own profile information.
+
+### **1.9. Discussion**
+
+- 1.9.1. The system shall display the discussion of a space in the format of an activity stream.
+- 1.9.2. Users shall be able to add comments to a discussion in a joined space.
+- 1.9.3. A user shall be able to vote up or down on discussions in a joined space.
+
+### **1.10. Analytics**
+
+- 1.10.1. The system shall provide a space-level analytics dashboard visible to the space owner and moderators.
+- 1.10.2. The space-level dashboard shall display key metrics, including collaborator activity, number of new nodes and discussions over time, and content engagement (votes, replies).
+- 1.10.3. The system shall provide a system-level analytics dashboard visible only to System Admins.
+- 1.10.4. The system-level dashboard shall display platform-wide metrics, including new user registration rates, total number of active spaces, and overall user activity trends.
+
+### **1.11. User Reputation**
+
+- 1.11.1. The system shall identify and display a "Top Contributor" label on the profiles of users who demonstrate high levels of positive engagement within a space (e.g., frequent valuable contributions, receiving upvotes, participating in discussions).
+- 1.11.2. A full user scoring and reputation system is planned for a future release and is not included in the initial version of the project.
+
+### **1.12. Main Activity Stream**
+
+- 1.12.1. The system shall display a Main Activity Stream on the application's home page.
+- 1.12.2. This stream shall aggregate and display significant public events from across the entire platform to encourage discovery.
+- 1.12.3. The Main Activity Stream shall show events such as:
+    - The creation of a new public space.
+    - A space that is rapidly gaining collaborators or content ("trending").
+    - Highly-voted discussions or significant nodes from public spaces.
+- 1.12.4. The stream shall not be cluttered with minor events (e.g., individual comments, minor node edits) unless they meet a significance threshold (like numerous upvotes).
+- 1.12.5. Each item listed in the Main Activity Stream shall be a direct link that allows the user to navigate to the corresponding space or content.
+
+---
+
+### **2. Non-functional Requirements**
+
+### **2.1. Performance**
+
+- 2.1.1. The system should have a responsive UI to support using the project on mobile devices.
+- 2.1.2. Page load times for typical spaces shall be under 3 seconds.
+
+### **2.2. Reliability**
+
+- 2.2.1. The system shall ensure 99.9% uptime.
+
+### **2.3. Security**
+
+- 2.3.1. All user passwords shall be securely hashed using a modern algorithm (e.g., bcrypt).
+- 2.3.2. All personally identifiable information (PII), such as user emails, shall be encrypted at rest.
+- 2.3.3. The system shall use HTTPS for all client-server communication.
+
+### **2.4. Accessibility**
+
+- 2.4.1. The system shall have English as the main language.
+- 2.4.2. The system shall have localization for different languages.
+- 2.4.3. The system shall provide an activity stream in compliance with W3C standards.
+- 2.4.4. The system shall present content in a format that is accessible and easily distinguishable for users with color vision deficiency.
+- 2.4.5. The system shall allow users to customize font and content size to enhance readability and usability.
+- 2.4.6. The system shall support speech-to-text input for core content creation, including adding new nodes, creating connections (edges) between nodes, and posting comments in discussions.
+- 2.4.7. The system shall include audible feedback functionality that reads on-screen content aloud, enabling users with visual impairments to interact with the interface through audio output.
+
+---
+
+### **3. System Architecture**
+
+### **3.1. Architecture**
+
+- 3.1.1. The system shall be available as a web & Android application.
+- 3.1.2. The system shall have a backend with Django Python or Spring Boot Java.
+- 3.1.3. The system shall use a relational database, PostgreSQL, to store data such as users, spaces, and discussions.
+- 3.1.4. The system shall have two different deployment environments: one for development & testing and one for production.
+- 3.1.5. The system shall be deployed on an AWS EC2 Instance.
+- 3.1.6. The system for the Android client shall be distributed as an APK through Firebase App Distribution.
+
+### **3.2. Integration**
+
+- 3.2.1. The system shall utilize Wikidata as a data source.
