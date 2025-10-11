@@ -7,6 +7,7 @@ Welcome to the SWE574-ConnectTheDots wiki!
 
 * [Labeling Guidelines](LabelingGuidelines)
 * [Requirements Specification Document](RequirementsSpecification) 
+* [Plan](Plan)
 
 ## 🖌️ Design
 
