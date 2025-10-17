@@ -49,6 +49,8 @@ The aim of this project is to provide an environment for users to study, researc
 - 1.2.9. A System Admin shall be able to restore previously archived content, making it visible within the system again.
 - 1.2.10. A System Admin shall be able to manage any user's role (e.g., promote a user to be another System Admin) from the back-office.
 - 1.2.11. The system shall provide a back-office dashboard for Admins to manage users, roles, and review archived or reported content.
+- 1.2.11. The system shall allow administrators to view comprehensive application analytics data, including user activity, content trends, and performance metrics, while moderators shall only be able to view analytics specific to the spaces they moderate.
+
 
 ### **1.3. Collaboration Spaces**
 
