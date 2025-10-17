@@ -21,6 +21,7 @@ The aim of this project is to provide an environment for users to study, researc
 - **Tag**: Keywords assigned to spaces for categorization and searchability.
 - **Search**: A functionality allowing users to find spaces by title/tags and other users by username.
 - **Report**: A functionality allowing users to flag inappropriate content for moderators to check.
+- **Analytics**: A functionality collects and visualizes application data to provide insights for admins and moderators.
 - **Wikidata**: An external structured knowledge base integrated as a data source for the system.
 
 ---
