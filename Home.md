@@ -14,6 +14,7 @@ Welcome to the SWE574-ConnectTheDots wiki!
 * [Design Decisions](DesignDecisions)
 * [Requirements Specification](RequirementsSpecification)
 * [Mockup](Mockup)
+* [UML Diagrams](UMLDiagrams)
 * [User Stories](UserStories)
 * [Color Palettes & Visual Elements](ColorPalettesVisualElements)
 
