@@ -15,6 +15,8 @@
 ### Space Details Page
 <img width="225" height="738" alt="image" src="https://github.com/user-attachments/assets/80e0fdcd-a61a-40b7-bc63-ed9c67f78a11" />
 <img width="640" height="562" alt="image" src="https://github.com/user-attachments/assets/92915a67-8602-433f-b7e0-ef70088d56db" />
+<img width="1142" height="730" alt="image" src="https://github.com/user-attachments/assets/7a45ee12-4453-4003-a4df-26b7410ea8f9" />
+<img width="1071" height="642" alt="image" src="https://github.com/user-attachments/assets/5881cd85-87b8-4c18-b5ca-823d3e43238f" />
 
 
 
