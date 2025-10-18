@@ -14,5 +14,16 @@
 ## Add Discussion Comment
 <img width="274" height="532" alt="add-comment-activity-diagram" src="https://github.com/user-attachments/assets/40eea929-91b6-48f5-b441-79f2f56f84ce" />
 
+## Sequence Diagrams
+
+### Register User
+<img width="1036" height="649" alt="SequenceDiagram_Register" src="https://github.com/user-attachments/assets/1a2587bd-554e-44e0-95a4-77fb0f7e15e0" />
+
+### Login User
+<img width="871" height="559" alt="SequenceDiagram_Login" src="https://github.com/user-attachments/assets/e449efec-6e40-47d2-b535-05a2aa9817ac" />
+
+### Add Node to Space
+<img width="1433" height="962" alt="SequenceDiagram_AddNode" src="https://github.com/user-attachments/assets/44809931-84d5-4fde-b911-e89ca9b59709" />
+
 
 
