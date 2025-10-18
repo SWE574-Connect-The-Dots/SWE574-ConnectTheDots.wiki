@@ -11,4 +11,8 @@
 ## Report Space, User profile, and Discussion Comment
 <img width="679" height="826" alt="activity diagrams" src="https://github.com/user-attachments/assets/25d03978-4bc6-4e70-83cd-977c49767ade" />
 
+## Add Discussion Comment
+<img width="274" height="532" alt="add-comment-activity-diagram" src="https://github.com/user-attachments/assets/40eea929-91b6-48f5-b441-79f2f56f84ce" />
+
+
 
