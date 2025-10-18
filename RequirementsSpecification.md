@@ -43,8 +43,8 @@ The aim of this project is to provide an environment for users to study, researc
 - 1.2.3. A Moderator is a role assigned on a per-space basis. A user can be a Moderator in one space and a Regular User in another.
 - 1.2.4. A Moderator shall have all the privileges of a Regular User within their assigned space, plus the ability to archive nodes, discussions, and comments within that space.
 - 1.2.5. A System Admin shall have universal privileges across the entire system, including all abilities of a Regular User and a Moderator in any space.
-- 1.2.6. The creator of a space (the "Space Owner") shall be able to assign or revoke the Moderator role to any other collaborator within that space.
-- 1.2.7. When a Moderator or Space Owner archives content, the system shall require them to provide a brief justification for the action.
+- 1.2.6. The creator of a space will be automatically assigned as Moderator by the system and shall be able to assign or revoke the Moderator role to any other collaborator within that space.
+- 1.2.7. When a Moderator archives content, the system shall require them to provide a brief justification for the action.
 - 1.2.8. A System Admin shall be able to archive any content (spaces, nodes, comments) or remove users from the system. This action will function as a "soft delete," making the content invisible to users but restorable from the back-office.
 - 1.2.9. A System Admin shall be able to restore previously archived content, making it visible within the system again.
 - 1.2.10. A System Admin shall be able to manage any user's role (e.g., promote a user to be another System Admin) from the back-office.
@@ -116,7 +116,7 @@ The aim of this project is to provide an environment for users to study, researc
 
 ### **1.10. Analytics**
 
-- 1.10.1. The system shall provide a space-level analytics dashboard visible to the space owner and moderators.
+- 1.10.1. The system shall provide a space-level analytics dashboard visible to the moderators.
 - 1.10.2. The space-level dashboard shall display key metrics, including collaborator activity, number of new nodes and discussions over time, and content engagement (votes, replies).
 - 1.10.3. The system shall provide a system-level analytics dashboard visible only to System Admins.
 - 1.10.4. The system-level dashboard shall display platform-wide metrics, including new user registration rates, total number of active spaces, and overall user activity trends.
