@@ -7,4 +7,4 @@ Back Office Initial Designs
 
 Reporting
 
-<img width="1106" height="698" alt="Screenshot 2025-10-19 at 19 19 35" src="https://github.com/user-attachments/assets/78229ba2-a4b7-46ae-b843-2242abe9eb1c" />
+<img  alt="Screenshot 2025-10-19 at 19 19 35" src="https://github.com/user-attachments/assets/78229ba2-a4b7-46ae-b843-2242abe9eb1c" />
