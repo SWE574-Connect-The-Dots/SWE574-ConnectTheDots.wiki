@@ -22,8 +22,9 @@
 ### Login User
 <img width="871" height="559" alt="SequenceDiagram_Login" src="https://github.com/user-attachments/assets/e449efec-6e40-47d2-b535-05a2aa9817ac" />
 
+### Create Space
+<img width="658" height="707" alt="create-space-sequence drawio" src="https://github.com/user-attachments/assets/60342bc8-25fb-4920-a453-a45da976ca6d" />
+
 ### Add Node to Space
 <img width="1433" height="962" alt="SequenceDiagram_AddNode" src="https://github.com/user-attachments/assets/44809931-84d5-4fde-b911-e89ca9b59709" />
-
-
 
