@@ -13,3 +13,9 @@ Reporting a space and a discussion comment
 
 Reporting a Node
 <img alt="Screenshot 2025-10-19 at 19 32 36" src="https://github.com/user-attachments/assets/65040b33-77f9-4e69-94f7-ba2bfe69162f" />
+
+Activity Stream
+
+<img alt="Screenshot 2025-10-19 at 20 13 49" src="https://github.com/user-attachments/assets/e01a25a6-0e5c-424d-bc7a-c53132d35433" />
+
+
