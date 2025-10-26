@@ -34,6 +34,7 @@ Welcome to the SWE574-ConnectTheDots wiki!
   * [Meeting Notes #7](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Meeting-Notes-%237-16.10.2025)
   * [Meeting Notes #8](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Meeting-Notes-%238-18.10.2025)
   * [Meeting Notes #9](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Meeting-Notes-%239-19.10.2025)
+  * [Meeting Notes #10](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Meeting-Notes-%2310-25.10.2025)
 
 * **Customer Meetings**
 
