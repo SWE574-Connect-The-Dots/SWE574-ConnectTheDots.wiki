@@ -1,7 +1,7 @@
 <h2>Meeting Details</h2>
 <pre><code>Date: 27.10.2025
 Time: 19:00-21:00
-Location: Slack
+Location: Classroom
 </code></pre>
 <h2>Attendees</h2>
 <ol>
