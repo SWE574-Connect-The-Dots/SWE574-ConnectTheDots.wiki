@@ -27,8 +27,9 @@ Location: Slack
 >- micro credit, the process is societal; if the user does not pay back, it affects the overall users
 >- There are good stories in this subject
 >- who are those people, why do they do that...
+>- Unexpected heroes and their stories can be another good story example for your system
 
-<li>analytics alanındaki graph kısmına günlük haftalık aylık seçenek eklenebilir</li>
+<li></li>
 
 
 </ol>
