@@ -19,3 +19,7 @@ Activity Stream
 <img alt="Screenshot 2025-10-19 at 20 13 49" src="https://github.com/user-attachments/assets/e01a25a6-0e5c-424d-bc7a-c53132d35433" />
 
 
+Space Specific Analytics Screen
+
+<img alt="Screenshot 2025-10-27 at 19 42 30" src="https://github.com/user-attachments/assets/b1b621f9-dffb-4567-b33b-c750550b0769" />
+
