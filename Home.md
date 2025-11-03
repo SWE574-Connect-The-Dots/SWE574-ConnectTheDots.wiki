@@ -9,6 +9,7 @@ Welcome to the SWE574-ConnectTheDots wiki!
 * [Requirements Specification Document](RequirementsSpecification) 
 * [Plan](Plan)
 * [Research on Color Blindness and Accessibility in Web and Mobile Apps](ColorBlindnessResearch)
+* [AS2 Compatible Response Format](AS2)
 
 ## 🖌️ Design
 
