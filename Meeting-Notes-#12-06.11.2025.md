@@ -28,6 +28,8 @@ Location: Classroom
 >- Implement soft delete for spaces, users, nodes and hard delete for discussions; frontend, backoffice, and mobile will support archive views and restore functionality; archived content becomes read-only (no voting).
 >- Add report endpoints for all entity types; prevent duplicate user reports; show report counts; backoffice will manage reported content with dismiss/delete actions on both web and mobile.
 
+<h2>Actions List</h2>
+
 Done | Item | Responsible | Due date
 -- | -- | -- | --
   | Display reports list at back office using reports endpoint | Gamze | 09.11.2025
