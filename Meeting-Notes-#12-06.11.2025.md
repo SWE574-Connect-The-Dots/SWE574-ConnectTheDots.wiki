@@ -28,6 +28,9 @@ Location: Classroom
 >- Implement soft delete for spaces, users, nodes and hard delete for discussions; frontend, backoffice, and mobile will support archive views and restore functionality; archived content becomes read-only (no voting).
 >- Add report endpoints for all entity types; prevent duplicate user reports; show report counts; backoffice will manage reported content with dismiss/delete actions on both web and mobile.
 
+<li>Notification</li>
+
+>- A notification framework might be designed to replace or complement the homepage activity stream. Users will receive notifications when their nodes are updated, when new nodes are added to spaces they contribute to, when their discussions are upvoted or downvoted, and when any of their created content or their profile is archived or deleted.
 <h2>Actions List</h2>
 
 Done | Item | Responsible | Due date
