@@ -23,7 +23,7 @@ Location: Classroom
 
 <li>Backoffice&Archive</li>
 
->- Frontend and backend will be fully aligned with new role-based actions (archive, restore, report, analytics visibility).>- There are good stories in this subject.
+>- Frontend and backend will be fully aligned with new role-based actions (archive, restore, report, analytics visibility).
 >- Grafana will be integrated; backend will provide SQL-based metrics; frontend/backoffice will display time-based graphs for users, spaces, nodes, and per-space activity (collaborators, nodes, comments).
 >- Implement soft delete for spaces, users, nodes and hard delete for discussions; frontend, backoffice, and mobile will support archive views and restore functionality; archived content becomes read-only (no voting).
 >- Add report endpoints for all entity types; prevent duplicate user reports; show report counts; backoffice will manage reported content with dismiss/delete actions on both web and mobile.
