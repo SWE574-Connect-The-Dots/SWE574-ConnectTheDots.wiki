@@ -101,7 +101,7 @@
     *   *Dialogue:* "You can see the 'rival of' relationship clearly defined here."
 *   **Action:** **Report** node -> "Spam".
 *   **Discussion:** Open Discussion tab.
-    *   *Alex's Comment:* "Raphael and Michelangelo worked in the Vatican at the same time (1508). Who managed the construction?"
+    *   *Howl's Comment:* "Raphael and Michelangelo worked in the Vatican at the same time (1508). Who managed the construction?"
     *   *Sophie's Action:* Upvote & Reply: "It was Donato Bramante. Let's verify he's missing."
 
 ### 3. Collaborative Building (Web - Live Adds 4 Nodes)
