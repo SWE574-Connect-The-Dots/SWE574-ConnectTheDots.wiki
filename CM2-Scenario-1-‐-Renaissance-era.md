@@ -2,9 +2,9 @@
 *A narrative-driven demonstration of ConnectTheDots*
 
 ## 🎭 The Cast (User Personas)
-1.  **Sophie (Presenter/Admin):** The expert historian and space moderator. (Uses Web & Backoffice)
-2.  **Alex (Collaborator):** An enthusiastic student asking questions via comments. (Uses Web)
-3.  **Sam (Traveler):** A user currently visiting Rome. (Uses Mobile)
+1.  **Sophie (Presenter/Admin):** The expert historian and space moderator. (Uses Web & Backoffice) username: sophie, password: 12345
+2.  **Howl (Collaborator):** An enthusiastic student asking questions via comments. (Uses Web) username: howl, password: 12345
+3.  **Sam (Traveler):** A user currently visiting Rome. (Uses Mobile) username: travel_sam, password: 12345
 
 ---
 
