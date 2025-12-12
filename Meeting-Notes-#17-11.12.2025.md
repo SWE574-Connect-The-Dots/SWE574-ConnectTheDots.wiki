@@ -26,8 +26,8 @@ Done | Item | Responsible | Due date
   | Presentation for new graph db and search | Yasemin | 13.12.2025
   | Group properties on mobile | Esra | 13.12.2025
   | Display collaborators by contribution in space details on web | Gamze | 13.12.2025
-  | Highlight nodes for common instance types & quick filter by instance types on web | Gamze | 13.12.2025
-  | Enhance UX for space graph | Yusuf | 13.12.2025
+  | Highlight nodes for common instance types & quick filter by instance types on web | Yusuf | 13.12.2025
+  | Enhance UX for space graph | Gamze | 13.12.2025
   | Admin dashboard improvements for user management | Yusuf | 13.12.2025
   | Activity stream items should be clickable and navigate to related content | Batuhan | 13.12.2025
 
