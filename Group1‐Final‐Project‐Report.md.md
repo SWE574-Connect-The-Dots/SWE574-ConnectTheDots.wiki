@@ -26,7 +26,10 @@ Deployment: 13.60.88.202:3000
 * [List of Deliverables](#list-of-deliverables)
 * [Application Videos](#application-videos)
 * [Demo User Information](#demo-user-information)
-* [Project Overview](#project-overview)
+* [Project Overview](#project-overview-executive-summary)
+    * [Target according to SRS](#target-according-to-srs)
+    * [What is actually delivered](#what-is-actually-delivered)
+    * [Missing/partial items according to SRS](#missingpartial-items-according-to-srs)
 * [Software Requirements Specifications](#software-requirements-specifications)
 * [Status of the Project](#status-of-the-project)
 * [Dockerization Status](#dockerization-status)
@@ -124,6 +127,7 @@ Deployment: 13.60.88.202:3000
             * [Viewing Activity Stream](#viewing-activity-stream)
 * [Test Results](#test-results)
 
+
 ---
 
 # Honor Codes
@@ -145,12 +149,26 @@ A declaration that all work in the project you submit is performed by yourself..
 
 ---
 
-# Project Overview
-An executive summary of what was to be built...
+# Project Overview (Executive Summary)
+## Target according to SRS
+- Users work together in Spaces to create node-edge knowledge graphs and enrich content/property with Wikidata. Managed by Admin / Space-based Moderator / User roles. It was a web + Android platform that offered reporting + archiving/restoring, activity streams, map exploration, analytics panels, and AI and Space summarization.
 
+## What is actually delivered
+- Backend (Django): Registration/login (JWT), profile fields (profession + location), Space create/join/leave, discussion + upvote/downvote, report system (case management + reason code), archive/restore (soft delete), ActivityStreams compatible activity feed, Wikidata property extraction/processing.
+Graph & search: Adding node/edge in Space (via Wikidata), node/edge properties, type/grouping infrastructure. Advanced graph-search based on Neo4j (node/edge/property filters + depth).
+- Web (React): Graph visualization, full-screen, instance-type filtering in SpaceDetails. Showing Spaces on the map with MapView (geocoding + grouping nearby locations). BackOffice screens (Users/Reports/Archive/Analytics), also Space analytics screen (in-space metrics/leaderboard approach).
+- AI summarization: Compatible with SRS, markdown summary + node/edge/collaborator/discussion numbers returning endpoint and UI triggering with Gemini.
+- Android (Kotlin/Compose): Login/Register, Space list/detail, node list/detail, adding node (Wikidata search + property selection), edge details, activity stream and profile screens.
+
+## Missing/partial items according to SRS:
+- Space merge (merge suggestion + thread merge) and STT/TTS were not implemented.
+- “Similarity search” (embedding/cosine etc.) is not applied, searches are mostly text/ID/filter based.
+- On the non-functional requirements side, requirements such as PII encryption-at-rest, HTTPS enforcement, font size customization are not clearly delivered.
+- Overall result: The project captured SRS's "core product" vision on the web in a powerful way (graph + Wikidata + moderation + map + AI summary). 
+- Android, on the other hand, covers fundamental usage flows. The biggest gaps are in merge/similarity-search and some non-functional requirements items.
 ---
 
-# Software Requirements Spesifications
+# Software Requirements Specifications
 
 ---
 
