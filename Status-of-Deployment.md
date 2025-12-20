@@ -4,9 +4,13 @@ Local: `http://0.0.0.0:3000/`
 
 Test Server: `16.171.44.79:3000`
 
+Test Server Grafana: `16.171.44.79:3001`
+
 Production Server: `13.60.88.202:3000`
 
-Neo4j Server: `13.60.235.0:7474`
+Production Server Grafana: `13.60.88.202:3001`
+
+Neo4j Server: `13.60.235.0:7474` -> Connected to the Production Server PostgreSQL
 
 ## Deployment Architecture
 
@@ -33,12 +37,12 @@ This project contains 3 different deployment configurations based on the deploym
 - Neo4j at localhost:7474
 
 1. Staging/Development Server 
-- Deployed to AWS EC2 (IP: 16.171.44.79)
+- Deployed to AWS EC2 (IP: 16.171.44.79:3000)
 - Automated deployment triggered on push to develop branch
 - Same port configuration as dev environment
 
 1. Production Server
-- Deployed to AWS EC2 (IP:13.60.88.202)
+- Deployed to AWS EC2 (IP:13.60.88.202:3000)
 - Automated deployment triggered on push to main branch
 - Uses Neo4j from AWS EC2 (IP:13.60.235.0:7474)
 
