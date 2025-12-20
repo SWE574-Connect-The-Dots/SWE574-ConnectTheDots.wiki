@@ -753,4 +753,42 @@ Grafana:
 curl http://localhost:3001/api/health
 ```
 
+# 13. Maintenance & Updates
+# 13.1  Backup Procedures
 
+Database Backup
+```
+# PostgreSQL backup
+docker exec <db-container> pg_dump -U <username> <dbname> > backup_$(date +%Y%m%d).sql
+
+# Restore from backup
+docker exec -i <db-container> psql -U <username> <dbname> < backup.sql
+```
+Volume Backup
+
+```
+# Backup Docker volumes
+docker run --rm -v postgres_data:/data -v $(pwd):/backup \
+  alpine tar czf /backup/postgres_backup.tar.gz /data
+```
+
+# 13.2 Update Procedures
+
+```
+# Backend
+cd backend
+pip install --upgrade -r requirements.txt
+
+# Frontend
+cd frontend
+npm update
+```
+# 13.3 Update Docker Images
+
+```
+# Pull latest base images
+docker compose pull
+
+# Rebuild containers
+docker compose up -d --build
+```
