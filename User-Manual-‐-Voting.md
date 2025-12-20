@@ -8,7 +8,7 @@
 
 1.3 Locate the discussion comment you want to upvote.
 
-1.4 Click the upvote button (👍) or "Up" button next to the discussion.
+1.4 Click the upvote button (👍) button next to the discussion.
 
 1.5 The upvote count will increase by 1.
 
@@ -28,7 +28,7 @@
 
 2.3 Locate the discussion comment you want to downvote.
 
-3.4 Click the downvote button (👎) or "Down" button next to the discussion.
+3.4 Click the downvote button (👎) button next to the discussion.
 
 3.5 The downvote count will increase by 1.
 
