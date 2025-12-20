@@ -24,15 +24,15 @@ Each activity entry shows:
 
 ## 1. Viewing the Activity Stream
 
-1.1 Log in to your Connect-The-Dots account.
+1.1. Log in to your Connect-The-Dots account.
 
-1.2 Navigate to the home page or click any space.
+1.2. Navigate to the home page or click any space.
 
-1.3 Locate the Activity Stream section (right side of the home page and space details page).
+1.3. Locate the Activity Stream section (right side of the home page and space details page).
 
-1.4 Recent activities are displayed in chronological order (newest first).
+1.4. Recent activities are displayed in chronological order (newest first).
 
-1.5 Click refresh button to refresh the activity stream.
+1.5. Click refresh button to refresh the activity stream.
 
 ### Permissions:
 
