@@ -185,7 +185,7 @@ docker ps
 # - grafana (port 3001)
 ```
 
-# Step 5: Access Applications
+Step 5: Access Applications
 
 ```
 Web Frontend: http://localhost:3000
@@ -217,4 +217,50 @@ Step 3: Build and Run
 
 # Run tests
 ./gradlew :app:testProductionDebugUnitTest
+```
+# 6. System Configuration
+## 6.1 Database Configuration
+
+Postgresql Settings
+```
+# backend/backend/settings.py
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.getenv('POSTGRES_DB'),
+        'USER': os.getenv('POSTGRES_USER'),
+        'PASSWORD': os.getenv('POSTGRES_PASSWORD'),
+        'HOST': os.getenv('POSTGRES_HOST'),
+        'PORT': os.getenv('POSTGRES_PORT', 5432),
+    }
+}
+```
+Neo4j Configuration
+
+```
+NEO4J_URI = os.getenv('NEO4J_URI', 'bolt://neo4j:7687')
+NEO4J_USER = os.getenv('NEO4J_USER', 'neo4j')
+NEO4J_PASSWORD = os.getenv('NEO4J_PASSWORD')
+```
+
+CORS Configuration
+
+```
+CORS_ALLOW_ALL_ORIGINS = True  # Development only
+
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:3000",
+    "http://54.163.77.79:3000",
+    "http://16.171.44.79:3000",
+]
+```
+Grafana Setup
+
+```
+# Run setup scripts
+cd infra
+python3 setup_grafana_dashboard_user.py
+python3 setup_grafana_dashboard_space.py
+python3 setup_grafana_dashboard_node.py
+python3 setup_grafana_cards_analytics.py
 ```
