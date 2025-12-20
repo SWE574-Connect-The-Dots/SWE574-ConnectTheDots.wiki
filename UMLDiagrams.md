@@ -14,6 +14,15 @@
 ## Add Discussion Comment
 <img width="274" height="532" alt="add-comment-activity-diagram" src="https://github.com/user-attachments/assets/40eea929-91b6-48f5-b441-79f2f56f84ce" />
 
+## Add Node & Property
+<img width="475" height="1446" alt="CTD-ActivityDiagram-AddNodeAndProperty" src="https://github.com/user-attachments/assets/dc484cf2-fa09-4681-ae6d-d99887bece44" />
+
+## Archive Content
+<img width="1666" height="1069" alt="CTD-ActivityDiagram-Archive" src="https://github.com/user-attachments/assets/492d6507-bec2-48a6-bc68-54e737bedff1" />
+
+## Restore Content
+<img width="1536" height="1535" alt="CTD-ActivityDiagram-Restore" src="https://github.com/user-attachments/assets/35ad1020-111e-487e-a413-6e8c2dff6c48" />
+
 ## Sequence Diagrams
 
 ### Register User
