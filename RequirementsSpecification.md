@@ -96,7 +96,7 @@ The aim of this project is to provide an environment for users to study, researc
 - 1.5.2. The system shall apply a similarity search among nodes and edges of that space according to user input.
 - 1.5.3. A user shall be able to navigate to a node or edge result using the in-space search result.
 - 1.5.4. The system shall provide advanced search functionality within spaces that allows users to construct complex queries using node properties, edge properties and specifying relation level between queries.
-- 1.5.6. The system shall display advanced search results in a graph layout which highlights the path between results and a list of results including nodes, edges and properties.
+- 1.5.5. The system shall display advanced search results in a graph layout which highlights the path between results and a list of results including nodes, edges and properties.
 
 ### **1.6. In-App Search**
 
