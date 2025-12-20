@@ -92,7 +92,7 @@
 | Verify status | Status changed to Dismissed | - |
 | Verify flags | report_count reset, is_reported false | Passed |
 
-### Test Case 9:
+### Test Case 9: Archiving a Report as Admin
 
 | Step | Expected Behavior | Result |
 |------|-------------------|--------|
@@ -104,6 +104,8 @@
 | Confirm archive | Reports archived | - |
 | Click the "Archive" button from the left menu| Archived items listed | - |
 | Verifiy archived item is visible in the list| Archived item is in the archive list | Passed |
+
+
 
 
 
