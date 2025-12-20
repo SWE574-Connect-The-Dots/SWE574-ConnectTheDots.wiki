@@ -267,7 +267,7 @@ I contributed to the Requirements Specification with some modifications, particu
 
 ---
 
-### DevelopmentWorkflow Page
+### Development Workflow Page
 - **Wiki Page:** [DevelopmentWorkflow](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/DevelopmentWorkflow)
 
 I contributed to the development workflow documentation, helping establish and document our team's development practices. This included guidelines for branching strategies, PR processes and how we coordinate between frontend and backend development.
