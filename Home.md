@@ -66,6 +66,8 @@ Welcome to the SWE574-ConnectTheDots wiki!
 
 [Status of Deployment](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Status-of-Deployment)
 
+[Status of Project](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Status-of-Project-Features)
+
 [Dockerization Status](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Dockerization-Status)
 
 [User Manual - Login & Register & Logout](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/User-Manual-%E2%80%90-Login-&-Register-&-Logout)
