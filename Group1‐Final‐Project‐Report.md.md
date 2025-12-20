@@ -1895,6 +1895,90 @@ The modal shows:
     - This action permanently removes the connection between the two nodes and cannot be undone
     - After deletion, the modal closes and the graph refreshes
 
+# Space Functionalities
+
+### **Creating a Space**
+
+1. Log in to your Connect-The-Dots account.
+2. Click the **Create Space** button located in the header.
+3. Fill in the required space information:
+    - Space title
+    - Description explaining the scope and purpose of the space
+    - Location (optional, selectable via map or dropdown)
+    - Tags to categorize the space
+4. Review the entered details to ensure accuracy.
+5. Click **Create Space** to finalize the process.
+6. You will be redirected to the newly created space page, where you can begin adding nodes, relationships, and discussions.
+
+---
+
+### **Deleting a Space**
+
+1. Navigate to the space you own or manage.
+2. Click the **Space Actions** button in the space header.
+3. Select **Delete Space** from the dropdown menu.
+4. A confirmation dialog will appear to prevent accidental deletion.
+5. Confirm the deletion action.
+6. The space will be permanently removed from the system and will no longer be accessible to users.
+
+### **Using AI Summarize**
+
+1. Open the space you want to explore.
+2. Click the **Summarize** button located in the space header.
+3. The system will collect information from the space, including:
+    - Nodes
+    - Relationships (edges)
+    - Discussion comments
+    - User contributions
+4. While the summary is being generated, a loading indicator will be displayed.
+5. Once completed, the AI-generated summary will appear in a modal window.
+6. The summary presents:
+    - High-level statistics about the space
+    - An overview of the main topics and structure
+    - Key entities and their relationships
+    - Notable insights derived from the graph and discussions
+7. Review the summary to quickly understand the space context.
+8. Close the modal to return to the space view without affecting any data.
+
+---
+
+### **Filtering the Space Graph**
+
+1. Open a space and scroll to the **Space Graph** section.
+2. Locate the **Filter by Type** panel on the left side of the graph.
+3. The panel displays all available *instance of* types present in the graph, such as:
+    - Human
+    - Work
+    - City
+    - Building
+4. Each type shows a checkbox and a count indicating how many nodes of that type exist in the graph.
+5. Select a checkbox to display only the nodes that belong to the chosen type.
+6. Deselect a checkbox to hide nodes of that type from the graph.
+7. Use **Select All** to display all instance types or **Deselect All** to clear the graph view.
+8. The graph updates immediately to reflect the selected filters, allowing focused exploration of specific entity types.
+9. The color legend below the filter panel helps users visually distinguish node types in the graph.
+10. Filtering does not modify the underlying data and can be adjusted at any time during exploration.
+
+If you want, next we can:
+
+- add the **Advanced Graph Search** manual,
+- explain **graph fullscreen mode**, or
+- do a **final consistency sweep** across all user manual sections before submission.
+
+---
+
+### **Interacting with the Space Graph**
+
+1. Open a space and scroll to the **Space Graph** section.
+2. To view the graph in a larger view, click the **Fullscreen** button located at the top-right corner of the graph area.
+3. The graph will expand to fullscreen mode, allowing users to focus entirely on nodes and connections.
+4. Click and drag individual nodes to reposition them and better inspect their relationships.
+5. Dragging nodes updates edge positions in real time, helping users explore dense or overlapping connections.
+6. Use the **arrow controls** located next to the graph to expand the graph container horizontally.
+7. Expanding the graph allocates more screen space to the visualization, improving readability for large or complex graphs.
+8. Zoom controls allow users to zoom in and out for detailed or high-level exploration.
+9. All interactions are visual-only and do not affect the underlying data or graph structure.
+
 # Reporting (User Type 1 - Regular User) 
 
 You can report the followings :
@@ -3016,6 +3100,105 @@ Step | Instructions | Expected | Result | Notes
 | 7 | Click "Exit Fullscreen" button | Fullscreen exits and should return to regular view | Pass ✅ | - |
 | 8 | Press Escape key | Fullscreen exits | Pass ✅ | - |
 | 10 | Verify no data is lost in fullscreen | All nodes/edges should remain | Pass ✅ | - |
+
+### Test Scenarios for Space operations
+
+<h2>1. Creating a Space should create the space and redirect the user to the space details page</h2>
+
+STEP | EXPECTED BEHAVIOR | RESULT
+-- | -- | --
+Open the application | Feed page is displayed | –
+Log in with a valid account | User is logged in and header shows user menu | –
+Click the Create Space button in the header | Create Space form/modal is displayed | –
+Fill in the required fields (title, description, tags and location if applicable) | Form accepts inputs and required fields are validated | –
+Click the Create Space button | Space is created successfully | –
+Observe the page after creation | User is redirected to the newly created space’s details page | –
+Verify the space appears in lists | Space appears in Feed/My Spaces | Passed
+
+<h2>2. Creating a Space with missing required fields should show validation errors and block submission</h2>
+
+STEP | EXPECTED BEHAVIOR | RESULT
+-- | -- | --
+Open the Create Space form | Create Space form is displayed | –
+Leave a required field empty (title) | Field remains empty | –
+Click Create Space button | Submission is blocked | –
+Observe validation message | Fill out the field message is displayed for the missing fields | –
+Fill the missing required fields | Error message disappears | –
+Click Create Space again | Space creation proceeds successfully | Passed
+
+<h2>3. Deleting a Space should remove it from the application and space lists</h2>
+
+STEP | EXPECTED BEHAVIOR | RESULT
+-- | -- | --
+Log in with the space owner account | User is logged in | –
+Open the space details page for a space owned by the user | Space details page is displayed | –
+Open Space Actions dropdown | Dropdown menu is displayed | –
+Click Delete Space | Confirmation dialog is displayed | –
+Confirm deletion (click Delete) | Space is deleted successfully | –
+Observe the page after deletion | User is redirected to Feed page | –
+Search for the deleted space in Feed/My Spaces | Space is no longer visible in listings | Passed
+
+<h2>4. Deleting a Space should require confirmation and cancel should keep the space unchanged</h2>
+
+STEP | EXPECTED BEHAVIOR | RESULT
+-- | -- | --
+Log in with the space owner account | User is logged in | –
+Open a space details page owned by the user | Space details page is displayed | –
+Open Space Actions dropdown and click Delete Space | Confirmation dialog is displayed | –
+Click Cancel the dialog | Dialog closes | –
+Verify the space still exists | User remains on the same space page and the space is unchanged | Passed
+
+<h2>5. AI Summary should generate and display a formatted summary for a space</h2>
+
+STEP | EXPECTED BEHAVIOR | RESULT
+-- | -- | --
+Log in with a valid account | User is logged in | –
+Open a space details page | Space details page is displayed | –
+Click the Summarize button | Loading state is shown | –
+Wait until generation completes | Summary modal opens automatically | –
+Review the summary content | Summary displays structured sections and includes key statistics | –
+Close the summary modal | Modal closes and user returns to space page | Passed
+
+<h2>6. AI Summary should handle errors gracefully and keep the page usable</h2>
+
+STEP | EXPECTED BEHAVIOR | RESULT
+-- | -- | --
+Open a space details page | Space details page is displayed | –
+Trigger AI summary while API is unavailable | Request fails | –
+Observe UI feedback | User-friendly error message is shown | –
+Verify page stability | Space page remains usable; no crash or broken UI | –
+Click close on the error message | Error dialog closes, user stays on the space page | Passed
+
+<h2>7. Fullscreen Graph should open and close correctly</h2>
+
+STEP | EXPECTED BEHAVIOR | RESULT
+-- | -- | --
+Open a space and scroll to Space Graph | Graph is displayed | –
+Click the Fullscreen button | Graph opens in fullscreen mode | –
+Verify visibility | Graph takes the full screen and is readable | –
+Exit fullscreen | Fullscreen closes | –
+Verify state after exit | User returns to the space page at the graph section | Passed
+
+<h2>8. Dragging nodes should reposition them and keep edges connected correctly</h2>
+
+STEP | EXPECTED BEHAVIOR | RESULT
+-- | -- | --
+Open a space and locate the graph | Graph is displayed | –
+Click and drag a node to a new position | Node moves smoothly | –
+Observe connected edges during drag | Edges stay attached to the node and update in real time | –
+Release the node | Node remains in the new position | –
+Continue exploring | Graph remains responsive and stable | Passed
+
+<h2>9. Expanding the graph container using side arrows should increase graph viewing space</h2>
+
+STEP | EXPECTED BEHAVIOR | RESULT
+-- | -- | --
+Open a space and scroll to Space Graph | Graph is displayed | –
+Click the arrow control next to the graph to expand the graph area | Graph container expands and takes more space | –
+Verify readability | More of the graph is visible without horizontal crowding | –
+Click the arrow again to collapse | Graph container returns to default size | –
+Verify UI layout | Sidebar/other panels render correctly without overlap | Passed
+
 
 ### Voting
 Test Case 1: Upvote a Discussion Successfully and Verify Persistence
