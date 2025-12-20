@@ -71,6 +71,9 @@ The aim of this project is to provide an environment for users to study, researc
     - A space being formed from a merge, naming the source spaces.
 - 1.3.11. The system shall display the number of votes on space content.
 - 1.3.12. The user shall be able to report spaces, nodes, and user comments for inappropriate content.
+- 1.3.13. The system shall provide an informational onboarding interface within space details that explains key features and functionality of the space, including graph visualization, search capabilities, activity streams, and location features.
+- 1.3.14. The system shall display a map visualization within space details showing the geographical locations associated with nodes in the space, when location data is available.
+- 1.3.15. The system shall provide a map view for browsing and discovering spaces, displaying spaces as markers on an interactive map based on their location data.
 
 ### **1.4. Graph Presentation**
 
@@ -80,12 +83,20 @@ The aim of this project is to provide an environment for users to study, researc
 - 1.4.4. The system shall show the relation property of an edge on the graph representation.
 - 1.4.5. A user shall be able to add, delete, or modify nodes in a joined space.
 - 1.4.6. A user shall be able to add or remove a connection between nodes in a joined space.
+- 1.4.7. A user shall be able to create and edit properties associated with nodes within a joined space.
+- 1.4.8. The system shall allow users to select and modify properties from available Wikidata properties when creating or editing nodes.
+- 1.4.9. The system shall group node properties by their property ids for improved organization and display.
+- 1.4.10. The system shall visually distinguish nodes by applying color coding based on their instance type groups, making it easier to identify different categories of entities in the graph.
+- 1.4.11. The system shall provide filtering functionality that allows users to filter nodes by their instance type, enabling focused exploration of specific entity categories within the graph.
+- 1.4.12. The system shall provide a full-screen mode for the space graph visualization, allowing users to view and interact with the graph in an expanded view for better visibility and navigation.
 
 ### **1.5. In-Space Search**
 
 - 1.5.1. A user shall be able to search in spaces by title, description, and tags.
 - 1.5.2. The system shall apply a similarity search among nodes and edges of that space according to user input.
 - 1.5.3. A user shall be able to navigate to a node or edge result using the in-space search result.
+- 1.5.4. The system shall provide advanced search functionality within spaces that allows users to construct complex queries using node properties, edge properties and specifying relation level between queries.
+- 1.5.6. The system shall display advanced search results in a graph layout which highlights the path between results and a list of results including nodes, edges and properties.
 
 ### **1.6. In-App Search**
 
@@ -136,6 +147,26 @@ The aim of this project is to provide an environment for users to study, researc
     - Highly-voted discussions or significant nodes from public spaces.
 - 1.12.4. The stream shall not be cluttered with minor events (e.g., individual comments, minor node edits) unless they meet a significance threshold (like numerous upvotes).
 - 1.12.5. Each item listed in the Main Activity Stream shall be a direct link that allows the user to navigate to the corresponding space or content.
+- 1.12.6. The system shall support mentioning users in activity stream entries, allowing users to be referenced in activity summaries through clickable username links.
+- 1.12.7. When a user is mentioned in an activity stream entry, the system shall make the username clickable, enabling navigation to the mentioned user's profile.
+
+### **1.13. AI-Powered Space Summarization**
+
+- 1.13.1. The system shall provide an AI-powered summarization feature that generates comprehensive summaries of collaboration spaces.
+- 1.13.2. The AI summary shall analyze the space's graph structure, including nodes, edges, and their relationships, to provide insights about the knowledge graph.
+- 1.13.3. The AI summary shall incorporate information about the space's discussions, collaborators, and activity to provide context about collaboration and engagement.
+- 1.13.4. The system shall generate summaries that highlight key entities, relationships, patterns, and insights within the space.
+- 1.13.5. The AI summary shall be formatted in a readable markdown format with organized sections for overview, key entities, relationships, insights, and activity metrics.
+- 1.13.6. The system shall display metadata alongside the AI summary, including the number of nodes, edges, and collaborators in the space.
+
+### **1.14. Map-Based Space Discovery**
+
+- 1.14.1. The system shall provide a map view for browsing and discovering spaces based on their geographical locations.
+- 1.14.2. The map view shall display spaces as markers on an interactive map, positioned according to their location data (city, country, or coordinates).
+- 1.14.3. The system shall cluster nearby spaces on the map when multiple spaces are located in close proximity, improving map readability and performance.
+- 1.14.4. Users shall be able to click on space markers or clusters to view space details and navigate to the full space view.
+- 1.14.5. The map view shall support geocoding of spaces that have location information but lack precise coordinates, automatically converting location names to map coordinates.
+- 1.14.6. The system shall display space information in map popups, including space title, description preview, and location details.
 
 ---
 
