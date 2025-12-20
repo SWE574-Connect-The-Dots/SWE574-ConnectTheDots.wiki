@@ -126,6 +126,7 @@ A declaration that all work in the project you submit is performed by yourself..
 - Demo user information (role/account information required for testing)
 
 ### 6) Documentation to be Presented in the Report
+
 -Table of Contents
 - List of deliverables (this section)
 - References / citations (if any)
