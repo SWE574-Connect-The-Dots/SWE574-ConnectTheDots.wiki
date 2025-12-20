@@ -30,7 +30,7 @@ Deployment: 13.60.88.202:3000
 * [Software Requirements Spesifications](#software-requirements-spesifications)
 * [Status of the Project](#status-of-the-project)
 * [Dockerization Status](#dockerization-status)
-    * [Container Architecture Overview](#container-arhitecture-overview)
+    * [Container Architecture Overview](#container-architecture-overview)
     * [Multi-Environment Configuration](#multi-environment-configuration)
 * [Status of the Deployment](#status-of-the-deployment)
     * [Deployment Architecture](#deployment-architecture)
@@ -69,6 +69,10 @@ Deployment: 13.60.88.202:3000
         * [Creating an Account](#creating-an-account)
         * [Logging In](#logging-in)
         * [Logging Out](#logging-out)
+    * [Node, Edge, Property Create/Update/Delete](#node-edge-property-createupdatedelete)
+        * [Adding Nodes from Wikidata](#adding-nodes-from-wikidata)
+        * [Prerequisites](#prerequisites)
+        * [Step-by-Step Instructions](#step-by-step-instructions)
 * [Test Results](#test-results)
 
 ---
