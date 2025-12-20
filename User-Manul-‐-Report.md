@@ -177,3 +177,5 @@ Each report group displays:
 * Reporters: Usernames of users who submitted reports
 * Date of First Report: When the first report was submitted
 * Action Buttons: Dismiss, Archive, or Delete (depending on content type)
+
+For each group of report you can dismiss, archive it, or delete the reported content. Once the report is dismissied, the report content will not be shown in the admin dashboard. If the report is archived, the content can be seen from the Archive from the left menu. (See Archive section for mode details)
