@@ -6,7 +6,7 @@ Test Case 1: Viewing Activity Stream
 | Login to the application           | Home page displayed                                                               | -      |
 | Navigate to Home page or Dashboard | Activity Stream section visible                                                   | -      |
 | Check activity feed display        | Recent activities displayed in chronological order (newest first)                 | -      |
-| Verify activity information        | Each activity shows actor, action type, object, summary, and timestamp            | Success  |
+| Verify activity information        | Each activity shows actor, action type, object, summary, and timestamp            | Passed  |
 
 
 Test Case 3: Activity Stream Without Authentication
