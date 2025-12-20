@@ -21,8 +21,8 @@ You can report the followings :
 
 1.5 A report modal will appear with the following information:
 
-* Content Type: Space
-* Content Name: The title of the space being reported
+* space : Name of the space
+* reason: Drop down list
 
  1.6 From the "Reason for report" dropdown, select one of the following:
 *  Commons:
@@ -40,3 +40,34 @@ You can report the followings :
 1.8 Wait for the confirmation message: "Thank you for your report. We will review it shortly."
 
 1.9 The modal will automatically close after 1.5 seconds.
+
+## 2. Reporting a Discussion Commnet
+
+2.1 Navigate to the space containing the discussion.
+
+2.2 Scroll to the Discussions section.
+
+2.3 Locate the discussion comment you want to report.
+
+2.4 Click the report button on the right upper corner of the comment in the discussion.
+
+A report modal will appear with the following information:
+
+* discussion: name of the person wrote the comment
+
+* report reason: drop down list
+
+From the "Reason for report" dropdown, select one of the following:
+* Commons:
+* * Inappropriate content
+* * Misinformation
+* * Spam
+* * Harassment
+* * Other
+* Discussion-Specifics:
+* * Off-topic
+* * Offensive language
+
+2.5 Click "Submit Report" to submit your report.
+2.6 Wait for the confirmation message: "Thank you for your report. We will review it shortly."
+2.7 The modal will automatically close after 1.5 seconds.
