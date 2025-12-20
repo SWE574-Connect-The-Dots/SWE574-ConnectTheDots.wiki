@@ -101,6 +101,41 @@ A declaration that all work in the project you submit is performed by yourself..
 
 # List Of Deliverables
 
+### 1) Repository / Release (GitHub)
+- GitHub Release (tag: `v0.9`)  
+  - Release message: “Swe574 2025 Fall - Final Project Report - Connect the Dots”
+  - Release notes will be filled out
+  - Release will be taken from **main branch**
+- The final report and relevant final outputs will be shared in the repo under the `final-deliverables/` folder
+
+### 2) Moodle Deliveries
+- Final Project Group Report (to be uploaded to Moodle by the group communicator)
+- Team Evaluation file (each team member will submit individually)
+
+### 3) Hard Copy
+- A bound printed final report will be prepared and delivered face to face.
+
+### 4) Video
+- Video of maximum 5 minutes for both web and mobile
+- Video links will be given in the report
+
+### 5) Deployment & Demo Information
+- Deployment URL
+- Deployment status (is it live, access notes, etc.)
+- Dockerization status (Is there Docker, how to run it, etc.)
+- Demo user information (role/account information required for testing)
+
+### 6) Documentation to be Presented in the Report
+-Table of Contents
+- List of deliverables (this section)
+- References / citations (if any)
+- Project overview (planned vs delivered)
+- SRS (Software Requirements Specification)
+- Design (UML diagrams + mockup images)
+- Requirements status 
+- System manual (running requirements + Docker installation/running steps)
+- User manual
+- Test results (unit test coverage output + manual user tests)
 ---
 
 # Application Videos
