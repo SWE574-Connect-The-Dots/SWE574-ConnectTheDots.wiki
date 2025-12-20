@@ -64,6 +64,10 @@ Welcome to the SWE574-ConnectTheDots wiki!
 
 [Dockerization Status](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Dockerization-Status)
 
+[User Manual - Login & Register & Logout](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/User-Manual-%E2%80%90-Login-&-Register-&-Logout)
+
+[User Manual - Node & Edge & Property, create - delete - edit](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/User-Manual-%E2%80%90-Node-&-Edge-&-Property-create-%E2%80%90-edit-%E2%80%90-delete)
+
 [User Manual - Report](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/User-Manul-%E2%80%90-Report)
 
 [User Manual - Voting](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/User-Manual-%E2%80%90-Voting)
