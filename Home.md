@@ -109,3 +109,5 @@ Welcome to the SWE574-ConnectTheDots wiki!
 [Test Cases - Report&Archive&Dismiss](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Test-Case-%E2%80%90-Report-&-Archive-&-Dismiss)
 
 [Test Cases - Map](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Test-Cases-%E2%80%90-Map)
+
+[Individual Contributions](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Individual-Contributions-%E2%80%90-Yasemin)
