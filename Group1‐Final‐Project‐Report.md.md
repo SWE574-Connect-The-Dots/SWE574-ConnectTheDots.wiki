@@ -5773,7 +5773,7 @@ Geolocation Implementation and Map Visualization :
 
 Issue : [#113](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/113)
 
-# Batuhan Individual Contribution 
+# Batuhan Cömert 
 
 ## Executive Summary
 My contributions span three core areas:
