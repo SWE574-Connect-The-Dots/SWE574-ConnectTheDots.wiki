@@ -22,7 +22,7 @@ Rather than working in isolation within a single module, my contributions suppor
 
 ## Demo
 
-### Back-Office Administration Module
+### Back-Office Administration Module
 
 Description:
 The back-office is a dedicated administration area designed to support platform moderation and management. It allows administrators and moderators to view platform analytics, manage users, review reports and handle archived content in a structured way. I designed and implemented this module from scratch, including its overall structure, navigation flow and individual pages. Throughout the process, I took on the roles of product owner, designer and developer, shaping both how the system works and how it feels to use.
