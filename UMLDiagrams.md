@@ -28,3 +28,10 @@
 ### Add Node to Space
 <img width="1433" height="962" alt="SequenceDiagram_AddNode" src="https://github.com/user-attachments/assets/44809931-84d5-4fde-b911-e89ca9b59709" />
 
+
+### Report functionality
+<img width="1681" height="2180" alt="ConnectTheDots-Report-SequenceDiagram" src="https://github.com/user-attachments/assets/74f64469-c4b4-4674-a635-d9643290ca85" />
+
+### AI summary feature
+<img width="1204" height="1201" alt="resim" src="https://github.com/user-attachments/assets/2a8d9a7c-eecf-419d-8045-01825a72eae7" />
+
