@@ -6456,9 +6456,6 @@ Throughout this effort, I acted as the product owner, designer and developer, tr
 - Overview.jsx  
 - Header.jsx (Admin navigation)
 
-**Challenges:**  
-Since the back-office did not exist at the beginning of the project, defining its scope and responsibilities required several iterations. Ensuring usability while supporting complex moderation workflows was a continuous design challenge.
-
 **Outcome:**  
 A fully functional administration system that enables effective community management and plays a central role in maintaining platform quality, safety and scalability.
 
@@ -6480,9 +6477,6 @@ On the backend, I contributed to database models, API endpoints, serializers and
 **Relevant URLs:**  
 - Backend: `models.py`, `views.py`, `permissions.py`, `serializers.py`  
 - Frontend: `Archive.jsx`
-
-**Challenges:**  
-Synchronizing backend permissions with frontend behavior required careful handling of edge cases to ensure archived items behaved consistently across the application.
 
 **Outcome:**  
 A robust archive system that strengthens moderation workflows and preserves long-term data integrity.
@@ -6510,9 +6504,6 @@ On the administrative side, I developed interfaces that allow moderators to revi
 - `NodeDetailModal.jsx`
 - `Profile.jsx`
 
-**Challenges:**  
-Balancing ease of reporting for users with the need to provide moderators sufficient context required thoughtful UI and flow design.
-
 **Outcome:**  
 A complete reporting and moderation pipeline that improves platform trust and community safety.
 
@@ -6533,9 +6524,6 @@ I designed the search interface with collapsible panels, clear visual feedback a
 
 **Relevant URLs:**  
 - `SpaceDetails.jsx`
-
-**Challenges:**  
-Designing a powerful yet approachable search experience required careful consideration to avoid overwhelming users.
 
 **Outcome:**  
 An effective discovery mechanism that improves navigation and understanding within complex knowledge spaces.
@@ -6562,9 +6550,6 @@ I contributed to both backend and frontend implementation, including API integra
 - Frontend: `SpaceDetails.jsx`  
 - Tests: `test_archive.py`  
 
-**Challenges:**  
-Managing API usage limits while ensuring meaningful output and a smooth user experience required careful architectural decisions.
-
 **Outcome:**  
 An AI-assisted feature that significantly improves onboarding, comprehension and overall usability of the platform.
 
@@ -6586,9 +6571,6 @@ During development, I consistently used **localization (i18n) translations** and
 - Information modal components  
 - Localization files (`i18n`)  
 - Theme and color variables
-
-**Challenges:**  
-Providing guidance without overwhelming users required careful wording and placement of informational elements.
 
 **Outcome:**  
 Improved onboarding experience, clearer user interactions and a more consistent, accessible and maintainable UI across the entire platform.
