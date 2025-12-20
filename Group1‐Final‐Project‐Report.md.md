@@ -131,6 +131,11 @@ Deployment: 13.60.88.202:3000
         * [Mobile Testing](#mobile-testing)
     * [Unit Test Coverage Report](#unit-test-coverage-report)
     * [Manuel Tests](#manuel-tests)
+        * [Voting](#manual-voting)
+            * [Discussion](#manual-discussion)
+            * [Activity Stream](#manual-activity-stream)
+            * [Report, Archive & Dismiss](#manual-report-archive-dismiss)
+            * [Map](#manual-map)
 
 
 ---
@@ -2281,3 +2286,330 @@ There are 304 unit test for mobile application build, some of them can be found 
 
 ## Manual Tests
 
+### Web Manual Tests
+
+### Voting
+Test Case 1: Upvote a Discussion Successfully and Verify Persistence
+| Step | Expected Behavior                                             | Result   |
+|------|---------------------------------------------------------------|----------|
+| Open the application | Login screen displayed | - |
+| Login to the application | Home page displayed | - |
+| Navigate to a space with discussions | Space detail page displayed with Discussions section | - |
+| Locate a discussion comment          | Discussion text, author, and vote buttons visible    | - |
+| Click the upvote button (👍) next to a discussion | Upvote button highlighted/activated | - |
+| Check the upvote count               | Upvote count increases by 1                          | - |
+| Verify vote persistence              | Refresh page; upvote button remains highlighted      | Passed |
+
+Test Case 2: Upvote a Discussion When Login Fails
+| Step | Expected Behavior                                             | Result      |
+|------|---------------------------------------------------------------|-------------|
+| Open the application | Login screen displayed                        | -   |
+| Login to the application | Home page displayed                       |  Failed   |
+| Navigate to a space with discussions | Space detail page displayed with Discussions section | Blocked |
+| Locate a discussion comment | Discussion text, author, and vote buttons visible |  Blocked |
+| Click the upvote button (👍) next to a discussion | Upvote button highlighted/activated |  Blocked |
+| Check the upvote count | Upvote count increases by 1                  | Blocked |
+| Verify vote persistence | Refresh page; upvote button remains highlighted | Blocked |
+
+
+| Step                                         | Expected Behavior                                              | Result       |
+|----------------------------------------------|----------------------------------------------------------------|--------------|
+| Open the application                         | Login screen displayed                                         | -    |
+| Login to the application                     | Home page displayed                                            | Failed    |
+| Navigate to a space with discussions         | Space detail page displayed with Discussions section           | Blocked  |
+| Locate a discussion comment that is not voted on | Discussion with down vote buttons visible               | Blocked  |
+| Click the downvote button (👎) next to a discussion | Downvote button highlighted/activated                     | Blocked  |
+| Check the downvote count                     | Downvote count increases by 1                                  | Blocked  |
+| Verify vote persistence                      | Refresh page; downvote button remains highlighted              | Blocked  |
+
+Test Case 4: Downvote a Discussion Successfully and Verify Persistence
+| Step | Expected Behavior | Result |
+|------|-------------------|--------|
+| Open the application | Login screen displayed | - |
+| Login to the application | Home page displayed | - |
+| Navigate to a space with discussions | Space detail page displayed with Discussions section | - |
+| Locate a discussion comment that is not voted on | Discussion with down vote buttons visible | - |
+| Click the downvote button (👎) next to a discussion | Downvote button highlighted/activated | - |
+| Check the downvote count | Downvote count increases by 1 | - |
+| Verify vote persistence | Refresh page; downvote button remains highlighted | Passed |
+
+### Discussion
+
+Test Case 1: Sending Comment While Being a Collabrator in a Space (Success)
+
+| Step | Expected Behavior | Result |
+|-----|-------------------|--------|
+| Open the application | Login screen displayed | - |
+| Login to the application | Home page displayed | - |
+| Navigate to a space where you are a collaborator | Space detail page displayed with Discussions section | - |
+| Scroll to the Discussions section | Comment input box visible at the top of the discussion section | - |
+| Type a comment in the text field | Text appears in the input box | - |
+| Click the "Post Comment" button | Comment is posted and appears in the discussion list | - |
+| Verify comment details | Comment shows your username, text, and timestamp | - |
+| Check input field | Comment input field is cleared automatically | Passed |
+
+Test Case 2: Sending Comment Without Being a Collaborator (Success)
+
+| Step | Expected Behavior | Result |
+|------|-------------------|--------|
+| Open the application | Login screen displayed | - |
+| Login to the application | Home page displayed | - |
+| Navigate to a space where you are NOT a collaborator | Space detail page displayed with Discussions section | - |
+| Scroll to the Discussions section | Comment input box should be disabled | Success |
+
+
+### Test Case 3: Sending Empty Comment (Success)
+
+| Step | Expected Behavior                                                     | Result      |
+|------|-----------------------------------------------------------------------|-------------|
+| Open the application | Login screen displayed                                     | -   |
+| Login to the application | Home page displayed                                     | -   |
+| Navigate to a space where you are a collaborator | Space detail page displayed with Discussions section | -  |
+| Scroll to the Discussions section | Comment input box visible at the top of the discussion           | - |
+| Leave the comment text field empty | Input field remains empty                            | - |
+| Click the "Post Comment" button | Empty message will not be displayed in the discussion section  | -   |
+| Verify no comment is posted | Discussion list remains unchanged                     | Success  |
+
+### Activity Stream
+
+Test Case 1: Viewing Activity Stream
+
+| Step                               | Expected Behavior                                                                 | Result |
+|------------------------------------|-----------------------------------------------------------------------------------|--------|
+| Open the application               | Login screen displayed                                                            | -      |
+| Login to the application           | Home page displayed                                                               | -      |
+| Navigate to Home page or Dashboard | Activity Stream section visible                                                   | -      |
+| Check activity feed display        | Recent activities displayed in chronological order (newest first)                 | -      |
+| Verify activity information        | Each activity shows actor, action type, object, summary, and timestamp            | Passed  |
+
+
+Test Case 3: Activity Stream Without Authentication
+| Step                                                       | Expected Behavior                                               | Result |
+|------------------------------------------------------------|-----------------------------------------------------------------|--------|
+| Open the application                                       | Login screen displayed                                          | -      |
+| Attempt to access activity stream URL directly without login | Redirected to login page or access denied                       | -      |
+| Login to the application                                   | Home page with activity stream displayed                        | -      |
+| Verify authentication requirement                          | Activity stream only accessible when authenticated              | Passed |
+
+
+Test Case 3: Activity Payload Information
+
+| Step                                             | Expected Behavior                                                     | Result |
+|--------------------------------------------------|------------------------------------------------------------------------|--------|
+| Perform various actions (create space, add node, etc.) | Activities are logged                                                  | -      |
+| Check activity details via API                   | Each activity includes payload with context (space_id, node_id, etc.) | -      |
+| Verify space activity payload                    | Contains space_id and space_title                                     | -      |
+| Verify node activity payload                     | Contains space_id, node_id, and node_label                             | -      |
+| Verify edge activity payload                     | Contains edge_id, source_id, and target_id                             | Passed |
+
+
+Test Case 4: Real-Time Activity Updates
+
+| Step                                   | Expected Behavior                                             | Result |
+|----------------------------------------|---------------------------------------------------------------|--------|
+| Open activity stream                   | Current activities displayed                                  | -      |
+| Perform a new action (create a space) | New activity does not appear automatically (no real-time) | -      |
+| Refresh the page                       | New activity now appears at the top of the feed               | -      |
+| Verify manual refresh requirement      | Real-time updates require page refresh                        | Passed |
+
+Test Case 5: Activity Stream Empty State
+| Step                              | Expected Behavior                                      | Result |
+|-----------------------------------|--------------------------------------------------------|--------|
+| Login with a brand new user account| Home page displayed                                    | -      |
+| Navigate to Activity Stream       | Empty state message displayed: "No activitiy yet"     | -      |
+| Join a space                      | Activity appears in the feed                           | -      |
+| Verify initial empty state        | Appropriate message shown when no activities exist     | Passed |
+
+Test Case 6: Real-Time Activity Updates
+| Step                                   | Expected Behavior                                             | Result     |
+|----------------------------------------|---------------------------------------------------------------|------------|
+| Open activity stream                   | Current activities displayed                                  | -  |
+| Perform a new action (create a space) | New activity does not appear automatically (no real-time) | -  |
+| Refresh the page                       | New activity now appears at the top of the feed               | Failed  |
+| Verify manual refresh requirement      | Real-time updates require page refresh                        | Blocked |
+
+
+### Report&Archive&Dismiss
+
+## Report
+
+### Test Case 1 : Reporting a Space
+| Step | Expected Behavior | Result |
+|------|-------------------|--------|
+| Open the application | Login screen displayed | - |
+| Login to the application | Home page displayed | - |
+| Navigate to a space | Space detail page displayed | - |
+| Click the "Space Actions" button on the right corner | Dropdown menu appears | - |
+| Click "Report" from the dropdown | Report modal opens with space information | - |
+| Verify modal shows content type | Modal displays "Content Type: Space" | - |
+| Select a reason from dropdown ("Spam") | Reason selected in dropdown | - |
+| Click "Submit Report" button | Report submitted successfully | - |
+| Check for confirmation message | Success message displayed | - |
+| Verify modal closes | Modal closes automatically | Passed |
+
+
+### Test Case 2 : Reporting a Discussion
+
+| Step | Expected Behavior | Result |
+|------|-------------------|--------|
+| Open the application | Login screen displayed | - |
+| Login to the application | Home page displayed | - |
+| Navigate to a space with discussions | Space detail page displayed | - |
+| Locate a discussion comment | Discussion visible | - |
+| Click "Report" button in the comment | Report modal opens | - |
+| Verify modal content | Discussion preview displayed | - |
+| Select a reason ( "Off-topic") | Reason selected | - |
+| Click "Submit Report" | Report submitted successfully | Passed |
+
+### Test Case 3: Reporting a Node
+
+| Step | Expected Behavior | Result |
+|------|-------------------|--------|
+| Open the application | Login screen displayed | - |
+| Login to the application | Home page displayed | - |
+| Navigate to a space with nodes | Graph visualization displayed | - |
+| Click on a node | Node details or menu appears | - |
+| Select "Report" | Report modal opens | - |
+| Verify node label | Node label displayed | - |
+| Select a reason | Reason selected | - |
+| Click "Submit Report" | Report submitted | Passed |
+
+### Test Case 4: Reporting a Profile
+
+| Step | Expected Behavior | Result |
+|------|-------------------|--------|
+| Open the application | Login screen displayed | - |
+| Login to the application | Home page displayed | - |
+| Navigate to user profile from activity stream | Profile page displayed | - |
+| Locate "Report" button | Report button visible | - |
+| Click "Report" | Report modal opens | - |
+| Select a reason | Reason selected | - |
+| Click "Submit Report" | Report submitted | Passed |
+
+### Test Case 6: Report Without Selecting Reason
+
+| Step | Expected Behavior | Result |
+|------|-------------------|--------|
+| Open the application | Login screen displayed | - |
+| Login to the application | Home page displayed | - |
+| Navigate to user profile from activity stream | Profile page displayed | - |
+| Locate "Report" button | Report button visible | - |
+| Open report modal | Modal displayed | - |
+| Leave reason unselected | No reason selected | - |
+| Click "Submit Report" | Error message shown | - |
+| Verify submit disabled | Button disabled until reason selected | - |
+| Select reason and submit | Report submitted | Passed |
+
+### Test Case 7: Viewing Reports as Admin
+
+| Step | Expected Behavior | Result |
+|------|-------------------|--------|
+| Login as Admin | Home page displayed | - |
+| Click to Admin button from the right corner of the application | Drop down list appeared | - |
+| Select "Admin Dashboard" from the drop down list | Admin dashboard displayed | - |
+| Open Reports section from the left menu | Reports list displayed | - |
+| Verify grouping | Reports grouped by content | - |
+| Check report details | Full report info visible | - |
+| Verify actions | Dismiss & Archive available | Passed |
+
+### Test Case 8: Dismissing a Report as Admin
+
+| Step | Expected Behavior | Result |
+|------|-------------------|--------|
+| Login as Admin | Home page displayed | - |
+| Click to Admin button from the right corner of the application | Drop down list appeared | - |
+| Select "Admin Dashboard" from the drop down list | Admin dashboard displayed | - |
+| Open Reports section from the left menu | Reports list displayed | - |
+| Locate report group | Report visible | - |
+| Click "Dismiss" | Reports dismissed | - |
+| Verify status | Status changed to Dismissed | - |
+| Verify flags | report_count reset, is_reported false | Passed |
+
+### Test Case 9: Archiving a Report as Admin
+
+| Step | Expected Behavior | Result |
+|------|-------------------|--------|
+| Login as Admin | Home page displayed | - |
+| Click to Admin button from the right corner of the application | Drop down list appeared | - |
+| Select "Admin Dashboard" from the drop down list | Admin dashboard displayed | - |
+| Open Reports section from the left menu | Reports list displayed | - |
+| Click "Archive" button for a reported group| Confirmation requested | - |
+| Confirm archive | Reports archived | - |
+| Click the "Archive" button from the left menu| Archived items listed | - |
+| Verifiy archived item is visible in the list| Archived item is in the archive list | Passed |
+
+### Map
+
+Test Case 1: Calculate Distance Between Nodes in Space Map
+
+| Step | Expected Behavior | Result |
+|------|-------------------|--------|
+| Login as regular user | Home page displayed | - |
+| Navigate to Space with nodes (Space ID: 100) | Space detail page displayed | - |
+| Click "Space Actions" button | Drop down list appears | - |
+| Click "Show Space Map" button on the drop down list | Space map modal opens | - |
+| Wait for map to load | Map displayed with space location centered | - |
+| Check nodes with location data | Green node markers displayed on map | - |
+| Click first node marker (Node A) | Node marker turns red, selected state shown | - |
+| Verify selection indicator | Popup shows "✓ Selected for distance calculation" | - |
+| Click second node marker (Node B) | Node marker turns red, both nodes selected | - |
+| Check distance line appears | Red polyline connects Node A and Node B | Passed |
+| Verify distance label | Midpoint label shows distance in km (e.g., "15.3 km") | Passed |
+| Select third node (Node C) | Distance lines drawn between all pairs: A-B, B-C, A-C | Passed |
+| Verify multiple distances | All three distance labels visible at connection midpoints | Passed |
+| Click selected node to deselect | Node returns to green, associated distance lines removed | Passed |
+
+Test Case 2: Map Marker Clustering with Multiple Spaces
+
+| Step | Expected Behavior | Result |
+|------|-------------------|--------|
+| Login as regular user | Home page displayed | - |
+| Create 3 spaces in same city: "Berlin, Germany" | Three spaces created with same city | - |
+| Navigate to Map by clicking the Map button on the header | Map view loads and geocodes all spaces | - |
+| Check marker display for Berlin spaces | Red cluster marker with count "3" displayed | - |
+| Verify cluster animation | Pulse animation visible on main cluster marker | - |
+| Check cluster member offsets | Individual green markers slightly offset around main cluster | - |
+| Click main cluster marker (red) | Popup shows first space details | - |
+| Click offset green marker | Popup shows corresponding cluster member space | - |
+| Zoom in on cluster | Markers separate as zoom level increases | - |
+| Create space 10km away in Berlin suburbs | New marker should be separate, not clustered | - |
+| Verify clustering distance logic | Only spaces <5km or same exact city are clustered | Passed |
+
+
+Test Case 4 : Map View with No Location Data
+
+| Step | Expected Behavior | Result |
+|------|-------------------|--------|
+| Login as regular user | Home page displayed | - |
+| Create space without location data | Space created with null city/country | - |
+| Navigate to Map View | Map view loads successfully | - |
+| Check geocoding process | Geocoding skipped for spaces without location | - |
+| Verify space not displayed on map | No marker appears for space without coordinates | - |
+| Check error handling | No errors logged for missing location data | - |
+| View Space Analytics page | Location section shows "Location not specified" | - |
+| Edit space to add location | Add city "Paris", country "France" | - |
+| Return to Map View | Space now visible after geocoding | - |
+| Verify geocoding triggered | Nominatim API called for new location | - |
+| Confirm marker displayed | Space marker appears at Paris coordinates | Passed |
+
+Test Case 5: Display All Spaces on Map View
+
+| Step | Expected Behavior | Result |
+|------|-------------------|--------|
+| Login as regular user | Home page displayed | - |
+| Navigate to Map View from Map button on left corner of the page | Map view page loads | - |
+| Wait for initial map render | World map displayed with default view | - |
+| Check loading indicator | "Fetching collabration spaces.." progress message shown | - |
+| Wait for geocoding completion | All spaces with location data geocoded | - |
+| Check map markers displayed | Blue pin markers appear for single spaces | - |
+| Verify clustered spaces | Red cluster markers with count shown for nearby spaces | - |
+| Check cluster within 5km radius | Spaces within 5km grouped together | - |
+| Verify same city clustering | Spaces in same city grouped even if >5km apart | - |
+| Click on single space marker | Popup opens with space details | - |
+| Verify spaces in the left list | Title, description, location shown for spaces | - |
+| Click one of the spaces from the left menu | Navigate to space detail page | Passed |
+
+
+
+
+### Mobile Manual Tests
