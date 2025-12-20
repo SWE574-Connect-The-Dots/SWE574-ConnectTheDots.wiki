@@ -174,8 +174,6 @@ Screenshot
 
 ### Challenges
 
-[Clearly explain any challenges you met during implementation. Vague descriptions will not be considered.]
-
 #### Challenge 1: Establishing Clean Architecture Foundation for Android Application
 **Description:** Setting up the initial Android application architecture with Clean Architecture principles, MVVM pattern, dependency injection, and navigation system required careful planning and integration of multiple Android libraries and frameworks.
 
@@ -211,7 +209,6 @@ Screenshot
 #### Code Reviews Provided
 
 As a project maintainer, I actively reviewed and merged 26 pull requests from team members, ensuring code quality, consistency, and adherence to project standards. Below are notable examples:
-
 
 1. **Review for Gamze Güneri**
    - **Code Reviewed:** Various frontend features and improvements including styling, graph interactions, UI enhancements, and archive functionality
