@@ -2202,10 +2202,11 @@ There are 182 unit tests for web application build, some of them can be found at
 
 ### Mobile Testing
 There are 304 unit test for mobile application build, some of them can be found at below
-<img width="1790" height="880" alt="Screenshot from 2025-12-20 20-19-41" src="https://github.com/user-attachments/assets/0fcf2270-caa2-4dbb-b009-3b2357e334a4" />
+<img width="1338" height="794" alt="Screenshot from 2025-12-20 20-21-47" src="https://github.com/user-attachments/assets/3a103a2e-c6f1-4d6f-9117-da8650fdd9ab" />
 
-## Unit Test Cove
-rage Report
+
+## Unit Test Coverage Report
+
 | File / Module | Statements | Miss | Coverage | Missing Lines |
 |--------------|------------|------|----------|---------------|
 | api/__init__.py | 0 | 0 | 100% | - |
@@ -2249,4 +2250,6 @@ rage Report
 | api/views.py | 1720 | 731 | 58% | *multiple ranges* |
 | api/wikidata.py | 187 | 130 | 30% | 29-64, 68-82, 91-93, 103, 128, 146-147, 198-235, 240-244, 253-330, 337-400 |
 | **TOTAL** | **5081** | **1508** | **70%** | - |
+
+## Manual Tests
 
