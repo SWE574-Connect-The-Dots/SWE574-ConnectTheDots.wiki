@@ -73,6 +73,15 @@ Deployment: 13.60.88.202:3000
         * [Adding Nodes from Wikidata](#adding-nodes-from-wikidata)
         * [Prerequisites](#prerequisites)
         * [Step-by-Step Instructions](#step-by-step-instructions)
+    * [Reporting (User Type 1 - Regular User)](#reporting-user-type-1---regular-user)
+        * [1. Reporting a Space](#1-reporting-a-space)
+        * [2. Reporting a Discussion Comment](#2-reporting-a-discussion-comment)
+        * [3. Reporting a Node](#3-reporting-a-node)
+        * [4. Reporting a User](#4-reporting-a-user)
+    * [Managing Reports (Admins & Moderators)](#managing-reports-admins--moderators)
+        * [1. Accessing the Reports Dashboard](#1-accessing-the-reports-dashboard)
+        * [2. Viewing Reports](#2-viewing-reports)
+
 * [Test Results](#test-results)
 
 ---
