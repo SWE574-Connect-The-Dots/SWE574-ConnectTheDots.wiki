@@ -112,9 +112,9 @@ From the "Reason for report" dropdown, select one of the following:
 3.8 The modal will automatically close after 1.5 seconds.
 
 
-## 4. Reporting a Node
+## 4. Reporting a User
 
-4.1 Navigate to the user's profile page by clicking their username in the space or from the activity stream.
+4.1 Navigate to the user's profile page by clicking their username in the space collaborators or from the activity stream.
 
 4.2 Locate the "Report Profile" button on the profile page.
 
