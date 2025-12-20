@@ -60,6 +60,8 @@ Welcome to the SWE574-ConnectTheDots wiki!
 
 [Group1-Final-Project-Report](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Group1%E2%80%90Final%E2%80%90Project%E2%80%90Report.md)
 
+[Demo Video](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Demo-Video)
+
 [System Manual](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/System-Manual)
 
 [Status of Deployment](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Status-of-Deployment)
