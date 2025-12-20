@@ -264,3 +264,196 @@ python3 setup_grafana_dashboard_space.py
 python3 setup_grafana_dashboard_node.py
 python3 setup_grafana_cards_analytics.py
 ```
+# 7. Application Features
+## 7.1 User Management
+### 7.1.1 Registration
+
+Endpoint: POST /api/register/
+
+Features:
+* Username validation
+* Email verification
+* Password strength requirements
+* Automatic profile creation
+
+### 7.1.2 Authentication
+
+Endpoint: POST /api/login/
+
+Token Type: JWT (JSON Web Token)
+
+Token Lifetime: Configurable
+
+Refresh Mechanism: Available
+
+### 7.1.3 User Profiles
+
+Endpoint: GET /api/profiles/{username}/
+
+Editable Fields:
+* Bio (500 characters max)
+* Profession
+* Date of Birth
+* Location (Country, City)
+* Geographic Coordinates
+
+## 7.2 Space Management
+### 7.2.1 Create Space
+
+Endpoint: POST /api/spaces/
+
+Required Fields:
+* Title (max 200 characters)
+* Description
+* Tags (optional)
+* Location (optional)
+
+### 7.2.2 Join/Leave Space
+
+Join: POST /api/spaces/{id}/join/
+
+Leave: POST /api/spaces/{id}/leave/
+
+Auto-Collaboration: Creator automatically becomes collaborator
+
+### 7.2.3 Space Discovery
+
+Trending: GET /api/spaces/trending/
+
+New Spaces: GET /api/spaces/new/
+
+Search: GET /api/search/?q={query}
+
+## 7.3 Graph Features
+### 7.3.1 Node Management
+
+Add Node: POST /api/spaces/{id}/add-node/
+
+View Nodes: GET /api/spaces/{id}/nodes/
+
+Wikidata Integration: Automatic property fetching
+
+Node Properties: Custom key-value pairs
+
+### 7.3.2 Edge Management
+
+Add Edge: POST request with source/target nodes
+
+View Edges: GET /api/spaces/{id}/edges/
+
+Relationship Types: Customizable via Wikidata properties
+
+### 7.3.3 Graph Search
+
+Text Search: GET /api/spaces/{id}/search/text/?q={query}
+
+Property Search: GET /api/spaces/{id}/search/properties/
+
+Advanced Query: POST /api/spaces/{id}/search/query/
+
+## 7.4 Discussion System
+### 7.4.1 View Discussions
+
+Endpoint: GET /api/spaces/{id}/discussions/
+
+Access: Public (no authentication required)
+
+Ordering: Chronological
+
+### 7.4.2 Add Discussion
+
+Endpoint: POST /api/spaces/{id}/discussions/add/
+
+Requirement: Must be space collaborator
+
+Validation: Non-empty text required
+
+### 7.4.3 React to Discussions
+
+Endpoint: POST/DELETE /api/spaces/{id}/discussions/{discussion_id}/react/
+
+Values: Upvote (+1), Downvote (-1)
+
+Toggle: Same vote removes reaction
+
+### 7.4.4 Delete Discussion
+
+Endpoint: DELETE /api/spaces/{id}/discussions/{discussion_id}/delete/
+
+Authorization: Admin or Space Moderator only
+
+## 7.5 Reporting System
+### 7.5.1 Report Content
+
+Endpoint: POST /api/reports/
+
+Report Types:
+* Space
+* Discussion
+* User
+* Report Reasons:
+* Spam
+* Inappropriate content
+* Harassment
+* Misinformation
+
+### 7.5.2 Manage Reports (Admin/Moderator)
+
+View Open: GET /api/reports/open/
+
+View Dismissed: GET /api/reports/dismissed/
+
+View Archived: GET /api/reports/archived/
+
+# 8. API Documentation
+## 8.1 Authentication Endpoints
+| Method | Endpoint        | Description        | Auth Required |
+|--------|-----------------|--------------------|---------------|
+| POST   | /api/register/  | Register new user  | No            |
+| POST   | /api/login/     | Login user         | No            |
+
+## 8.2 Space Endpoints
+| Method | Endpoint                                   | Description               | Auth Required |
+|--------|--------------------------------------------|---------------------------|---------------|
+| GET    | /api/spaces/                               | List all spaces           | Yes           |
+| POST   | /api/spaces/                               | Create space              | Yes           |
+| GET    | /api/spaces/{id}/                          | Get space details         | Yes           |
+| PUT    | /api/spaces/{id}/                          | Update space              | Yes (Owner)   |
+| DELETE | /api/spaces/{id}/                          | Delete space              | Yes (Owner)   |
+| POST   | /api/spaces/{id}/join/                     | Join space                | Yes           |
+| POST   | /api/spaces/{id}/leave/                    | Leave space               | Yes           |
+| GET    | /api/spaces/{id}/check-collaborator/       | Check membership          | Yes           |
+| GET    | /api/spaces/trending/                     | Get trending spaces       | Yes           |
+| GET    | /api/spaces/new/                          | Get newest spaces         | Yes           |
+
+## 8.3 Discussion Endpoints
+
+| Method | Endpoint                                                   | Description             | Auth Required        |
+|--------|------------------------------------------------------------|-------------------------|----------------------|
+| GET    | /api/spaces/{id}/discussions/                              | List discussions        | No                   |
+| POST   | /api/spaces/{id}/discussions/add/                          | Add discussion          | Yes (Collaborator)   |
+| POST   | /api/spaces/{id}/discussions/{did}/react/                  | React to discussion     | Yes                  |
+| DELETE | /api/spaces/{id}/discussions/{did}/react/                  | Remove reaction         | Yes                  |
+| DELETE | /api/spaces/{id}/discussions/{did}/delete/                 | Delete discussion       | Yes (Admin/Mod)      |
+
+## 8.4 Graph Endpoints
+
+| Method | Endpoint                                   | Description             | Auth Required        |
+|--------|--------------------------------------------|-------------------------|----------------------|
+| POST   | /api/spaces/{id}/add-node/                 | Add node to graph       | Yes (Collaborator)   |
+| GET    | /api/spaces/{id}/nodes/                    | Get all nodes           | Yes                  |
+| GET    | /api/spaces/{id}/edges/                    | Get all edges           | Yes                  |
+| GET    | /api/spaces/{id}/snapshots/                | Get graph snapshots     | Yes                  |
+| GET    | /api/spaces/{id}/graph-search/             | Search graph            | Yes                  |
+
+## 8.5 Admin Endpoints
+
+| Method | Endpoint                          | Description               | Auth Required |
+|--------|-----------------------------------|---------------------------|---------------|
+| POST   | /api/auth/assign-moderator/       | Assign moderator          | Admin         |
+| POST   | /api/auth/remove-moderator/       | Remove moderator          | Admin         |
+| POST   | /api/auth/change-user-type/       | Change user type          | Admin         |
+| GET    | /api/auth/users/                  | List users by type        | Admin         |
+| GET    | /api/dashboard/stats/             | Get dashboard stats       | Admin         |
+
+
