@@ -54,3 +54,8 @@ Welcome to the SWE574-ConnectTheDots wiki!
 
 ### **:page_facing_up:** CM2 Scenario Ideas
  * [The High Renaissance: Art, Innovation & Cultural Transformation](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/CM2-Scenario-1-%E2%80%90-Renaissance-era)
+
+
+---
+# Report
+
