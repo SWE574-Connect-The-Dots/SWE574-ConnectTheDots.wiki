@@ -179,5 +179,17 @@ Code coverage for each run(only web):
 <img width="1801" height="1009" alt="Screenshot from 2025-12-20 23-17-43" src="https://github.com/user-attachments/assets/6dfb56d0-5721-4a8b-b77b-e320409b6d24" />
 
 
+# Other Works:
 
+Admin Dashboard (Backoffice Analytics):
+
+Issue : [#145](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/145)
+
+Space Analytics:
+
+Issue : [#121](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/121)
+
+Geolocation Implementation and Map Visualization : 
+
+Issue : [#113](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/113)
 
