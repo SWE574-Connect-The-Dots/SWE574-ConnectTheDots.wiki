@@ -73,3 +73,38 @@ From the "Reason for report" dropdown, select one of the following:
 2.6 Wait for the confirmation message: "Thank you for your report. We will review it shortly."
 
 2.7 The modal will automatically close after 1.5 seconds.
+
+
+## 3. Reporting a Discussion Commnet
+
+3.1 Navigate to the space containing the node.
+
+3.2 View the Graph Visualization or Node List.
+
+3.3 Locate the node you want to report.
+
+3.4 Click on the node to open its detail view.
+
+3.5 Select "Report" from the right corner of the node detail.
+
+A report modal will appear with the following information:
+
+* node: the title of the node
+
+* reason for report: drop down list
+
+From the "Reason for report" dropdown, select one of the following:
+* Commons:
+* * Inappropriate content
+* * Misinformation
+* * Spam
+* * Harassment
+* * Other
+* Node-Specifics:
+* * Inaccurate information
+* * Duplicate node
+* * Unverified source
+
+3.6 Click "Submit Report" to submit your report.
+3.7 Wait for the confirmation message: "Thank you for your report. We will review it shortly."
+3.8 The modal will automatically close after 1.5 seconds.
