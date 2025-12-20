@@ -1,4 +1,4 @@
-# Report
+# Reporting (User Type 1 - Regular User) 
 
 You can report the followings :
 
@@ -9,7 +9,7 @@ You can report the followings :
 | Discussion   | A comment in a space         | Discussion item → Space Actions button → "Report"          |
 | Profile      | A user profile               | Profile page → "Report" button                       |
 
-## 1. Reporting a Space
+## 1. Reporting a Space 
 
 1.1 Navigate to the space you want to report.
 
@@ -140,3 +140,19 @@ From the "Reason for report" dropdown, select one of the following:
 4.4 Wait for the confirmation message: "Thank you for your report. We will review it shortly."
 
 4.5 The modal will automatically close after 1.5 seconds.
+
+# Managing Reports (Admins & Moderators -> User Type 3 and 2)
+
+1. Accessing the Reports Dashboard
+1.1 Log in with an Admin or Moderator account.
+1.2 Navigate to the admin dashboard by clicking the admin button in the right upper corner.
+1.3 Select "Admin Dashboard" from the drop down list.
+1.4 Select "Reports" from the left menu in the admin dashboard.
+1.5 The Reports Dashboard will display all open reports grouped by content.
+
+Permission Levels:
+
+* Admins: Can view and manage all reports across the entire platform
+* Moderators: Can only manage reports within their assigned spaces
+* Moderators cannot dismiss profile reports (Admin-only)
+
