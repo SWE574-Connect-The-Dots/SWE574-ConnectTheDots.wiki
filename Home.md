@@ -101,3 +101,5 @@ Welcome to the SWE574-ConnectTheDots wiki!
 [Test Cases - Discussion](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Test-Cases-%E2%80%90-Discussion)
 
 [Test Cases - Activity Stream](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Test-Case-%E2%80%90-Activity-Stream)
+
+[Test Cases - Report&Archive&Dismiss](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Test-Case-%E2%80%90-Report-&-Archive-&-Dismiss)
