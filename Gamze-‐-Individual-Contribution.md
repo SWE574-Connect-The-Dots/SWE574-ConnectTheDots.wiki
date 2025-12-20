@@ -28,7 +28,7 @@ Description:
 The back-office is a dedicated administration area designed to support platform moderation and management. It allows administrators and moderators to view platform analytics, manage users, review reports and handle archived content in a structured way. I designed and implemented this module from scratch, including its overall structure, navigation flow and individual pages. Throughout the process, I took on the roles of product owner, designer and developer, shaping both how the system works and how it feels to use.
 
 Back Office Overview
-<img width="1680" height="1004" alt="Screenshot 2025-12-20 at 23 35 51" src="https://github.com/user-attachments/assets/8aa7e294-6ade-47ab-91ac-ca71678bd670" />
+<img alt="Screenshot 2025-12-20 at 23 35 51" src="https://github.com/user-attachments/assets/8aa7e294-6ade-47ab-91ac-ca71678bd670" />
 
 
 Related Code:
@@ -49,7 +49,7 @@ The AI-powered summarization feature helps users quickly understand complex spac
 
 
 AI Summary Output
-<img width="1680" height="1009" alt="Screenshot 2025-12-20 at 23 36 26" src="https://github.com/user-attachments/assets/ba9abe0f-c367-4b38-8647-1a2b440c49c6" />
+<img alt="Screenshot 2025-12-20 at 23 36 26" src="https://github.com/user-attachments/assets/ba9abe0f-c367-4b38-8647-1a2b440c49c6" />
 
 
 
@@ -323,7 +323,6 @@ I actively participated in code reviews throughout the project, providing feedba
 
 | PR # | Issue | Title | Link |
 |------|-------|-------|------|
-| #19 | - | Initial contribution | [PR #19](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/19) |
 | #70 | #48 | Initialize back office frontend | [PR #70](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/70) |
 | #94 | #93 | Fix space card clickable & home page lint error | [PR #94](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/94) |
 | #98 | #96 | Fix 400 error while creating space with existing tag | [PR #98](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/98) |
