@@ -89,3 +89,7 @@ Welcome to the SWE574-ConnectTheDots wiki!
 [Manual Test - Login, Register, Logout](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Manual-Tests-%E2%80%90-Login,-Register,-Logout)
 
 [User Manual ‐ Create Delete Space, AI summary, Graph Filter, Graph View](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/User-Manual-%E2%80%90-Create-Delete-Space,-AI-summary,-Graph-Filter,-Graph-View)
+
+
+
+[Test Cases ‐ Create Delete Space, AI summary, Graph Filter, Graph View](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Test-Cases-%E2%80%90-Create-Delete-Space,-AI-summary,-Graph-Filter,-Graph-View)
