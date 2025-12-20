@@ -75,6 +75,802 @@ Status of your project...
 
 # System Manual
 
+## 1. System Overview
+
+### 1.1 Purpose
+
+System Manual is prepared to describe the system for both web an mobile, including, system requirements, system architecture, database structure, application configurations and much more deep dive information to system itself.
+
+## 2 System Architecture
+
+### 2.1 High Level System Architecture
+
+<img width="477" height="523" alt="Screenshot from 2025-12-20 12-48-10" src="https://github.com/user-attachments/assets/2174032e-112c-4a11-a15b-df1e147aa53f" />
+
+### 2.2 Component Breakdown
+### 2.2.1 Frontend Layer
+
+* Web Application: React 19.0.0 with modern hooks
+* Mobile Application: Kotlin with Jetpack Compose
+* State Management: Context API (Web), StateFlow (Mobile)
+* Routing: React Router v7 (Web), Jetpack Navigation (Mobile)
+
+### 2.2.2 Backend Layer
+* Framework: Django 5.1.7 with Django REST Framework 3.15.2
+* WSGI Server: Gunicorn 23.0.0
+* Authentication: JWT (djangorestframework_simplejwt 5.5.0)
+* API Documentation: drf-spectacular 0.27.2
+
+### 2.2.3 Data Layer
+* Relational Database: PostgreSQL 16-alpine
+* Graph Database: Neo4j 5.15.0
+* Analytics: Grafana (latest)
+
+## 3. Technology Stack
+### 3.1 Web Frontend
+
+| Component              | Technology          | Version |
+|------------------------|---------------------|---------|
+| Framework              | React               | 19.0.0  |
+| Build Tool             | Vite                | 6.2.0   |
+| HTTP Client            | Axios               | 1.8.2   |
+| Routing                | React Router DOM    | 7.3.0   |
+| Graph Visualization    | ReactFlow           | 11.11.4 |
+| Map Integration        | React Leaflet       | 4.2.1   |
+| Internationalization   | i18next             | 25.6.0  |
+| Testing                | Vitest              | 3.0.9   |
+
+### 3.2 Mobile Application
+
+| Component              | Technology                     | Version |
+|------------------------|--------------------------------|---------|
+| Language               | Kotlin                         | 1.9.0+  |
+| UI Framework           | Jetpack Compose                | Latest  |
+| Dependency Injection   | Hilt                           | Latest  |
+| Architecture           | Clean Architecture + MVVM      | -       |
+| HTTP Client            | Retrofit                       | Latest  |
+| Min SDK                | 26 (Android 8.0)               | -       |
+| Target SDK             | 36                             | -       |
+
+### 3.3 Backend
+
+| Component           | Technology              | Version |
+|---------------------|-------------------------|---------|
+| Language            | Python                  | 3.13.3  |
+| Framework           | Django                  | 5.1.7   |
+| REST Framework      | Django REST Framework   | 3.15.2  |
+| Database Driver     | psycopg2-binary         | 2.9.10  |
+| Neo4j Driver        | neo4j                   | 5.15.0+ |
+| AI Integration      | google-generativeai     | 0.8.3   |
+| WSGI Server         | Gunicorn                | 23.0.0  |
+
+
+### 3.4 Infrastructure
+| Component          | Technology       | Version |
+|--------------------|------------------|---------|
+| Containerization   | Docker           | Latest  |
+| Orchestration      | Docker Compose   | 3.3     |
+| Reverse Proxy      | Nginx            | 1.28-alpine |
+| Database           | PostgreSQL       | 16-alpine  |
+| Graph Database     | Neo4j            | 5.15.0  |
+| Analytics          | Grafana          | Latest  |
+| Cloud Provider     | AWS EC2          | -       |
+
+
+## 4. System Requirements
+
+### 4.1 Development Environment
+
+Minimum Requirements:
+
+* CPU: 4 cores
+* RAM: 8 GB
+* Storage: 20 GB free space
+* OS: Linux, macOS, or Windows 10+
+
+Software Prerequisites:
+
+* Docker 20.10+
+* Docker Compose 1.29+
+* Git 2.30+
+* Node.js 22+ (for frontend development)
+* Python 3.13+ (for backend development)
+* Android Studio (for mobile development)
+
+### 4.2 Production Environment
+
+Server Specifications:
+
+* CPU: 2+ cores
+* RAM: 4 GB minimum, 8 GB recommended
+* Storage: 50 GB+ with SSD
+* Network: Stable internet connection
+
+Software Requirements:
+
+* Docker Engine 20.10+
+* Docker Compose 1.29+
+* Ubuntu 20.04+ or compatible Linux distribution
+
+### 4.3 Client Requirements
+
+Web Browser:
+
+* Chrome 90+
+* Firefox 88+
+* Safari 14+
+* Edge 90+
+* Mobile:
+
+Mobile: 
+
+* Android 8.0 (API 26) or higher
+* 100 MB free storage
+* Internet connection
+
+## 5. Installation & Setup
+### 5.1 Local Development Setup (Web)
+
+Step 1: Clone Repository
+```
+git clone https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots.git
+cd SWE574-ConnectTheDots
+```
+
+Step 2:  Backend Configuration
+```
+cd backend
+cp .env.docker.template .env
+
+# Edit .env.docker with your credentials
+nano .env
+# or
+vim .env
+```
+Copy and paste the following configurations to .env file
+```
+DJANGO_SECRET_KEY=your-secret-key-here
+DJANGO_DEBUG=True
+POSTGRES_USER=myuser
+POSTGRES_PASSWORD=securepassword
+POSTGRES_DB=mydb
+POSTGRES_HOST=db
+POSTGRES_PORT=5432
+NEO4J_URI=bolt://neo4j:7687
+NEO4J_USER=neo4j
+NEO4J_PASSWORD=your-neo4j-password
+GEMINI_API_KEY=your-gemini-api-key
+```
+
+Step 3: Start all services
+
+```
+cd ../infra
+docker compose -f docker-compose.yaml up -d --build
+docker compose -f docker-compose-neo4j.yaml up -d --build
+```
+Step 4: Verify all services
+
+```
+# Check running containers
+docker ps
+
+# Expected services:
+# - api (port 8000)
+# - db (port 5433)
+# - frontend (port 3000)
+# - neo4j (ports 7474, 7687)
+# - grafana (port 3001)
+```
+
+Step 5: Access Applications
+
+```
+Web Frontend: http://localhost:3000
+API Documentation: http://localhost:8000/api/schema/swagger-ui/
+Neo4j Browser: http://localhost:7474 (neo4j/password)
+Grafana: http://localhost:3001 (admin/admin)
+```
+### 5.2 Local Development Setup (Mobile)
+
+Step 1: Open in Android Studio
+
+```
+cd mobile
+# Open this directory in Android Studio
+```
+
+Step 2: Configure Build Variants
+
+```
+Development: Uses staging API (16.171.44.79) (development server api on AWS EC2)
+Production: Uses production API (13.60.88.202) (production server api on AWS EC2)
+```
+
+Step 3: Build and Run
+
+```
+# Debug build
+./gradlew :app:assembleProductionDebug
+
+# Run tests
+./gradlew :app:testProductionDebugUnitTest
+```
+## 6. System Configuration
+### 6.1 Database Configuration
+
+Postgresql Settings
+```
+# backend/backend/settings.py
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.getenv('POSTGRES_DB'),
+        'USER': os.getenv('POSTGRES_USER'),
+        'PASSWORD': os.getenv('POSTGRES_PASSWORD'),
+        'HOST': os.getenv('POSTGRES_HOST'),
+        'PORT': os.getenv('POSTGRES_PORT', 5432),
+    }
+}
+```
+Neo4j Configuration
+
+```
+NEO4J_URI = os.getenv('NEO4J_URI', 'bolt://neo4j:7687')
+NEO4J_USER = os.getenv('NEO4J_USER', 'neo4j')
+NEO4J_PASSWORD = os.getenv('NEO4J_PASSWORD')
+```
+
+CORS Configuration
+
+```
+CORS_ALLOW_ALL_ORIGINS = True  # Development only
+
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:3000",
+    "http://54.163.77.79:3000",
+    "http://16.171.44.79:3000",
+]
+```
+Grafana Setup
+
+```
+# Run setup scripts
+cd infra
+python3 setup_grafana_dashboard_user.py
+python3 setup_grafana_dashboard_space.py
+python3 setup_grafana_dashboard_node.py
+python3 setup_grafana_cards_analytics.py
+```
+## 7. Application Features
+### 7.1 User Management
+### 7.1.1 Registration
+
+Endpoint: POST /api/register/
+
+Features:
+* Username validation
+* Email verification
+* Password strength requirements
+* Automatic profile creation
+
+### 7.1.2 Authentication
+
+Endpoint: POST /api/login/
+
+Token Type: JWT (JSON Web Token)
+
+Token Lifetime: Configurable
+
+Refresh Mechanism: Available
+
+### 7.1.3 User Profiles
+
+Endpoint: GET /api/profiles/{username}/
+
+Editable Fields:
+* Bio (500 characters max)
+* Profession
+* Date of Birth
+* Location (Country, City)
+* Geographic Coordinates
+
+### 7.2 Space Management
+### 7.2.1 Create Space
+
+Endpoint: POST /api/spaces/
+
+Required Fields:
+* Title (max 200 characters)
+* Description
+* Tags (optional)
+* Location (optional)
+
+### 7.2.2 Join/Leave Space
+
+Join: POST /api/spaces/{id}/join/
+
+Leave: POST /api/spaces/{id}/leave/
+
+Auto-Collaboration: Creator automatically becomes collaborator
+
+### 7.2.3 Space Discovery
+
+Trending: GET /api/spaces/trending/
+
+New Spaces: GET /api/spaces/new/
+
+Search: GET /api/search/?q={query}
+
+### 7.3 Graph Features
+### 7.3.1 Node Management
+
+Add Node: POST /api/spaces/{id}/add-node/
+
+View Nodes: GET /api/spaces/{id}/nodes/
+
+Wikidata Integration: Automatic property fetching
+
+Node Properties: Custom key-value pairs
+
+### 7.3.2 Edge Management
+
+Add Edge: POST request with source/target nodes
+
+View Edges: GET /api/spaces/{id}/edges/
+
+Relationship Types: Customizable via Wikidata properties
+
+### 7.3.3 Graph Search
+
+Text Search: GET /api/spaces/{id}/search/text/?q={query}
+
+Property Search: GET /api/spaces/{id}/search/properties/
+
+Advanced Query: POST /api/spaces/{id}/search/query/
+
+### 7.4 Discussion System
+### 7.4.1 View Discussions
+
+Endpoint: GET /api/spaces/{id}/discussions/
+
+Access: Public (no authentication required)
+
+Ordering: Chronological
+
+### 7.4.2 Add Discussion
+
+Endpoint: POST /api/spaces/{id}/discussions/add/
+
+Requirement: Must be space collaborator
+
+Validation: Non-empty text required
+
+### 7.4.3 React to Discussions
+
+Endpoint: POST/DELETE /api/spaces/{id}/discussions/{discussion_id}/react/
+
+Values: Upvote (+1), Downvote (-1)
+
+Toggle: Same vote removes reaction
+
+### 7.4.4 Delete Discussion
+
+Endpoint: DELETE /api/spaces/{id}/discussions/{discussion_id}/delete/
+
+Authorization: Admin or Space Moderator only
+
+### 7.5 Reporting System
+### 7.5.1 Report Content
+
+Endpoint: POST /api/reports/
+
+Report Types:
+* Space
+* Discussion
+* User
+* Report Reasons:
+* Spam
+* Inappropriate content
+* Harassment
+* Misinformation
+
+### 7.5.2 Manage Reports (Admin/Moderator)
+
+View Open: GET /api/reports/open/
+
+View Dismissed: GET /api/reports/dismissed/
+
+View Archived: GET /api/reports/archived/
+
+## 8. API Documentation
+### 8.1 Authentication Endpoints
+| Method | Endpoint        | Description        | Auth Required |
+|--------|-----------------|--------------------|---------------|
+| POST   | /api/register/  | Register new user  | No            |
+| POST   | /api/login/     | Login user         | No            |
+
+### 8.2 Space Endpoints
+| Method | Endpoint                                   | Description               | Auth Required |
+|--------|--------------------------------------------|---------------------------|---------------|
+| GET    | /api/spaces/                               | List all spaces           | Yes           |
+| POST   | /api/spaces/                               | Create space              | Yes           |
+| GET    | /api/spaces/{id}/                          | Get space details         | Yes           |
+| PUT    | /api/spaces/{id}/                          | Update space              | Yes (Owner)   |
+| DELETE | /api/spaces/{id}/                          | Delete space              | Yes (Owner)   |
+| POST   | /api/spaces/{id}/join/                     | Join space                | Yes           |
+| POST   | /api/spaces/{id}/leave/                    | Leave space               | Yes           |
+| GET    | /api/spaces/{id}/check-collaborator/       | Check membership          | Yes           |
+| GET    | /api/spaces/trending/                     | Get trending spaces       | Yes           |
+| GET    | /api/spaces/new/                          | Get newest spaces         | Yes           |
+
+### 8.3 Discussion Endpoints
+
+| Method | Endpoint                                                   | Description             | Auth Required        |
+|--------|------------------------------------------------------------|-------------------------|----------------------|
+| GET    | /api/spaces/{id}/discussions/                              | List discussions        | No                   |
+| POST   | /api/spaces/{id}/discussions/add/                          | Add discussion          | Yes (Collaborator)   |
+| POST   | /api/spaces/{id}/discussions/{did}/react/                  | React to discussion     | Yes                  |
+| DELETE | /api/spaces/{id}/discussions/{did}/react/                  | Remove reaction         | Yes                  |
+| DELETE | /api/spaces/{id}/discussions/{did}/delete/                 | Delete discussion       | Yes (Admin/Mod)      |
+
+### 8.4 Graph Endpoints
+
+| Method | Endpoint                                   | Description             | Auth Required        |
+|--------|--------------------------------------------|-------------------------|----------------------|
+| POST   | /api/spaces/{id}/add-node/                 | Add node to graph       | Yes (Collaborator)   |
+| GET    | /api/spaces/{id}/nodes/                    | Get all nodes           | Yes                  |
+| GET    | /api/spaces/{id}/edges/                    | Get all edges           | Yes                  |
+| GET    | /api/spaces/{id}/snapshots/                | Get graph snapshots     | Yes                  |
+| GET    | /api/spaces/{id}/graph-search/             | Search graph            | Yes                  |
+
+### 8.5 Admin Endpoints
+
+| Method | Endpoint                          | Description               | Auth Required |
+|--------|-----------------------------------|---------------------------|---------------|
+| POST   | /api/auth/assign-moderator/       | Assign moderator          | Admin         |
+| POST   | /api/auth/remove-moderator/       | Remove moderator          | Admin         |
+| POST   | /api/auth/change-user-type/       | Change user type          | Admin         |
+| GET    | /api/auth/users/                  | List users by type        | Admin         |
+| GET    | /api/dashboard/stats/             | Get dashboard stats       | Admin         |
+
+## 9. Database Schema
+### 9.1 Core Models
+
+### User (Django Built-in)
+* id: Integer (Primary Key)
+* username: String (Unique, Max 150)
+* email: String (Unique)
+* password: Hashed String
+* is_staff: Boolean
+* is_active: Boolean
+* date_joined: DateTime
+
+### Profile
+* id: Integer (Primary Key)
+* user: ForeignKey → User (One-to-One)
+* user_type: Integer (1=Admin, 2=Moderator, 3=User)
+* profession: String (Max 100, Optional)
+* bio: Text (Max 500, Optional)
+* dob: Date (Optional)
+* country: String (Max 100, Optional)
+* city: String (Max 100, Optional)
+* latitude: Float (Optional)
+* longitude: Float (Optional)
+* location_name: String (Max 255, Optional)
+* report_count: Integer (Default 0)
+* is_reported: Boolean (Default False)
+* is_archived: Boolean (Default False)
+* created_at: DateTime
+* updated_at: DateTime
+
+### Space
+* id: Integer (Primary Key)
+* title: String (Max 200)
+* description: Text
+* creator: ForeignKey → User
+* collaborators: ManyToMany → User
+* tags: ManyToMany → Tag
+* country: String (Max 100, Optional)
+* city: String (Max 100, Optional)
+* district: String (Max 100, Optional)
+* street: String (Max 150, Optional)
+* latitude: Float (Optional)
+* longitude: Float (Optional)
+* report_count: Integer (Default 0)
+* is_reported: Boolean (Default False)
+* is_archived: Boolean (Default False)
+* created_at: DateTime
+
+### Tag
+* id: Integer (Primary Key)
+* name: String (Max 50, Unique)
+* wikidata_id: String (Max 20, Optional)
+* wikidata_label: String (Max 100, Optional)
+
+### Node
+* id: Integer (Primary Key)
+* space: ForeignKey → Space
+* wikidata_id: String (Max 20)
+* label: String (Max 200)
+* description: Text (Optional)
+* created_by: ForeignKey → User
+* created_at: DateTime
+
+### Edge
+* id: Integer (Primary Key)
+* space: ForeignKey → Space
+* source_node: ForeignKey → Node
+* target_node: ForeignKey → Node
+* wikidata_property_id: String (Max 20, Optional)
+* property_label: String (Max 200, Optional)
+* created_by: ForeignKey → User
+* created_at: DateTime
+
+### Discussion
+* id: Integer (Primary Key)
+* space: ForeignKey → Space
+* user: ForeignKey → User
+* text: Text
+* created_at: DateTime
+
+### DiscussionReaction
+* id: Integer (Primary Key)
+* discussion: ForeignKey → Discussion
+* user: ForeignKey → User
+* value: Integer (1=Upvote, -1=Downvote)
+* created_at: DateTime
+* Unique Constraint: (discussion, user)
+
+### 9.2 Neo4j Graph Schema
+### Node Structure
+```
+(:WikidataEntity {
+  wikidata_id: String,
+  label: String,
+  description: String,
+  space_id: Integer
+})
+```
+### Property Structure
+
+```
+(:WikidataEntity)-[:RELATED_TO {
+  property_id: String,
+  property_label: String
+}]->(:WikidataEntity)
+```
+
+## 10. User Roles & Permissions
+### 10.1 User Types
+### 10.1.1 Regular User (Type 3)
+Capabilities:
+
+* Create spaces
+* Join/leave spaces
+* Add nodes and edges (as collaborator)
+* Add discussions (as collaborator)
+* React to discussions
+* Report content
+* Edit own profile
+
+Restrictions:
+
+* Cannot delete others' content
+* Cannot access admin dashboard
+* Cannot moderate spaces
+
+### 10.1.2 Moderator (Type 2)
+Inherited from User, plus:
+
+* Delete discussions in assigned spaces
+* Manage reports for assigned spaces
+* View moderator dashboard
+
+Restrictions:
+
+* Cannot assign other moderators
+* Cannot change user types
+* Limited to assigned spaces
+
+### 10.1.3 Admin (Type 1)
+Full System Access:
+
+* All user capabilities
+* Delete any content
+* Assign/remove moderators
+* Change user types
+* Archive users/spaces
+* Access full admin dashboard
+* View all reports
+* Manage system-wide settings
+
+## 11. Deployment Guide
+### 11.1 Development Deployment
+
+```
+# Navigate to infrastructure directory
+cd infra
+
+# Start all services
+docker compose -f docker-compose.yaml up -d --build
+docker compose -f docker-compose-neo4j.yaml up -d --build
+
+# Check logs
+docker compose -f docker-compose.yaml logs -f api
+
+# Stop services
+docker compose -f docker-compose.yaml down
+docker compose -f docker-compose-neo4j.yaml down
+```
+### 11.2 Production Deployment
+
+```
+# On production server
+cd /home/ubuntu/Connect-The-Dots
+
+# Pull latest code
+git pull origin main
+
+# Copy environment file
+cp /home/ubuntu/.env backend/.env
+
+# Build and deploy
+docker compose -f infra/docker-compose.prod.yaml up -d --build
+
+# Run migrations
+docker exec <api-container-name> python manage.py migrate
+```
+
+```
+# On Neo4j server
+cd /home/ubuntu/Connect-The-Dots
+
+# Pull latest code
+git pull origin main
+
+# Copy environment file
+cp /home/ubuntu/.env backend/.env
+
+# Build and deploy
+docker compose -f infra/docker-compose-neo4j.yaml up -d --build
+
+```
+### 11.3 Automated Deployment (CI/CD)
+
+Trigger: Push to main or develop branch
+
+Platform: GitHub Actions
+
+Target: AWS EC2 instances
+
+Process:
+* Run tests
+* Whitelist GitHub runner IP
+* SSH into EC2
+* Pull latest code
+* Rebuild containers
+* Run migrations
+* Remove runner IP whitelist
+
+## 12. Monitoring & Analytics
+### 12.1 Grafana Dashboards
+
+Access: http://localhost:3001 (or production URL:3001)
+Credentials: admin/admin
+
+Available Dashboards:
+
+User Analytics
+
+* Daily new user registrations
+* Weekly active users
+* Monthly user growth
+* User distribution by location
+
+Space Analytics
+
+* Space creation trends
+* Most active spaces
+* Collaborator statistics
+* Discussion activity
+
+Node Analytics
+
+* Node creation over time
+* Most connected nodes
+* Graph growth metrics
+
+### 12.2 Setup Commands
+
+```
+cd infra
+python3 setup_grafana_dashboard_user.py
+python3 setup_grafana_dashboard_space.py
+python3 setup_grafana_dashboard_node.py
+python3 setup_grafana_cards_analytics.py
+```
+
+### 12.3 Application Logs
+
+```
+# View API logs
+docker logs -f <api-container-name>
+
+# View database logs
+docker logs -f <db-container-name>
+
+# View all service logs
+docker compose -f infra/docker-compose.yaml logs -f
+```
+
+### 12.4 Health Checks
+
+PostgreSQL:
+
+```
+docker exec <db-container> pg_isready -U <username>
+```
+
+Django API:
+
+```
+curl http://localhost:8000/api/
+```
+
+Frontend:
+
+```
+curl http://localhost:3000
+```
+
+Grafana:
+
+```
+curl http://localhost:3001/api/health
+```
+
+## 13. Maintenance & Updates
+### 13.1  Backup Procedures
+
+Database Backup
+```
+# PostgreSQL backup
+docker exec <db-container> pg_dump -U <username> <dbname> > backup_$(date +%Y%m%d).sql
+
+# Restore from backup
+docker exec -i <db-container> psql -U <username> <dbname> < backup.sql
+```
+Volume Backup
+
+```
+# Backup Docker volumes
+docker run --rm -v postgres_data:/data -v $(pwd):/backup \
+  alpine tar czf /backup/postgres_backup.tar.gz /data
+```
+
+## 13.2 Update Procedures
+
+```
+# Backend
+cd backend
+pip install --upgrade -r requirements.txt
+
+# Frontend
+cd frontend
+npm update
+```
+## 13.3 Update Docker Images
+
+```
+# Pull latest base images
+docker compose pull
+
+# Rebuild containers
+docker compose up -d --build
+```
+
+
 ---
 
 # User Manual
