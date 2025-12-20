@@ -1523,7 +1523,7 @@ From the "Reason for report" dropdown, select one of the following:
 
 4.5 The modal will automatically close after 1.5 seconds.
 
-# Managing Reports (Admins & Moderators -> User Type 3 and 2)
+# Managing Reports (Admins & Moderators)
 
 ## 1 Accessing the Reports Dashboard
 
