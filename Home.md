@@ -60,4 +60,5 @@ Welcome to the SWE574-ConnectTheDots wiki!
 # Report
 
 [System Manual](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/System-Manual)
+
 [Status of Deployment](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Status-of-Deployment)
