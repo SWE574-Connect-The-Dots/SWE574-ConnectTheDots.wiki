@@ -161,3 +161,19 @@ Permission Levels:
 * Moderators: Can only manage reports within their assigned spaces
 * Moderators cannot dismiss profile reports (Admin-only)
 
+## 2. Viewing Reports
+
+2.1 Default View (Open Reports)
+
+The Reports Dashboard displays Open reports by default.
+
+Reports are grouped by content (same content with multiple reports is shown as one group).
+
+Each report group displays:
+* Content Type: Space, Node, Discussion, or Profile
+* Content Name/Description: Title or preview of the reported content
+* Number of Reports: Total count of reports for this item
+* Report Reasons: List of reasons provided by reporters
+* Reporters: Usernames of users who submitted reports
+* Date of First Report: When the first report was submitted
+* Action Buttons: Dismiss, Archive, or Delete (depending on content type)
