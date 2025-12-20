@@ -16,7 +16,7 @@ Repository: https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots
 
 Tag Version : V0.9
 
-Deployment:13.60.88.202:3000
+Deployment: 13.60.88.202:3000
 
 ---
 
@@ -26,19 +26,19 @@ Deployment:13.60.88.202:3000
 * [List of Deliverables](#list-of-deliverables)
 * [Application Videos](#application-videos)
 * [Demo User Information](#demo-user-information)
-* [Project Overview](#project-overiview)
+* [Project Overview](#project-overview)
 * [Software Requirements Spesifications](#software-requirements-spesifications)
 * [Status of the Project](#status-of-the-project)
 * [Design](#design)
 * [System Manual](#system-manual)
+* [User Manual](#user-manual)
 * [Test Results](#test-results)
+
 ---
 
 # Honor Codes
-A declaration that all work in the project you submit is performed by yourself, and the
-declaration of any 3rd party software you used to abide by the licenses. The hard copy
-must be signed by all members. See HONOR code. Each individual must sign a separate
-declaration.
+A declaration that all work in the project you submit is performed by yourself...
+
 ---
 
 # List Of Deliverables
@@ -46,9 +46,7 @@ declaration.
 ---
 
 # Application Videos
-
-* Mobile : https://drive.google.com/file/d/1-k_mb2vfE9-6XmzvRf_2ZbHI4KMCLfN4/view?usp=sharing
-
+* Mobile : https://drive.google.com/file/...
 * Web : 
 
 ---
@@ -56,13 +54,10 @@ declaration.
 # Demo User Information
 
 ---
-# Project Overview
-an executive summary of what was to be built and what was
-actually delivered.
----
 
-# Demo User Information
-Demo user information I need when testing your deployed application
+# Project Overview
+An executive summary of what was to be built...
+
 ---
 
 # Software Requirements Spesifications
@@ -70,8 +65,8 @@ Demo user information I need when testing your deployed application
 ---
 
 # Status of the Project
-Status of your project: the status of each requirement (completed, not completed where
-completed means it is documented, tested, and deployed)
+Status of your project...
+
 ---
 
 # Design
@@ -87,6 +82,3 @@ completed means it is documented, tested, and deployed)
 ---
 
 # Test Results
-
-
-
