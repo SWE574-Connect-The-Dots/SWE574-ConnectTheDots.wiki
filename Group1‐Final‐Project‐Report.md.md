@@ -708,6 +708,51 @@ Pulls latest code, rebuilds containers, and runs migrations
 ---
 # Design
 
+## Back Office Initial Designs
+
+<img width="934" height="580" alt="Screenshot 2025-10-19 at 18 56 03" src="https://github.com/user-attachments/assets/690b7a20-34ea-4a9f-ae7a-1cfc5b9502cc" />
+<img width="934" height="578" alt="Screenshot 2025-10-19 at 18 56 30" src="https://github.com/user-attachments/assets/483933fe-8dab-4d2e-8a2c-9cb6f808040b" />
+<img width="936" height="580" alt="Screenshot 2025-10-19 at 18 56 42" src="https://github.com/user-attachments/assets/e8ba918d-1b08-412d-8ca7-5715a8ba8f34" />
+<img width="930" height="576" alt="Screenshot 2025-10-19 at 18 57 08" src="https://github.com/user-attachments/assets/736e8b26-5499-408d-802b-f76dbf13ce2c" />
+
+
+## Reporting
+
+Reporting a space and a discussion comment
+<img alt="Screenshot 2025-10-19 at 19 19 35" src="https://github.com/user-attachments/assets/78229ba2-a4b7-46ae-b843-2242abe9eb1c" />
+
+Reporting a Node
+<img alt="Screenshot 2025-10-19 at 19 32 36" src="https://github.com/user-attachments/assets/65040b33-77f9-4e69-94f7-ba2bfe69162f" />
+
+Activity Stream
+
+<img alt="Screenshot 2025-10-19 at 20 13 49" src="https://github.com/user-attachments/assets/e01a25a6-0e5c-424d-bc7a-c53132d35433" />
+
+
+Space Specific Analytics Screen
+
+<img alt="Screenshot 2025-10-27 at 19 42 30" src="https://github.com/user-attachments/assets/b1b621f9-dffb-4567-b33b-c750550b0769" />
+
+### Registration and Login
+<img width="184" height="370" alt="image" src="https://github.com/user-attachments/assets/ec058cd1-7621-4a8b-8772-267049b4f0fb" />                      <img width="182" height="372" alt="image" src="https://github.com/user-attachments/assets/8e1f8375-50d7-422d-8dbc-d7d639308cf4" />
+
+### Profile Page
+<img width="172" height="600" alt="image" src="https://github.com/user-attachments/assets/0ceb111d-55ed-4801-9481-d91a58fe2ae4" />
+<img width="240" height="515" alt="image" src="https://github.com/user-attachments/assets/d37fb810-f720-408e-94db-4348d72c5a2e" />
+<img width="240" height="515" alt="image" src="https://github.com/user-attachments/assets/31f7fcb8-9843-4082-b961-74fd015ffd37" />
+
+### Edit Profile Page
+<img width="599" height="514" alt="image" src="https://github.com/user-attachments/assets/9b3ce3eb-bf17-449c-b183-7c20437a574b" />
+
+### Feed page
+<img width="256" height="565" alt="image" src="https://github.com/user-attachments/assets/10c969dd-56dd-4d0b-ab37-2ab18f764648" />
+
+### Space Details Page
+<img width="225" height="738" alt="image" src="https://github.com/user-attachments/assets/80e0fdcd-a61a-40b7-bc63-ed9c67f78a11" />
+<img width="640" height="562" alt="image" src="https://github.com/user-attachments/assets/92915a67-8602-433f-b7e0-ef70088d56db" />
+<img width="1142" height="730" alt="image" src="https://github.com/user-attachments/assets/7a45ee12-4453-4003-a4df-26b7410ea8f9" />
+<img width="1071" height="642" alt="image" src="https://github.com/user-attachments/assets/5881cd85-87b8-4c18-b5ca-823d3e43238f" />
+
 ## Activity Diagrams
 
 ### User Logout
