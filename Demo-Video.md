@@ -41,3 +41,28 @@
 |Design drawings are required for the screens used in the Android application. The mockups should provide page previews of the main features, including graph visualization, space management, discussions, and search|[Designs](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Mockup)|[#13](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/13)|[figma](https://www.figma.com/design/FhB4LUCMxg8UQ19lLP2FGS/ConnectTheDots?node-id=2-57&p=f&t=lksHvhUX65CZfcq0-0)|
 |Creating UML diagrams|[UMLs](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/UMLDiagrams)|[#50](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/50)|-|
 |Our team needs to prepare a structured Milestone Report for the first customer milestone. The template will be used collaboratively by all team members to document progress, outcomes, and deliverables in a clear and academic format suitable for submission and presentation|-|[#51](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/51)|[notion](https://www.notion.so/Milestone-Report-Template-28f41ca10d0a80a68193f257c6497777)|
+
+
+###  Most complex functionality that I have worked on
+* Throughout the project, I was mainly involved in the development of the mobile application. During this process, I also had the opportunity to work with an architectural approach that I do not actively use in my current professional work. At the beginning, it took some time to understand how the architecture handled state management. The most challenging period for me was the initial phase when I first moved into the development stage of the project. However, since I was initially responsible for developing more basic pages, the level of difficulty gradually decreased over time. In later stages, I started to face challenges again, particularly during the implementation of functionalities related to space. Both the complexity of the concept itself and the need to progress as parallel as possible with the web side introduced several constraints. Additionally, because we were using a relatively complex architectural model, managing states and handling different cases in a growing project became challenging. One of the screens where I spent the most time and faced the most difficulty was the home page. Due to the complex and heavy response structures received from the API, as well as the impact of button state changes on the screen flow, managing the application flows became particularly challenging.
+* <img width="200" height="400" alt="image" src="https://github.com/user-attachments/assets/d27a8231-440d-4df2-a19e-1883131921c7" />
+
+## Code Reviews
+
+| Review Link | Review Status | Development Owner| Conversation | 
+|-------------|---------------|-------------------|--------------|
+|[#14](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/14)| Approved | Yasemin Tangül |-|
+|[#19](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/19)| Approved | Gamze Güneri |-|
+|[#21](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/21)| Approved | Yusuf Bayam |-|
+|[#34](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/34)| Approved | Yusuf Bayam |-|
+|[#38](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/38)| Approved | Yusuf Bayam |Change requested and after the updates PR is approved|
+|[#49](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/49)| Approved | Batuhan Cömert |-|
+|[#77](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/77)| Approved | Yasemin Tangül |-|
+|[#98](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/98)| Approved | Gamze Güneri |-|
+|[#103](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/103)| Approved | Yusuf Bayam |-|
+|[#106](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/106)| Approved | Yasemin Tangül |-|
+|[#120](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/120)| Approved | Batuhan Cömert |-|
+|[#123](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/123)| Approved | Yusuf Bayam |-|
+|[#155](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/155)| Approved | Batuhan Cömert |-|
+|[#163](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/163)| Approved | Yasemin Tangül |Pre-release PR|
+|[#170](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/170)| Approved | Yasemin Tangül |Grafana Configuration PR for release|
