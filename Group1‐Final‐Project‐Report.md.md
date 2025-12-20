@@ -104,7 +104,7 @@ A declaration that all work in the project you submit is performed by yourself..
 ---
 
 # Application Videos
-* Mobile : https://drive.google.com/file/...
+* Mobile : https://drive.google.com/file/d/1-k_mb2vfE9-6XmzvRf_2ZbHI4KMCLfN4/view?usp=sharing
 * Web : https://drive.google.com/file/d/1aEl2GGNB25lBteWDdnxfFT2CV74BNWQS/view
 
 ---
