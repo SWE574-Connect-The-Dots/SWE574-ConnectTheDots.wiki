@@ -456,4 +456,153 @@ View Archived: GET /api/reports/archived/
 | GET    | /api/auth/users/                  | List users by type        | Admin         |
 | GET    | /api/dashboard/stats/             | Get dashboard stats       | Admin         |
 
+# 9. Database Schema
+## 9.1 Core Models
 
+### User (Django Built-in)
+* id: Integer (Primary Key)
+* username: String (Unique, Max 150)
+* email: String (Unique)
+* password: Hashed String
+* is_staff: Boolean
+* is_active: Boolean
+* date_joined: DateTime
+
+### Profile
+* id: Integer (Primary Key)
+* user: ForeignKey → User (One-to-One)
+* user_type: Integer (1=Admin, 2=Moderator, 3=User)
+* profession: String (Max 100, Optional)
+* bio: Text (Max 500, Optional)
+* dob: Date (Optional)
+* country: String (Max 100, Optional)
+* city: String (Max 100, Optional)
+* latitude: Float (Optional)
+* longitude: Float (Optional)
+* location_name: String (Max 255, Optional)
+* report_count: Integer (Default 0)
+* is_reported: Boolean (Default False)
+* is_archived: Boolean (Default False)
+* created_at: DateTime
+* updated_at: DateTime
+
+### Space
+* id: Integer (Primary Key)
+* title: String (Max 200)
+* description: Text
+* creator: ForeignKey → User
+* collaborators: ManyToMany → User
+* tags: ManyToMany → Tag
+* country: String (Max 100, Optional)
+* city: String (Max 100, Optional)
+* district: String (Max 100, Optional)
+* street: String (Max 150, Optional)
+* latitude: Float (Optional)
+* longitude: Float (Optional)
+* report_count: Integer (Default 0)
+* is_reported: Boolean (Default False)
+* is_archived: Boolean (Default False)
+* created_at: DateTime
+
+### Tag
+* id: Integer (Primary Key)
+* name: String (Max 50, Unique)
+* wikidata_id: String (Max 20, Optional)
+* wikidata_label: String (Max 100, Optional)
+
+### Node
+* id: Integer (Primary Key)
+* space: ForeignKey → Space
+* wikidata_id: String (Max 20)
+* label: String (Max 200)
+* description: Text (Optional)
+* created_by: ForeignKey → User
+* created_at: DateTime
+
+### Edge
+* id: Integer (Primary Key)
+* space: ForeignKey → Space
+* source_node: ForeignKey → Node
+* target_node: ForeignKey → Node
+* wikidata_property_id: String (Max 20, Optional)
+* property_label: String (Max 200, Optional)
+* created_by: ForeignKey → User
+* created_at: DateTime
+
+### Discussion
+* id: Integer (Primary Key)
+* space: ForeignKey → Space
+* user: ForeignKey → User
+* text: Text
+* created_at: DateTime
+
+### DiscussionReaction
+* id: Integer (Primary Key)
+* discussion: ForeignKey → Discussion
+* user: ForeignKey → User
+* value: Integer (1=Upvote, -1=Downvote)
+* created_at: DateTime
+* Unique Constraint: (discussion, user)
+
+## 9.2 Neo4j Graph Schema
+### Node Structure
+```
+(:WikidataEntity {
+  wikidata_id: String,
+  label: String,
+  description: String,
+  space_id: Integer
+})
+```
+### Property Structure
+
+```
+(:WikidataEntity)-[:RELATED_TO {
+  property_id: String,
+  property_label: String
+}]->(:WikidataEntity)
+```
+
+# 10. User Roles & Permissions
+## 10.1 User Types
+### 10.1.1 Regular User (Type 3)
+Capabilities:
+
+* Create spaces
+* Join/leave spaces
+* Add nodes and edges (as collaborator)
+* Add discussions (as collaborator)
+* React to discussions
+* Report content
+* Edit own profile
+
+Restrictions:
+
+* Cannot delete others' content
+* Cannot access admin dashboard
+* Cannot moderate spaces
+
+### 10.1.2 Moderator (Type 2)
+Inherited from User, plus:
+
+* Delete discussions in assigned spaces
+* Manage reports for assigned spaces
+* View moderator dashboard
+
+Restrictions:
+
+* Cannot assign other moderators
+* Cannot change user types
+* Limited to assigned spaces
+
+### 10.1.3 Admin (Type 1)
+Full System Access:
+
+* All user capabilities
+* Delete any content
+* Assign/remove moderators
+* Change user types
+* Archive users/spaces
+* Access full admin dashboard
+* View all reports
+* Manage system-wide settings
