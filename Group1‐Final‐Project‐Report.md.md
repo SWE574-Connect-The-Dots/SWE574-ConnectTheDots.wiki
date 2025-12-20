@@ -126,6 +126,11 @@ Deployment: 13.60.88.202:3000
         * [Activity Stream](#activity-stream-1)
             * [Viewing Activity Stream](#viewing-activity-stream)
 * [Test Results](#test-results)
+    * [Automated Unit Tests](#automated-unit-tests)
+        * [Web Testing](#web-testing)
+        * [Mobile Testing](#mobile-testing)
+    * [Unit Test Coverage Report](#unit-test-coverage-report)
+    * [Manuel Tests](#manuel-tests)
 
 
 ---
