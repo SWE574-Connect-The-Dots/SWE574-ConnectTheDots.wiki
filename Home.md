@@ -67,3 +67,5 @@ Welcome to the SWE574-ConnectTheDots wiki!
 [User Manual - Report](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/User-Manul-%E2%80%90-Report)
 
 [User Manual - Voting](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/User-Manual-%E2%80%90-Voting)
+
+[User Manual - Mobile](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/User-Manual-%E2%80%90-Mobile)
