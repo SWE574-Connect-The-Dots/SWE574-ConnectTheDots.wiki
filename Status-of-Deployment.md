@@ -1,8 +1,11 @@
 .# Status of Deployment
 
 Local: `http://0.0.0.0:3000/`
+
 Test Server: `16.171.44.79:3000`
+
 Production Server: `13.60.88.202:3000`
+
 Neo4j Server: `13.60.235.0:7474`
 
 ## Deployment Architecture
@@ -90,7 +93,7 @@ The project has an **automated deployment pipeline** using GitHub Actions:
 
 ### Manual Deployment:
 
-Simple bash script ([[deploy.sh](http://deploy.sh/)](http://deploy.sh/)) available for manual deployments
+Simple bash script `deploy.sh` available for manual deployments
 Pulls latest code, rebuilds containers, and runs migrations
 
 ## Current Deployment Status:
