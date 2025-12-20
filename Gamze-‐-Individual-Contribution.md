@@ -19,7 +19,8 @@ My most significant contribution was the conception, design and implementation o
 Rather than working in isolation within a single module, my contributions supported the project flow by shaping product direction, implementing critical features, validating system behavior and preparing the platform for final delivery.
 
 ---
-## Demo
+
+## Demo
 
 ### Back-Office Administration Module
 
