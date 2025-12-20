@@ -152,6 +152,21 @@ A declaration that all work in the project you submit is performed by yourself..
 
 # Demo User Information
 
+Production ip address : http://13.60.88.202:3000/
+
+Access Information(this account already created, you can login with username and password):
+regular user:
+username: freya
+email : [freya@email.com](mailto:freya@email.com)
+passowrd: freya123
+profession : gardener
+date of birth : 01/01/1995
+country : Italy , Lusiana
+
+admin access
+username : admin , password: admin
+
+Mobile .apk drive link: https://drive.google.com/file/d/1RedqUrqyOo56tmUfhoqPUXQXXl9jkxuy/view?usp=sharing
 ---
 
 # Project Overview (Executive Summary)
