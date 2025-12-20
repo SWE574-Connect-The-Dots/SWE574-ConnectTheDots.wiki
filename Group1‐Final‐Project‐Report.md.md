@@ -83,9 +83,7 @@ Deployment: 13.60.88.202:3000
         * [2. Viewing Discussions](#2-viewing-discussions)
     * [Activity Stream](#activity-stream)
         * [1. Viewing the Activity Stream](#1-viewing-the-activity-stream)
-
-
-* [Mobile User Manual](#mobile-user-manual)
+    * [Mobile User Manual](#mobile-user-manual)
         * [Profile](#profile)
             * [Accessing Your Profile](#accessing-your-profile)
             * [Accessing Other User Profile](#accessing-other-user-profile)
