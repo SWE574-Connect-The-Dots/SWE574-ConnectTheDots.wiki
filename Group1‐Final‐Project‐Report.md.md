@@ -74,13 +74,7 @@ Deployment: 13.60.88.202:3000
         * [Prerequisites](#prerequisites)
         * [Step-by-Step Instructions](#step-by-step-instructions)
     * [Reporting (User Type 1 - Regular User)](#reporting-user-type-1---regular-user)
-        * [1. Reporting a Space](#1-reporting-a-space)
-        * [2. Reporting a Discussion Comment](#2-reporting-a-discussion-comment)
-        * [3. Reporting a Node](#3-reporting-a-node)
-        * [4. Reporting a User](#4-reporting-a-user)
     * [Managing Reports (Admins & Moderators)](#managing-reports-admins--moderators)
-        * [1. Accessing the Reports Dashboard](#1-accessing-the-reports-dashboard)
-        * [2. Viewing Reports](#2-viewing-reports)
 
 * [Test Results](#test-results)
 
@@ -1397,7 +1391,7 @@ You can report the followings :
 | Discussion   | A comment in a space         | Discussion item → Space Actions button → "Report"          |
 | Profile      | A user profile               | Profile page → "Report" button                       |
 
-## 1. Reporting a Space 
+## 1 Reporting a Space 
 
 1.1 Navigate to the space you want to report.
 
@@ -1463,7 +1457,7 @@ From the "Reason for report" dropdown, select one of the following:
 2.7 The modal will automatically close after 1.5 seconds.
 
 
-## 3. Reporting a Node
+## 3 Reporting a Node
 
 3.1 Navigate to the space containing the node.
 
@@ -1500,7 +1494,7 @@ From the "Reason for report" dropdown, select one of the following:
 3.8 The modal will automatically close after 1.5 seconds.
 
 
-## 4. Reporting a User
+## 4 Reporting a User
 
 4.1 Navigate to the user's profile page by clicking their username in the space collaborators or from the activity stream.
 
@@ -1531,7 +1525,7 @@ From the "Reason for report" dropdown, select one of the following:
 
 # Managing Reports (Admins & Moderators -> User Type 3 and 2)
 
-## 1. Accessing the Reports Dashboard
+## 1 Accessing the Reports Dashboard
 
 1.1 Log in with an Admin or Moderator account.
 
@@ -1549,7 +1543,7 @@ Permission Levels:
 * Moderators: Can only manage reports within their assigned spaces
 * Moderators cannot dismiss profile reports (Admin-only)
 
-## 2. Viewing Reports
+## 2 Viewing Reports
 
 2.1 Default View (Open Reports)
 
