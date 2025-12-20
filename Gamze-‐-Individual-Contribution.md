@@ -38,9 +38,7 @@ Analytics.jsx
 Overview.jsx
 Users.jsx
 
-Related Issues:
-
-#48, #99, #200
+Related Issues: #48, #99, #200
 
 ### AI-Powered Space Summary
 
@@ -57,8 +55,8 @@ Related Code:
 Frontend: SpaceDetails.jsx (AI Summary UI)
 Backend: views.py (AI endpoint)
 
-Related Issues:
-#189, #220, #222
+Related Issues: #189, #220, #222
+
 ---
 ## Challenges
 
