@@ -69,5 +69,7 @@ From the "Reason for report" dropdown, select one of the following:
 * * Offensive language
 
 2.5 Click "Submit Report" to submit your report.
+
 2.6 Wait for the confirmation message: "Thank you for your report. We will review it shortly."
+
 2.7 The modal will automatically close after 1.5 seconds.
