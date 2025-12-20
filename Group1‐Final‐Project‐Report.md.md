@@ -132,10 +132,10 @@ Deployment: 13.60.88.202:3000
     * [Unit Test Coverage Report](#unit-test-coverage-report)
     * [Manuel Tests](#manuel-tests)
         * [Voting](#manual-voting)
-            * [Discussion](#manual-discussion)
-            * [Activity Stream](#manual-activity-stream)
-            * [Report, Archive & Dismiss](#manual-report-archive-dismiss)
-            * [Map](#manual-map)
+        * [Discussion](#manual-discussion)
+        * [Activity Stream](#manual-activity-stream)
+        * [Report, Archive & Dismiss](#manual-report-archive-dismiss)
+        * [Map](#manual-map)
 
 
 ---
