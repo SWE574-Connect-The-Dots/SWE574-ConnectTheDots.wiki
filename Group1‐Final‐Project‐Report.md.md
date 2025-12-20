@@ -103,8 +103,14 @@ Deployment: 13.60.88.202:3000
 ---
 
 # Honor Codes
-A declaration that all work in the project you submit is performed by yourself...
+
 <img width="715" height="357" alt="Ekran görüntüsü 2025-12-20 233524" src="https://github.com/user-attachments/assets/b66ad806-2d04-45fb-a12d-66b22bc8b8a6" />
+
+![WhatsApp Image 2025-12-20 at 23 46 03](https://github.com/user-attachments/assets/ceee7320-86bf-409b-a4f1-c431169622da)
+
+<img width="527" height="270" alt="Screenshot from 2025-12-20 23-46-28" src="https://github.com/user-attachments/assets/f313e45e-13e0-4df3-868e-6355b5bee146" />
+
+
 
 ---
 
