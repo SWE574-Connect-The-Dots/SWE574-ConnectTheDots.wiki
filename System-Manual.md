@@ -2,6 +2,7 @@
 
 ## 1.1 Purpose
 
+System Manual is prepared to describe the system for both web an mobile, including, system requirements, system architecture, database structure, application configurations and much more deep dive information to system itself.
 
 # 2 System Architecture
 
