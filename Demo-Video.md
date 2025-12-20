@@ -3,5 +3,27 @@
 ### Mobile demo
 * [https://drive.google.com/file/d/1-k_mb2vfE9-6XmzvRf_2ZbHI4KMCLfN4/view?usp=sharing](https://drive.google.com/file/d/1-k_mb2vfE9-6XmzvRf_2ZbHI4KMCLfN4/view?usp=sharing)
 
-### Esra Individual Report
-* [Individual Report Esra](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Demo-video/individual-Report-Esra)
+# Esra Individual Report
+
+## Development Contributions
+
+| Requirement Number | Description | Issue Link | PR Link or Commit Link | Unit Test Targets | 
+|--------------------|-------------|------------|---------|-------------------|
+| [1.1](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/RequirementsSpecification)                  | The goal of this task is to create a fully functional registration screen where users can sign up by providing their personal details           | [#24](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/24)          | [PR#26](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/26)       | [handled in issue #32](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/32)                 |
+| [1.1](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/RequirementsSpecification)                  | The purpose of this task is to develop a functional and user-friendly login screen that allows users to securely access their accounts           | [#25](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/25)          | [PR#33](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/33)       | [handled in issue #32](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/32)                 |
+| [1.1](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/RequirementsSpecification)                  | The Login and Register functionalities form the foundation of the Android application’s authentication system.This task involves creating and executing comprehensive unit tests to validate input handling, API integration, error messages, and navigation flows           | [#32](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/32)          | [Commit#bc58e45](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/commit/bc58e452f10afd3443f4d784e2c15fa8dff161ee)       | input validation, page navigations, blank or empty inputs                |
+| [1.3](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/RequirementsSpecification)                  | This task involves implementing a sample graph UI view for the Space Page using dummy data. The view will display nodes and edges to represent sample relationships (e.g., between users, spaces, or topics). The purpose is to provide a visual preview of the final graph structure and layout before real data integration           | [#57](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/57)          | [Commit#525bef9](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/commit/525bef91e152a2370ca2fea31b6ebcb6d54994f0)       | -                 |
+| [1.3.1](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/RequirementsSpecification)                  | The main objective of this task is to create the required Space Creation page and ensure successful navigation between pages           | [#79](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/79)          | [PR#88](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/88)       | -               |
+| [1.3.1](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/RequirementsSpecification)                  | The Space Creation flow from the existing web application needs to be fully integrated into the mobile application. While the UI components and navigation are already defined, this task focuses on connecting the frontend UI to the existing backend endpoints, enabling a fully functional Space Creation feature           | [#80](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/80)          | [PR#95](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/95)       | retriving wikidata tag search, retrieving empty result from wikidata, empty space details inputs, api error handlings, button functionalities, creating spcae with multiple or no tags                  |
+| [1.3](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/RequirementsSpecification)                  | A new Space Details Screen needs to be created in the mobile application to display detailed information about a selected space. This page will present the space’s core information, allow navigation to related sections, and manage discussion threads with pagination and comment interactions           | [#81](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/81)          | [PR#84](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/84)       | -                 |
+| -                  | 5           | 5          | 5       | 5                 |
+| -                  | 5           | 5          | 5       | 5                 |
+| -                  | 5           | 5          | 5       | 5                 |
+| -                  | 5           | 5          | 5       | 5                 |
+| -                  | 5           | 5          | 5       | 5                 |
+| -                  | 5           | 5          | 5       | 5                 |
+| -                  | 5           | 5          | 5       | 5                 |
+| -                  | 5           | 5          | 5       | 5                 |
+| -                  | 5           | 5          | 5       | 5                 |
+| -                  | 5           | 5          | 5       | 5                 |
+| -                  | 5           | 5          | 5       | 5                 |
