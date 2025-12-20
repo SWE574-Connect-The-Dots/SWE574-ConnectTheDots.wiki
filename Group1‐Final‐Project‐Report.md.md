@@ -6346,6 +6346,7 @@ this report.
 **Name:** Mehmet Yusuf Bayam
 
 **Signature** 
+<img width="260" height="100" alt="resim" src="https://github.com/user-attachments/assets/35f552c1-4b0b-42e6-a489-137b94ca617d" />
 
 
 # Individual Contributions - Gamze
@@ -6736,4 +6737,6 @@ Related to the submission of all the project deliverables for the SWE574 Fall 20
 **Name:** Gamze Güneri
 
 **Signature** 
+<img width="310" height="150" alt="resim" src="https://github.com/user-attachments/assets/535d88ae-5ee1-4033-a1c9-85f2922806a8" />
+
 
