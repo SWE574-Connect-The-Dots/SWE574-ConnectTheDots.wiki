@@ -98,6 +98,7 @@ Deployment: 13.60.88.202:3000
 
 # Honor Codes
 A declaration that all work in the project you submit is performed by yourself...
+<img width="715" height="357" alt="Ekran görüntüsü 2025-12-20 233524" src="https://github.com/user-attachments/assets/b66ad806-2d04-45fb-a12d-66b22bc8b8a6" />
 
 ---
 
@@ -5760,4 +5761,232 @@ Geolocation Implementation and Map Visualization :
 
 Issue : [#113](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/113)
 
+# Batuhan Individual Contribution 
+
+## Executive Summary
+My contributions span three core areas:
+
+- **A) Research & Specification (Accessibility / WCAG / W3C / AS2):** I translated SRS accessibility requirements into implementable engineering guidance, focusing on WCAG contrast/color-use rules and W3C patterns for activity streams (AS2 data model + ARIA feed presentation). This work informed both UI consistency and activity stream implementation choices.
+- **B) Implementation (Theme + Activity Stream End-to-End):**
+  - **B1:** Implemented and refactored a WCAG-oriented global color theme approach (reducing hard-coded styling, improving maintainability via variables/DRY).
+  - **B2:** Delivered an end-to-end Activity Stream foundation (AS2-like activity recording + endpoint + UI + tests) and incorporated code review feedback to improve correctness.
+- **C) Implementation (Advanced Search Backend API):** Implemented a structured backend API for advanced search within a space, which later evolved into a different approach after instructor feedback.
+
+**All referenced artifacts (issues/PRs/wiki/docs/tests) are linked throughout and summarized in tables at the end.**
+
+---
+
+# A) Research & Specification — Accessibility (Color Blindness + WCAG/W3C + Activity Stream)
+
+## Related requirements (SRS RQ-2.4 Accessibility)
+Focused primarily on:
+- **2.4.3** The system shall provide an activity stream in compliance with W3C standards.
+- **2.4.4** The system shall present content in a format that is accessible and easily distinguishable for users with color vision deficiency.
+- Plus WCAG 2.1/2.2 guidance supporting contrast and “use of color”.
+
+## Brief description
+- Researched and documented WCAG requirements as **implementable thresholds**:
+  - **WCAG 2.2 — 1.4.3 (AA) Contrast (Minimum)**: normal text ≥ 4.5:1, large text ≥ 3:1.
+  - **WCAG 2.1 — 1.4.11 (AA) Non-Text Contrast**: UI components (borders, focus rings, meaningful icons) ≥ 3:1.
+  - **WCAG — 1.4.1 (A) Use of Color**: information must not be conveyed by color alone (must include non-color cues such as icons/text/patterns).
+- Produced a **color-blind-friendly palette research and testing approach**, including listing tools/methods for verifying accessibility.
+- Defined Activity Stream in two layers:
+  - **Data layer:** ActivityStreams 2.0 (AS2)-compatible event representation.
+  - **Presentation layer:** WAI-ARIA feed pattern guidance (role="feed" and role="article") for accessible display.
+
+## Related issues
+- **#11** Specify and document detailed accessibility features in compliance with W3C standards (SRS 2.4.3–2.4.7)  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/11
+- **#20** Research color palettes and visual elements for color blindness accessibility (WCAG 2.1)  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/20
+
+## URLs to relevant content
+- Wiki — **ColorBlindnessResearch**  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/ColorBlindnessResearch
+- Wiki — **ColorPalettesVisualElements** (project-wide palette & visual elements reference)  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/ColorPalettesVisualElements
+- CM1 Report (Google Doc) — **“W3C Research”** section  
+  https://docs.google.com/document/d/1lAZA7_YY-vgzgnV3AXV0md7P0MZWCBHrzz-1k3R0wc0/edit?tab=t.0#heading=h.k5bh05shkyrl
+
+## Challenges
+- Converting broad WCAG/W3C guidance into **developer-ready rules** (thresholds + component-level implications).
+- Ensuring “use of color” requirements are **practically enforceable** across UI patterns (errors/success/warnings, node legends).
+- Designing Activity Stream as both a **portable data model (AS2)** and an **accessible UI pattern (ARIA feed)**.
+
+---
+
+# B) Implementation — Theme + Activity Stream (End-to-End)
+
+## B1) Global Color Palette / Theme — WCAG-oriented implementation & DRY refactor
+
+### Related requirement
+- Supports **RQ-2.4.4** (color vision deficiency accessibility) and aligns with WCAG contrast guidance used throughout the UI.
+
+### Brief description
+- Contributed to implementing a consistent, accessibility-aware theme across the app.
+- Incorporated review feedback to avoid hard-coded colors and to use a maintainable variable-driven approach.
+- Addressed workflow correctness (branch naming) based on teammate feedback and re-aligned with the documented development workflow.
+
+### Related issue
+- **#30** Implement a WCAG-compliant color theme applied globally and switchable  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/30
+
+### Related PRs / references
+- **PR #40** (workflow/branch naming correction + styling changes driven by review feedback)  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/40
+- **PR #61** Color palette implementation for web refactored for DRY code  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/61
+- Development workflow reference  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/DevelopmentWorkflow
+- Design reference (palette/visual elements)  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/ColorPalettesVisualElements
+
+### Review / communication outcome 
+- PR #40 included feedback to (1) follow workflow branch naming and (2) avoid hard-coded colors; I corrected my approach accordingly in subsequent work.  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/40
+
+---
+
+## B2) Activity Stream — AS2-like recording + feed endpoint + UI (+ tests)
+
+### Related requirement
+- Directly implements **RQ-2.4.3** (W3C-compliant activity stream) via an AS2-like model and ActivityStreams response structure.
+
+### Brief description
+- Implemented a backend foundation where each mutation (spaces, nodes, edges, discussions, reactions, snapshots) records an **AS2-like activity row**.
+- Added the **GET /activity-stream** endpoint returning an ActivityStreams-compatible collection page with filters and pagination.
+- Implemented the frontend Activity Stream UI component and styles and ensured test coverage exists in the PR files.
+- Incorporated code review feedback regarding correctness (timing/order of activity creation around destructive operations).
+
+### Related issues
+- **#137** Implement ActivityStreams 2.0 Recording Mechanism  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/137
+- **#139** Implement Activity Feed Endpoint  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/139
+- **#140** Implement UI for Activity Feed  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/140
+
+### Related PRs
+- **PR #141** Adds an ActivityStreams 2.0–compatible “outbox” recording backend mutations  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/141
+- **PR #150** Feature/137 as2 recording mechanism (includes fixes based on review feedback)  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/150
+- **PR #155** Activity feed endpoint (`GET /activity-stream`) with filters + pagination, ActivityStreams OrderedCollectionPage response  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/155
+- **PR #166** Add Activity Stream component and related styles, implement activity  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/166
+
+### Tests
+- Tests are available in PR #166 files (diff link):  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/166/files#diff-7bfbc7cec0b1920a351bb77d45366414e8e869f3198dd29624cdc846f61b8073
+
+### Code review (received) — what changed as a result
+- In PR #141/#150 discussion, **Yusuf** raised a correctness concern about recording deletion activity in a way that might produce an activity record even if deletion fails; I updated the implementation accordingly in the follow-up work.  
+  Fix PR: https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/150
+
+### Challenges (concrete)
+- Preserving ActivityStreams semantics while implementing practical filters/pagination in a maintainable API design (PR #155).
+- Ensuring activity recording correctness around destructive operations (review-driven fix captured in PR #150).
+- Keeping the UI implementation consistent with theme/styling constraints and testable behavior (PR #166 + linked tests).
+
+---
+
+# C) Advanced Search Backend API (Feature later evolved after instructor feedback and this version wasn't used)
+
+## Related issue
+- **#180** Implement Advanced Search for Space Backend&Frontend  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/180
+
+## Brief description
+Although the overall feature later evolved into a different version after instructor feedback (towards a Neo4j-based approach), I implemented the backend API version described in #180:
+- Support structured multi-condition queries using property–value pairs and logical operators (AND/OR).
+- Filter nodes by properties and exact-match values.
+- Return a list of matching nodes with summary fields suitable for preview.
+- Consider performance for larger spaces and handle empty queries gracefully.
+- Provide test coverage scenarios as described in the issue (single condition, AND, OR, invalid input).
+
+## Related PR
+- **PR #182** Feature/180 advanced search feature (backend implementation)  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/182
+
+## Challenges (concrete)
+- Designing a query format that supports AND/OR combinations while keeping server-side validation strict enough to reject malformed constraints.
+- Balancing response payload size (preview-friendly fields) with usability and performance.
+
+---
+
+# Other — Additional Contributions 
+
+## 1) Interactive Activity Stream Navigation (Dynamic Activity Stream)
+**Context:** The activity streams on Home and Space pages were not interactive; mentioned users and nodes were not clickable.  
+**Work delivered:** Implemented clickable navigation for:
+- Actors/users → `/profile/:username`
+- Node mentions in multiple formats (Node:123, node:123, quoted labels, “reported X”, edge source/target)
+- Home → navigate to correct space and auto-open node card via `?nodeId=...`
+- SpaceDetails → open node detail modal directly
+- Styling updated to use CSS variables and accessible focus/hover behaviors
+
+- **Issue #228** Dynamic activity stream implemented  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/228
+- **PR #229** Dynamic activity stream implemented  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/229
+
+## 2) Voting Ability on Discussion (Web App)
+- **Issue #82** Voting Ability on Discussion (Web App)  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/82
+- **PR #83** Voting ability feature on Web space discussion added  
+  https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/83
+
+---
+
+# Screenshots
+Previous version of search:
+<img width="825" height="878" alt="Ekran görüntüsü 2025-12-20 233057" src="https://github.com/user-attachments/assets/436ad897-e6d6-40b7-be56-7de33fe8c787" />
+
+Activity stream Space:
+<img width="1764" height="874" alt="Ekran görüntüsü 2025-12-20 232737" src="https://github.com/user-attachments/assets/714fcf47-f29a-461c-935e-6c44a3fe07c3" />
+
+Activity Stream Main Page:
+<img width="1764" height="874" alt="Ekran görüntüsü 2025-12-20 232737" src="https://github.com/user-attachments/assets/07a3a67f-c5ed-4796-856e-5bee37758da3" />
+
+Vote:
+<img width="314" height="539" alt="Ekran görüntüsü 2025-12-20 233828" src="https://github.com/user-attachments/assets/9b95d7da-dbc4-45a3-8730-40fa3632df98" />
+
+---
+
+# Tables
+
+## Pull Requests
+| PR | Title / Contribution | URL |
+|---:|---|---|
+| #40 | Workflow/branch correction + theme-related changes driven by review feedback | https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/40 |
+| #61 | Color palette implementation for web refactored for DRY code | https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/61 |
+| #141 | ActivityStreams 2.0–compatible “outbox” (backend activity recording foundation) | https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/141 |
+| #150 | Feature/137 as2 recording mechanism (review-driven correctness improvements) | https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/150 |
+| #155 | Activity feed endpoint `GET /activity-stream` (AS OrderedCollectionPage + filters + pagination) | https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/155 |
+| #166 | UI for Activity Feed: component + styles (+ tests in PR files) | https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/166 |
+| #182 | Feature/180 advanced search backend implementation | https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/182 |
+| #229 | Dynamic activity stream: clickable actors + node mentions + CSS variable styling | https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/229 |
+| #83 | Voting ability feature on web space discussion | https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/pull/83 |
+
+## Issues 
+| Issue | Title | URL |
+|---:|---|---|
+| #11 | Specify and document detailed accessibility features in compliance with W3C standards (SRS 2.4.3–2.4.7) | https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/11 |
+| #20 | Research color palettes and visual elements for color blindness accessibility | https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/20 |
+| #30 | Implement a WCAG-compliant global color theme (switchable) | https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/30 |
+| #137 | Implement ActivityStreams 2.0 Recording Mechanism | https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/137 |
+| #139 | Implement Activity Feed Endpoint | https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/139 |
+| #140 | Implement UI for Activity Feed | https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/140 |
+| #180 | Implement Advanced Search for Space Backend&Frontend | https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/180 |
+| #228 | Dynamic activity stream implemented | https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/228 |
+| #82 | Voting Ability on Discussion (Web App) | https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/82 |
+
+---
+
+# Documentation Links (for quick reference)
+- ColorBlindnessResearch (Wiki): https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/ColorBlindnessResearch
+- ColorPalettesVisualElements (Wiki): https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/ColorPalettesVisualElements
+- DevelopmentWorkflow (Wiki): https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/DevelopmentWorkflow
+- CM1 Report “W3C Research” (Google Doc): https://docs.google.com/document/d/1lAZA7_YY-vgzgnV3AXV0md7P0MZWCBHrzz-1k3R0wc0/edit?tab=t.0#heading=h.k5bh05shkyrl
 
