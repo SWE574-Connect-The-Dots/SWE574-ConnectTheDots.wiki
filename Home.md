@@ -84,6 +84,8 @@ Welcome to the SWE574-ConnectTheDots wiki!
 
 [User Manual - Archive](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/User-Manual-%E2%80%90-Archive)
 
+[User Manual - Map](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/User-Manual-%E2%80%90-Map)
+
 [Test Cases - Mobile](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Test-Cases-%E2%80%90-Mobile)
 
 [Search // Manual Test Cases](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Search-Test-Cases)
