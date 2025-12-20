@@ -85,3 +85,5 @@ Welcome to the SWE574-ConnectTheDots wiki!
 [Test Cases](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Test-Cases)
 
 [Search // Manual Test Cases](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/Search-Test-Cases)
+
+[User Manual ‐ Create Delete Space, AI summary, Graph Filter, Graph View](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/User-Manual-%E2%80%90-Create-Delete-Space,-AI-summary,-Graph-Filter,-Graph-View)
