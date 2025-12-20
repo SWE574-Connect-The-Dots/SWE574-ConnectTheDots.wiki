@@ -75,7 +75,7 @@ From the "Reason for report" dropdown, select one of the following:
 2.7 The modal will automatically close after 1.5 seconds.
 
 
-## 3. Reporting a Discussion Commnet
+## 3. Reporting a Node
 
 3.1 Navigate to the space containing the node.
 
@@ -110,3 +110,33 @@ From the "Reason for report" dropdown, select one of the following:
 3.7 Wait for the confirmation message: "Thank you for your report. We will review it shortly."
 
 3.8 The modal will automatically close after 1.5 seconds.
+
+
+## 4. Reporting a Node
+
+4.1 Navigate to the user's profile page by clicking their username in the space or from the activity stream.
+
+4.2 Locate the "Report Profile" button on the profile page.
+
+A report modal will appear with the following information:
+
+* profile: user's name
+
+* reason for report: drop down list
+
+From the "Reason for report" dropdown, select one of the following:
+* Commons:
+* * Inappropriate content
+* * Misinformation
+* * Spam
+* * Harassment
+* * Other
+* User-Specifics:
+* * Fake account
+* * Impersonation
+
+4.3 Click "Submit Report" to submit your report.
+
+4.4 Wait for the confirmation message: "Thank you for your report. We will review it shortly."
+
+4.5 The modal will automatically close after 1.5 seconds.
