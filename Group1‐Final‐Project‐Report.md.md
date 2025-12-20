@@ -207,10 +207,331 @@ Graph & search: Adding node/edge in Space (via Wikidata), node/edge properties, 
 
 # Software Requirements Specifications
 
+### **Purpose**
+
+The purpose of this document is to present a detailed description of the “Connect The Dots” project. This document will explain the purpose, scope, boundaries, and features of the system. It contains the answers to questions such as what the system will do, how the system should react to external stimuli, and under which constraints the system should operate. This document is intended for both the stakeholders and developers of the system.
+
+### **Scope of The Project**
+
+The aim of this project is to provide an environment for users to study, research, gain, and share knowledge in a collaborative manner. Users will be able to create, contribute, and have discussions on any topic they are interested in. This project will provide data visualization of related discussion items in a connected manner.
+
+### **Glossary**
+
+- **Regular User**: A standard user who can create and participate in collaboration spaces.
+- **Moderator User**: A privileged user who can modify or remove inappropriate content within a specific, assigned space.
+- **Admin User**: A privileged user with the ability to manage spaces, discussions, and user-generated content across the entire system.
+- **Space**: A collaborative environment where users can add nodes, create discussions, and interact.
+- **Graph Visualization**: A visual representation of nodes and edges within a collaboration space.
+- **Discussion**: A threaded conversation within a space where users can post, reply, and vote.
+- **Node**: A graphical element in a space representing a concept, idea, or piece of information.
+- **Edge**: A connection between two nodes, representing relationships in the graphical visualization.
+- **Tag**: Keywords assigned to spaces for categorization and searchability.
+- **Search**: A functionality allowing users to find spaces by title/tags and other users by username.
+- **Report**: A functionality allowing users to flag inappropriate content for moderators to check.
+- **Analytics**: A functionality collects and visualizes application data to provide insights for admins and moderators.
+- **Wikidata**: An external structured knowledge base integrated as a data source for the system.
+
+---
+
+### **1. Functional Requirements**
+
+### **1.1. Registration And Login**
+
+- 1.1.1. Users shall be able to register to the system with a unique e-mail, unique username, and password.
+- 1.1.2. As part of the registration, users shall be required to provide their profession/work title and their current location.
+- 1.1.3. The system shall capture location data in a structured GeoLocation format (e.g., latitude, longitude, or standardized place name).
+- 1.1.4. The system shall require users to confirm they are over 18 years old via a mandatory checkbox.
+- 1.1.5. Users shall be able to log in using their e-mail and password.
+
+### **1.2. Authorization**
+
+- 1.2.1. There shall be three types of user roles in the system: System Admin, Moderator, and Regular User.
+- 1.2.2. A Regular User is a standard user who can create spaces, join spaces, and contribute content.
+- 1.2.3. A Moderator is a role assigned on a per-space basis. A user can be a Moderator in one space and a Regular User in another.
+- 1.2.4. A Moderator shall have all the privileges of a Regular User within their assigned space, plus the ability to archive nodes, discussions, and comments within that space.
+- 1.2.5. A System Admin shall have universal privileges across the entire system, including all abilities of a Regular User and a Moderator in any space.
+- 1.2.6. The creator of a space will be automatically assigned as Moderator by the system and shall be able to assign or revoke the Moderator role to any other collaborator within that space.
+- 1.2.7. When a Moderator archives content, the system shall require them to provide a brief justification for the action.
+- 1.2.8. A System Admin shall be able to archive any content (spaces, nodes, comments) or remove users from the system. This action will function as a "soft delete," making the content invisible to users but restorable from the back-office.
+- 1.2.9. A System Admin shall be able to restore previously archived content, making it visible within the system again.
+- 1.2.10. A System Admin shall be able to manage any user's role (e.g., promote a user to be another System Admin) from the back-office.
+- 1.2.11. The system shall provide a back-office dashboard for Admins to manage users, roles, and review archived or reported content.
+- 1.2.11. The system shall allow administrators to view comprehensive application analytics data, including user activity, content trends, and performance metrics, while moderators shall only be able to view analytics specific to the spaces they moderate.
+
+
+### **1.3. Collaboration Spaces**
+
+- 1.3.1. A user shall be able to create spaces by providing a title, description, and tags.
+- 1.3.2. A user shall be able to join existing spaces as a collaborator.
+- 1.3.3. Within the discussion area of a space, a collaborator shall be able to propose merging their space with another similar space.
+- 1.3.4. When two spaces are merged, the discussion threads from both spaces shall be combined and displayed in a single, chronologically sorted thread.
+- 1.3.5. A user shall be able to reply to discussions in a joined space.
+- 1.3.6. A space shall have a title, graphical visualization, and discussion area.
+- 1.3.7. A space shall have tags to make it easier for users to categorize, search, and find spaces.
+- 1.3.8. The system shall store discussions with version history.
+- 1.3.9. The system shall display an In-Space Activity Stream within each space, listing key events relevant to that space in reverse chronological order.
+- 1.3.10. The In-Space Activity Stream shall log, at a minimum, the following event types:
+    - A new collaborator joining the space.
+    - A new node being added.
+    - A new edge (connection) being created.
+    - A new discussion comment being posted.
+    - A space being formed from a merge, naming the source spaces.
+- 1.3.11. The system shall display the number of votes on space content.
+- 1.3.12. The user shall be able to report spaces, nodes, and user comments for inappropriate content.
+- 1.3.13. The system shall provide an informational onboarding interface within space details that explains key features and functionality of the space, including graph visualization, search capabilities, activity streams, and location features.
+- 1.3.14. The system shall display a map visualization within space details showing the geographical locations associated with nodes in the space, when location data is available.
+- 1.3.15. The system shall provide a map view for browsing and discovering spaces, displaying spaces as markers on an interactive map based on their location data.
+
+### **1.4. Graph Presentation**
+
+- 1.4.1. The system shall lay out the graphical visualization of a space which shows the relation between contents of the space by nodes and edges.
+- 1.4.2. Users shall be able to add new nodes by connecting them to existing nodes in a space.
+- 1.4.3. The system shall show a bi-directional connection between two nodes as an edge.
+- 1.4.4. The system shall show the relation property of an edge on the graph representation.
+- 1.4.5. A user shall be able to add, delete, or modify nodes in a joined space.
+- 1.4.6. A user shall be able to add or remove a connection between nodes in a joined space.
+- 1.4.7. A user shall be able to create and edit properties associated with nodes within a joined space.
+- 1.4.8. The system shall allow users to select and modify properties from available Wikidata properties when creating or editing nodes.
+- 1.4.9. The system shall group node properties by their property ids for improved organization and display.
+- 1.4.10. The system shall visually distinguish nodes by applying color coding based on their instance type groups, making it easier to identify different categories of entities in the graph.
+- 1.4.11. The system shall provide filtering functionality that allows users to filter nodes by their instance type, enabling focused exploration of specific entity categories within the graph.
+- 1.4.12. The system shall provide a full-screen mode for the space graph visualization, allowing users to view and interact with the graph in an expanded view for better visibility and navigation.
+
+### **1.5. In-Space Search**
+
+- 1.5.1. A user shall be able to search in spaces by title, description, and tags.
+- 1.5.2. The system shall apply a similarity search among nodes and edges of that space according to user input.
+- 1.5.3. A user shall be able to navigate to a node or edge result using the in-space search result.
+- 1.5.4. The system shall provide advanced search functionality within spaces that allows users to construct complex queries using node properties, edge properties and specifying relation level between queries.
+- 1.5.5. The system shall display advanced search results in a graph layout which highlights the path between results and a list of results including nodes, edges and properties.
+
+### **1.6. In-App Search**
+
+- 1.6.1. A user shall be able to search for spaces, nodes, edges, and profiles by text or keyword.
+- 1.6.2. The system shall find related content using a similarity search.
+- 1.6.3. The system shall display search results according to the matching type of content (space, node, etc.).
+- 1.6.4. A user shall be able to navigate to a profile from search results.
+- 1.6.5. A user shall be able to navigate to a space from search results.
+
+### **1.7. Browsing**
+
+- 1.7.1. A user shall be able to browse new spaces.
+- 1.7.2. A user shall be able to browse trending spaces.
+
+### **1.8. User Profile**
+
+- 1.8.1. The system shall not expose users’ sensitive information, such as their email address, on their public profile.
+- 1.8.2. The system shall show users’ application-related information such as username, age, profession, and location.
+- 1.8.3. The system shall list a user's created spaces, collaborations, and activities on their profile screen.
+- 1.8.4. A user shall be able to view other users' profile pages.
+- 1.8.5. A user shall be able to edit their own profile information.
+
+### **1.9. Discussion**
+
+- 1.9.1. The system shall display the discussion of a space in the format of an activity stream.
+- 1.9.2. Users shall be able to add comments to a discussion in a joined space.
+- 1.9.3. A user shall be able to vote up or down on discussions in a joined space.
+
+### **1.10. Analytics**
+
+- 1.10.1. The system shall provide a space-level analytics dashboard visible to the moderators.
+- 1.10.2. The space-level dashboard shall display key metrics, including collaborator activity, number of new nodes and discussions over time, and content engagement (votes, replies).
+- 1.10.3. The system shall provide a system-level analytics dashboard visible only to System Admins.
+- 1.10.4. The system-level dashboard shall display platform-wide metrics, including new user registration rates, total number of active spaces, and overall user activity trends.
+
+### **1.11. User Reputation**
+
+- 1.11.1. The system shall identify and display a "Top Contributor" label on the profiles of users who demonstrate high levels of positive engagement within a space (e.g., frequent valuable contributions, receiving upvotes, participating in discussions).
+- 1.11.2. A full user scoring and reputation system is planned for a future release and is not included in the initial version of the project.
+
+### **1.12. Main Activity Stream**
+
+- 1.12.1. The system shall display a Main Activity Stream on the application's home page.
+- 1.12.2. This stream shall aggregate and display significant public events from across the entire platform to encourage discovery.
+- 1.12.3. The Main Activity Stream shall show events such as:
+    - The creation of a new public space.
+    - A space that is rapidly gaining collaborators or content ("trending").
+    - Highly-voted discussions or significant nodes from public spaces.
+- 1.12.4. The stream shall not be cluttered with minor events (e.g., individual comments, minor node edits) unless they meet a significance threshold (like numerous upvotes).
+- 1.12.5. Each item listed in the Main Activity Stream shall be a direct link that allows the user to navigate to the corresponding space or content.
+- 1.12.6. The system shall support mentioning users in activity stream entries, allowing users to be referenced in activity summaries through clickable username links.
+- 1.12.7. When a user is mentioned in an activity stream entry, the system shall make the username clickable, enabling navigation to the mentioned user's profile.
+
+### **1.13. AI-Powered Space Summarization**
+
+- 1.13.1. The system shall provide an AI-powered summarization feature that generates comprehensive summaries of collaboration spaces.
+- 1.13.2. The AI summary shall analyze the space's graph structure, including nodes, edges, and their relationships, to provide insights about the knowledge graph.
+- 1.13.3. The AI summary shall incorporate information about the space's discussions, collaborators, and activity to provide context about collaboration and engagement.
+- 1.13.4. The system shall generate summaries that highlight key entities, relationships, patterns, and insights within the space.
+- 1.13.5. The AI summary shall be formatted in a readable markdown format with organized sections for overview, key entities, relationships, insights, and activity metrics.
+- 1.13.6. The system shall display metadata alongside the AI summary, including the number of nodes, edges, and collaborators in the space.
+
+### **1.14. Map-Based Space Discovery**
+
+- 1.14.1. The system shall provide a map view for browsing and discovering spaces based on their geographical locations.
+- 1.14.2. The map view shall display spaces as markers on an interactive map, positioned according to their location data (city, country, or coordinates).
+- 1.14.3. The system shall cluster nearby spaces on the map when multiple spaces are located in close proximity, improving map readability and performance.
+- 1.14.4. Users shall be able to click on space markers or clusters to view space details and navigate to the full space view.
+- 1.14.5. The map view shall support geocoding of spaces that have location information but lack precise coordinates, automatically converting location names to map coordinates.
+- 1.14.6. The system shall display space information in map popups, including space title, description preview, and location details.
+
+---
+
+### **2. Non-functional Requirements**
+
+### **2.1. Performance**
+
+- 2.1.1. The system should have a responsive UI to support using the project on mobile devices.
+- 2.1.2. Page load times for typical spaces shall be under 3 seconds.
+
+### **2.2. Reliability**
+
+- 2.2.1. The system shall ensure 99.9% uptime.
+
+### **2.3. Security**
+
+- 2.3.1. All user passwords shall be securely hashed using a modern algorithm (e.g., bcrypt).
+- 2.3.2. All personally identifiable information (PII), such as user emails, shall be encrypted at rest.
+- 2.3.3. The system shall use HTTPS for all client-server communication.
+
+### **2.4. Accessibility**
+
+- 2.4.1. The system shall have English as the main language.
+- 2.4.2. The system shall have localization for different languages.
+- 2.4.3. The system shall provide an activity stream in compliance with W3C standards.
+- 2.4.4. The system shall present content in a format that is accessible and easily distinguishable for users with color vision deficiency.
+- 2.4.5. The system shall allow users to customize font and content size to enhance readability and usability.
+- 2.4.6. The system shall support speech-to-text input for core content creation, including adding new nodes, creating connections (edges) between nodes, and posting comments in discussions.
+- 2.4.7. The system shall include audible feedback functionality that reads on-screen content aloud, enabling users with visual impairments to interact with the interface through audio output.
+
+---
+
+### **3. System Architecture**
+
+### **3.1. Architecture**
+
+- 3.1.1. The system shall be available as a web & Android application.
+- 3.1.2. The system shall have a backend with Django Python or Spring Boot Java.
+- 3.1.3. The system shall use a relational database, PostgreSQL, to store data such as users, spaces, and discussions.
+- 3.1.4. The system shall have two different deployment environments: one for development & testing and one for production.
+- 3.1.5. The system shall be deployed on an AWS EC2 Instance.
+- 3.1.6. The system for the Android client shall be distributed as an APK through Firebase App Distribution.
+
+### **3.2. Integration**
+
+- 3.2.1. The system shall utilize Wikidata as a data source.
 ---
 
 # Status of the Project
-Status of your project...
+
+
+Functional Requirement | Description | Backend | Web | Mobile
+-- | -- | -- | -- | --
+1.1. Registration And Login |   |   |   |  
+1.1.1 | Register with a unique e-mail, username, and password. | Done ✅ | Done ✅ | Done ✅
+1.1.2 | Provide profession/work title and current location during registration. | Done ✅ | Done ✅ | Done ✅
+1.1.3 | Capture location data in a structured GeoLocation format. | Done ✅ | Done ✅ | Done ✅
+1.1.4 | Require users to confirm they are over 18 via a checkbox. | Done ✅ | Done ✅ | Done ✅
+1.1.5 | Log in using e-mail and password. | Done ✅ | Done ✅ | Done ✅
+1.2. Authorization |   |   |   |  
+1.2.1 | Three user roles: System Admin, Moderator, and Regular User. | Done ✅ | N/A | N/A
+1.2.2 | Regular Users can create, join, and contribute to spaces. | Done ✅ | Done ✅ | Done ✅
+1.2.3 | The moderator role is assigned on a per-space basis. | Done ✅ | Done ✅ | Done ✅
+1.2.4 | Moderators can archive content within their assigned space. | Done ✅ | Done ✅ | N/A
+1.2.5 | System Admin has universal privileges across the system. | Done ✅ | Done ✅ | N/A
+1.2.6 | The creator of a space is automatically assigned as Moderator. | Done ✅ | N/A | N/A
+1.2.7 | Moderators must provide a justification when archiving content. | Not Done | Not Done | Not Done
+1.2.8 | System Admin can "soft delete" content and users. | Done ✅ | Done ✅ | N/A
+1.2.9 | System Admin can restore previously archived content. | Done ✅ | Done ✅ | N/A
+1.2.10 | System Admin can manage any user's role from the back-office. | Done ✅ | Done  ✅ | N/A
+1.2.11 | Back-office dashboard for Admins to manage the system. | Done ✅ | Done ✅ | N/A
+1.2.11 | Admins view comprehensive analytics, moderators view space-specific data. | Done ✅ | Done ✅ | N/A
+1.3. Collaboration Spaces |   |   |   |  
+1.3.1 | Create spaces with a title, description, and tags. | Done ✅ | Done ✅ | Done ✅
+1.3.2 | Join existing spaces as a collaborator. | Done ✅ | Done ✅ | Done ✅
+1.3.3 | Propose merging their space with another. | Not Done | Not Done | Not Done
+1.3.4 | When merged, discussion threads are combined. | Not Done | N/A | N/A
+1.3.5 | Reply to discussions in a joined space. | Done ✅ | Done ✅ | Done ✅
+1.3.6 | A space has a title, graphical visualization, and discussion area. | Done ✅ | Done ✅ | Done ✅
+1.3.7 | A space has tags for categorization and search. | Done ✅ | Done ✅ | Done ✅
+1.3.8 | Store discussions with version history. | Not Done | N/A | N/A
+1.3.9 | In-Space Activity Stream lists key events within each space. | Done ✅ | Done ✅ | In Progress
+1.3.10 | The stream logs new collaborators, nodes, edges, and discussions. | Done ✅ | Done ✅ | In Progress
+1.3.11 | Display the number of votes on space content. | Done ✅ | Done ✅ | Done ✅
+1.3.12 | Report spaces, nodes, and comments for inappropriate content. | Done ✅ | Done ✅ | Done ✅
+1.3.13 | Onboarding info in space details | N/A | Done ✅ | N/A
+1.3.14 | Map visualization in space detail | Done ✅ | Done ✅ | N/A
+1.3.15 | Map visualization for spaces in home page | Done ✅ | Done ✅ | N/A
+1.4. Graph Presentation |   |   |   |  
+1.4.1 | Graphical visualization of nodes and edges in a space. | Done ✅ | Done ✅ | Done ✅
+1.4.2 | Add new nodes by connecting them to existing nodes. | Done ✅ | Done ✅ | Done ✅
+1.4.3 | Show a bi-directional connection between two nodes as an edge. | Done ✅ | Done ✅ | Done ✅
+1.4.4 | Show the relation property of an edge on the graph. | Done ✅ | Done ✅ | Done ✅
+1.4.5 | Add, delete, or modify nodes in a joined space. | Done ✅ | Done ✅ | Done ✅
+1.4.6 | Add or remove a connection between nodes. | Done ✅ | Done ✅ | Done ✅
+1.4.7 | Add or edit Wikidata properties during Node creation | Done ✅ | Done ✅ | Done ✅
+1.4.8 | System shall allow modification of properties | Done ✅ | Done ✅ | Done ✅
+1.4.9 | Group properties with same id in node details & node creation | Done ✅ | Done ✅ | Done ✅
+1.4.10 | Color distinguish nodes by instance type | Done ✅ | Done ✅ | N/A
+1.4.11 | Filter nodes & highlight in space graph by instance type | Done ✅ | Done ✅ | N/A
+1.4.12 | Space graph should support fullscreen mode | N/A | Done ✅ | N/A
+1.5. In-Space Search |   |   |   |  
+1.5.1 | Search in spaces by node title, node property, node property value and edge based on the depth | Done  ✅ | Done  ✅ | Not Done
+1.5.2 | Apply a similarity search among nodes and edges. | Not Done | N/A | N/A
+1.5.3 | Navigate to a node or edge from the in-space search result. | Done  ✅ | Done  ✅ | Not Done
+1.5.4 | System shall support advanced search with supporting queries with nodes, edges, properties and relation level | Done  ✅ | Done  ✅ | N/A
+1.5.5 | System shall support graph & list display for search results | Done  ✅ | Done  ✅ | N/A
+1.6. In-App Search |   |   |   |  
+1.6.1 | Search for spaces, nodes, edges, and profiles by text. | In Progress | Done ✅ | Done ✅
+1.6.2 | Find related content using a similarity search. | Not Done | N/A | N/A
+1.6.3 | Display search results according to the content type. | Done ✅ | Done ✅ | Done ✅
+1.6.4 | Navigate to a profile from search results. | N/A | Done ✅ | Done ✅
+1.6.5 | Navigate to a space from search results. | N/A | Done ✅ | Done ✅
+1.7. Browsing |   |   |   |  
+1.7.1 | Browse new spaces. | Done ✅ | Done ✅ | Done ✅
+1.7.2 | Browse trending spaces. | Done ✅ | Done ✅ | Done ✅
+1.8. User Profile |   |   |   |  
+1.8.1 | Do not expose users’ sensitive information on their public profile. | Done ✅ | Done ✅ | Done ✅
+1.8.2 | Show username, age, profession, and location on profiles. | Done ✅ | Done ✅ | Done ✅
+1.8.3 | List a user's created spaces, collaborations, and activities. | Done ✅ | Done ✅ | Done ✅
+1.8.4 | View other users' profile pages. | Done ✅ | Done ✅ | Done ✅
+1.8.5 | Edit your own profile information. | Done ✅ | Done ✅ | Done ✅
+1.9. Discussion |   |   |   |  
+1.9.1 | Display the discussion of a space as an activity stream. | Done ✅ | Done ✅ | Done ✅
+1.9.2 | Add comments to a discussion in a joined space. | Done ✅ | Done ✅ | Done ✅
+1.9.3 | Vote up or down on discussions. | Done ✅ | Done ✅ | Done ✅
+1.10. Analytics |   |   |   |  
+1.10.1 | The space-level analytics dashboard is visible to moderators. | Done ✅ | Done ✅ | N/A
+1.10.2 | The dashboard displays metrics on activity, content, and engagement. | Done ✅ | Done ✅ | N/A
+1.10.3 | System-level analytics dashboard is visible only to System Admins. | Done ✅ | Done ✅ | N/A
+1.10.4 | The dashboard displays platform-wide metrics on users and activity. | Done ✅ | Done ✅ | N/A
+1.11. User Reputation |   |   |   |  
+1.11.1 | Display a "Top Contributor" label on certain user profiles. | Display a "Top Contributor" label on certain user profiles. | Partially Done in Space Analytics | Not Done
+1.11.2 | A full user scoring and reputation system in space details. | Done ✅ | Done ✅ | Not Done
+1.12. Main Activity Stream |   |   |   |  
+1.12.1 | Display a Main Activity Stream on the home page. | Done ✅ | Done ✅ | Done ✅
+1.12.2 | The stream aggregates significant public events. | Done ✅ | N/A | N/A
+1.12.3 | The stream shows new spaces, trending spaces, and highly-voted content. | Not Done | Not Done | In Progress
+1.12.4 | The stream is not cluttered with minor events. | In Progress | N/A | N/A
+1.12.5 | Each item in the stream is a direct link to the content. | Done ✅ | Done ✅ | Not Done
+1.12.6 | Support mentioning users in activity stream items | Done ✅ | Done ✅ | Not Done
+1.12.7 | System shall support navigation to user profile from activity stream item | Done ✅ | Done ✅ | Not Done
+1.13. AI Summary of Space |   |   |   |  
+1.13.1 | System shall support AI summary feature | Done ✅ | Done ✅ | N/A
+1.13.2 | AI summary shall analyze graph structure, nodes, edges and their relations | Done ✅ | Done ✅ | Not Done
+1.13.3 | AI summary shall analyze discussions, collaborators, analytics of space | Done ✅ | Done ✅ | Not Done
+1.13.4 | System shall generate summaries that highlight key nodes, relations and insights | Done ✅ | Done ✅ | Not Done
+1.13.5 | System shall support summary in Markdown format with sections | Done ✅ | Done ✅ | Not Done
+1.13.6 | System shall include metadata metrics and statistics alongside summary | Done ✅ | Done ✅ | Not Done
+1.14. Map Based Discovery |   |   |   |  
+1.14.1 | The system shall provide a map view for browsing and discovering spaces | Done ✅ | Done ✅ | N/A
+1.14.2 | The map view shall display spaces as markers on an interactive map | Done ✅ | Done ✅ | N/A
+1.14.3 | The system shall cluster nearby spaces on the map when multiple spaces are located in close proximity | N/A | Done ✅ | N/A
+1.14.4 | Users shall be able to click on space markers or clusters to view space details and navigate to the full space view | N/A | Done ✅ | N/A
+1.14.5 | The map view shall support geocoding of spaces that have location information but lack precise coordinates, automatically converting location names to map coordinates. | Done ✅ | Done ✅ | N/A
+1.14.6 | The system shall display space information in map popups, including space title, description preview, and location details. | Done ✅ | Done ✅ | N/A
+
+
 ---
 # Dockerization Status
 
@@ -2321,6 +2642,287 @@ There are 304 unit test for mobile application build, some of them can be found 
 ## Manual Tests
 
 ### Web Manual Tests
+
+<h2><strong>Test Cases for Registration and Login Functionality</strong></h2>
+<h3><strong>Test Scenario 1.1.1: Users shall be able to register to the system with a unique e-mail, unique username, and password.</strong></h3>
+
+Step | Instructions | Expected | Result | Notes
+-- | -- | -- | -- | --
+1 | Navigate to the application homepage | Registration page is accessible | Pass ✅ | Verify page loads correctly
+2 | Click on "Register" button at the bottom | Registration form is displayed | Pass ✅ | Form should show all required fields
+3 | Enter a unique username: "testuser123" | Username field accepts input | Pass ✅ | Username should be alphanumeric
+4 | Enter a unique email address: "testuser123@example.com" | Email field accepts input | Pass ✅ | Email format should be validated
+5 | Enter a password: "TestPass123!” | Password field accepts input | Pass ✅ | Password should be masked
+6 | Fill in all other required fields (profession, date of birth, location) | All fields accept input | Pass ✅ | Verify all required fields are present
+7 | Click "Register" button | Registration is successful | Pass ✅ | Success message should appear
+8 | Attempt to register with the same username | Error message displayed | Pass ✅ | Should show "A user with that username already exists."
+9 | Attempt to register with the same email | Error message displayed | Fail ❌ | Should show "Email already exists"
+10 | Attempt to register with an invalid email format | Error message displayed | Pass ✅ | Should validate email format
+
+
+<!-- notionvc: 816e0d6d-8603-4905-8337-5e94b9e3db9c -->## **Test Cases for Registration and Login Functionality**
+
+### **Test Scenario 1.1.1: Users shall be able to register to the system with a unique e-mail, unique username, and password.**
+
+| Step | Instructions | Expected | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | Navigate to the application homepage | Registration page is accessible | Pass ✅ | Verify page loads correctly |
+| 2 | Click on "Register" button at the bottom | Registration form is displayed | Pass ✅ | Form should show all required fields |
+| 3 | Enter a unique username: "testuser123" | Username field accepts input | Pass ✅ | Username should be alphanumeric |
+| 4 | Enter a unique email address: "[[testuser123@example.com](mailto:testuser123@example.com)](mailto:testuser123@example.com)" | Email field accepts input | Pass ✅ | Email format should be validated |
+| 5 | Enter a password: "TestPass123!” | Password field accepts input | Pass ✅ | Password should be masked |
+| 6 | Fill in all other required fields (profession, date of birth, location) | All fields accept input | Pass ✅ | Verify all required fields are present |
+| 7 | Click "Register" button | Registration is successful | Pass ✅ | Success message should appear |
+| 8 | Attempt to register with the same username | Error message displayed | Pass ✅ | Should show "A user with that username already exists." |
+| 9 | Attempt to register with the same email | Error message displayed | Fail ❌ | Should show "Email already exists" |
+| 10 | Attempt to register with an invalid email format | Error message displayed | Pass ✅ | Should validate email format |
+
+### **Test Scenario 1.1.2: As part of the registration, users shall be required to provide their profession/work title and their current location.**
+
+| Step | Instructions | Expected | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | Navigate to registration page | Registration form is displayed | Pass ✅ | Form should be visible |
+| 2 | Fill in username, email, and password | Fields accept input | Pass ✅ | Basic fields work correctly |
+| 3 | Leave profession field empty | Profession field is required | Pass ✅ | Field should be marked as required |
+| 4 | Leave location fields empty | Location is required | Pass ✅ | Location should be required |
+| 5 | Enter profession: "Software Engineer” | Profession field accepts input | Pass ✅ | Should accept text input |
+| 6 | Select country from dropdown | Country dropdown works | Pass ✅ | Should show list of countries |
+| 7 | Select city from dropdown | City dropdown populated based on country | Pass ✅ | Cities should load after country selection |
+| 8 | Fill all required fields including profession and location | Form submission allowed | Pass ✅ | Registration should proceed |
+
+### **Test Scenario 1.1.3: The system shall capture location data in a structured GeoLocation format (e.g., latitude, longitude, or standardized place name).**
+
+| Step | Instructions | Expected | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | Navigate to registration page | Registration form is displayed | Pass ✅ | Form should be visible |
+| 2 | Allow browser geolocation permission | System attempts to get location | Pass ✅ | Browser should prompt for permission |
+| 3 | Grant geolocation permission | Location is automatically filled | Pass ✅ | Latitude/longitude should be captured |
+| 4 | Deny geolocation permission | Manual location selection appears | Pass ✅ | Country/city dropdowns should appear |
+| 5 | Select country manually: "Turkey" | Country is selected | Pass ✅ | Country value is stored |
+| 6 | Select city manually: "Istanbul" | City is selected | Pass ✅ | City value is stored |
+| 7 | Complete registration with manual location | Location data is saved | Pass ✅ |  |
+| 8 | Complete registration with geolocation | Coordinates are saved | Pass ✅ | Latitude and longitude should be stored |
+| 9 | Check user profile after registration | Location is displayed correctly | Pass ✅ | Location should show in structured format |
+
+### **Test Scenario 1.1.5: Users shall be able to log in using their e-mail and password.**
+
+| Step | Instructions | Expected | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | Navigate to the application homepage | Homepage is displayed | Pass ✅ | Page should load correctly |
+| 2 | Click on "Login" button | Login form is displayed | Pass ✅ | Login form should appear |
+| 3 | Enter registered username: testuser123 | Username field accepts input | Pass ✅ |  |
+| 4 | Enter correct password: TestPass123! | Password field accepts input | Pass ✅ | Password should be masked |
+| 5 | Click "Login" button | User is logged in successfully | Pass ✅ | Should redirect to home page |
+| 6 | Verify user is authenticated | User session is active | Pass ✅ | Token should be stored |
+| 7 | Enter incorrect username | Error message displayed | Pass ✅ | Should show "Login failed. Please check your credentials." |
+| 8 | Enter incorrect password | Error message displayed | Pass ✅ | Should show "Login failed. Please check your credentials." |
+| 9 | Leave username field empty | Form validation error | Pass ✅ | Should show required field error |
+| 10 | Leave password field empty | Form validation error | Pass ✅ | Should show required field error |
+
+### **Test Scenario: Logout Functionality**
+
+| Step | Instructions | Expected | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | Log in to the system | User is authenticated | Pass ✅ | User should be logged in |
+| 2 | Click on username in header | Dropdown menu appears | Pass ✅ | Menu should show profile, admin (if applicable), logout |
+| 3 | Click "Logout" button | User is logged out | Pass ✅ | Should redirect to login page |
+| 4 | Verify authentication token is cleared | Token is removed | Pass ✅ | localStorage should be cleared |
+| 5 | Verify user cannot access protected pages | Access is denied | Pass ✅ | Should redirect to login |
+| 6 | Verify username is cleared from header | Username not displayed | Pass ✅ | Header should show login/register buttons |
+| 7 | Verify user role data is cleared | Role data is removed | Pass ✅ | is_staff, is_superuser should be cleared |
+| 8 | Attempt to access previous page after logout | Redirected to login | Pass ✅ | Should not allow access |
+
+### **Test Scenario 1.4.2: Users shall be able to add new nodes by connecting them to existing nodes in a space.**
+
+| Step | Instructions | Expected | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | Log in as a registered user: testuser123 | User is authenticated | Pass ✅ | User must be logged in |
+| 2 | Navigate to an existing space that user is already joined | Space details page is displayed | Pass ✅ | User should be a collaborator |
+| 3 | Verify "Add Node from Wikidata" section is visible | Section is displayed | Pass ✅ | Only visible to collaborators |
+| 4 | Enter search term in Wikidata search field: "Albert Einstein" | Search field accepts input | Pass ✅ | Should accept text input |
+| 5 | Click "Search" button | Search results are displayed | Pass ✅ | Results should appear in dropdown |
+| 6 | Select entity “Albert Einstein (German-born theoretical physicist)” from search results | Entity is selected | Pass ✅ | Entity properties should load |
+| 7 | Select properties from available list | Properties are selected | Pass ✅ | Multiple properties can be selected |
+| 8 | Select an existing node from "Connect To Node" dropdown | Node is selected | Pass ✅ | Should show all existing nodes |
+| 9 | Enter edge label: “born in” | Edge label field accepts input | Pass ✅ | Should accept text or property search |
+| 10 | Set edge direction (new → existing or existing → new) | Direction is set | Pass ✅ | Toggle button should work |
+| 11 | Click "Add Node with Edge" button | Node and edge are created | Pass ✅ | Success message should appear |
+| 12 | Verify graph refreshes | New node appears in graph | Pass ✅ | Graph should update automatically |
+| 13 | Verify edge connects new node to existing node | Edge is visible | Pass ✅ | Connection should be displayed |
+| 14 | Add node without connecting to existing node | Standalone node is created | Pass ✅ | Node should appear without edge |
+| 15 | Verify node appears in node list | Node is listed | Pass ✅ | Should appear in space node list |
+
+### **Test Scenario 1.4.5: A user shall be able to add, delete, or modify nodes in a joined space.**
+
+### **Sub-test: Adding Nodes**
+
+| Step | Instructions | Expected | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | Log in as a collaborator of a space: testuser123 | User is authenticated and has access | Pass ✅ | User must be space collaborator |
+| 2 | Navigate to space details page | Space page is displayed | Pass ✅ | Graph should be visible |
+| 3 | Add a new node following steps from 1.4.2 | Node is created | Pass ✅ | Node creation should work |
+| 4 | Verify node count increases | Node count updates | Pass ✅ | Count should increment |
+| 5 | Verify activity stream logs node addition | Activity is logged | Pass ✅ | Should show in activity stream |
+
+### **Sub-test: Modifying Nodes**
+
+| Step | Instructions | Expected | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | Click on an existing node(Michelangelo) in the graph | Node detail modal opens | Pass ✅ | Modal should display node info |
+| 2 | Verify node information is displayed | Node details are shown | Pass ✅ | Label, Wikidata ID, properties visible |
+| 3 | Expand "Edit Node Properties" section | Section expands | Pass ✅ | Available properties should load |
+| 4 | Search for a property using search box: image | Properties are filtered | Pass ✅ | Search should work in real-time |
+| 5 | Select additional properties: image | Properties are selected | Pass ✅ | Multiple properties can be selected |
+| 6 | Click "Save Properties" button | Properties are updated | Pass ✅ | Success message should appear |
+| 7 | Verify graph refreshes | Node updates in graph | Pass ✅ | Graph should reflect changes |
+| 8 | Verify updated properties appear in node details | Image property should be visible | Pass ✅ |  |
+| 9 | Edit node location | Location editing interface appears | Pass ✅ | Should allow location modification |
+| 10 | Update location fields | Location is updated | Pass ✅ | Changes should be saved |
+| 11 | Verify activity stream logs modification | Activity is logged | Pass ✅ | Should show update activity |
+
+### **Sub-test: Deleting Nodes**
+
+| Step | Instructions | Expected | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | Click on an existing node in the graph: Medici Bank node in The High Renaissance and Rivalries Within space | Node detail modal opens | Pass ✅ | Modal should display |
+| 2 | Scroll to "Danger Zone" section | Section is visible | Pass ✅ | Should be at bottom of modal |
+| 3 | Check warning message | Warning is displayed | Pass ✅ | Should explain deletion consequences |
+| 4 | Click "Delete Node" button | Button changes to "Confirm Deletion" | Pass ✅ | Two-step confirmation process |
+| 5 | Click "Click again to confirm deletion" button | Node is deleted | Pass ✅ | Success message should appear |
+| 6 | Verify node is removed from graph | Node disappears | Pass ✅ | Graph should update immediately |
+| 7 | Verify all edges connected to node are deleted | Edges are removed | Pass ✅ | Connected edges should be deleted |
+| 8 | Verify node count decreases | Node count updates | Pass ✅ | Count should decrement |
+| 9 | Verify activity stream logs deletion | Activity is logged | Pass ✅ | Should show deletion activity |
+| 10 | Attempt to delete node as non-collaborator | Access denied | Pass ✅ | Should show permission error |
+| 11 | Attempt to delete node in archived space | Operation prevented | Pass ✅ | Should show archived space error |
+
+### **Test Scenario 1.4.6: A user shall be able to add or remove a connection between nodes in a joined space.**
+
+### **Sub-test: Adding Connections (Edges)**
+
+| Step | Instructions | Expected | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | Log in as a collaborator: testuser123 | User is authenticated | Pass ✅ | User must have access |
+| 2 | Navigate to space with at least 2 nodes: Chicago Bulls History | Space page is displayed | Pass ✅ | Need multiple nodes to connect |
+| 3 | Click on a node in the graph: Bad Boys | Node detail modal opens | Pass ✅ | Modal should display |
+| 4 | Scroll to "Add Connection" section | Section is visible | Pass ✅ | Should show connection options |
+| 5 | Select a target node(Michael Jordan) from dropdown | Node is selected | Pass ✅ | Should only show unconnected nodes |
+| 6 | Set edge direction (current → selected or selected → current) | Direction is set | Pass ✅ | Toggle should work |
+| 7 | Enter or search for edge label: rival of | Edge label is set | Pass ✅ | Should accept text or property search |
+| 8 | Click "Add Connection" button | Edge is created | Pass ✅ | Success message should appear |
+| 9 | Verify edge “rival of” appears in graph | Edge is visible | Pass ✅ | Connection should be displayed |
+| 10 | Click on the edge in graph | Edge detail modal opens | Pass ✅ | Should show edge information |
+| 11 | Verify activity stream logs edge creation | Activity is logged | Pass ✅ | Should show in activity stream |
+| 12 | Attempt to create duplicate edge | Can not select same two nodes | Pass ✅ | Should prevent duplicates |
+
+### **Sub-test: Removing Connections (Edges)**
+
+| Step | Instructions | Expected | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | Click on an existing edge “rival of” in the graph “Chicago Bulls History” | Edge detail modal opens | Pass ✅ | Modal should display edge info |
+| 2 | Verify edge information is displayed | Source and target nodes shown | Pass ✅ | Should show connected nodes |
+| 3 | Scroll to "Danger Zone" section | Section is visible | Pass ✅ | Should be at bottom |
+| 4 | Check warning message | Warning is displayed “Deleting this edge will remove the connection between these nodes. This action cannot be undone.” | Pass ✅ | Should explain deletion consequences |
+| 5 | Click "Delete Edge" button | Button changes to "Click again to confirm deletion" | Pass ✅ | Two-step confirmation |
+| 6 | Click Confirm Deletion button | Edge is deleted | Pass ✅ | Success message should appear |
+| 7 | Verify edge is removed from graph | Edge disappears | Pass ✅ | Graph should update |
+| 8 | Verify nodes remain in graph | Nodes are still present | Pass ✅ | Only edge should be deleted |
+| 9 | Verify activity stream logs deletion | Activity is logged | Pass ✅ | Should show deletion activity |
+
+### **Test Scenario 1.4.7: A user shall be able to create and edit properties associated with nodes within a joined space.**
+
+| Step | Instructions | Expected | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | Click on node “Michael Jordan” in the graph “Chicago Bulls History” | Node detail modal opens | Pass ✅ | Modal should display |
+| 2 | View "Node Properties" section | Properties are displayed | Pass ✅ | Should show existing properties |
+| 3 | Verify properties are grouped by property ID | Properties are grouped | Pass ✅ | Should show grouped organization |
+| 4 | Expand "Edit Node Properties" section | Section expands | Pass ✅ | Available properties should load |
+| 5 | Search for property: date of birth | Properties are filtered | Pass ✅ | Search should filter in real-time |
+| 6 | Select property “date of birth” from available list | Property is selected | Pass ✅ | Should highlight when selected |
+| 7 | Select multiple properties | Multiple properties selected | Pass ✅ | Should allow multi-select |
+| 8 | Click "Save Properties" button | Properties are added | Pass ✅ | Success message should appear |
+| 9 | Verify new properties appear in "Node Properties" | Properties are displayed | Pass ✅ | Should show in grouped format |
+| 10 | Click delete button (×) next to “date of birth” property | Property deletion confirmation | Pass ✅ | Property should disappear |
+| 11 | Verify graph refreshes after property changes | Graph updates | Pass ✅ | Graph should reflect changes |
+| 12 | Verify activity stream logs property changes | Activity is logged | Pass ✅ | Should show update activity |
+
+### **Test Scenario 1.4.8: The system shall allow users to select and modify properties from available Wikidata properties when creating or editing nodes.**
+
+| Step | Instructions | Expected | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | Navigate to "Add Node from Wikidata" section in space “Chicago Bulls History” | Section is displayed | Pass ✅ | Should be visible to collaborators |
+| 2 | Search and select “Dennis Rodman” Wikidata entity | Entity properties load | Pass ✅ | Properties should fetch from Wikidata |
+| 3 | Verify available properties are displayed | Properties list appears | Pass ✅ | Should show all available properties |
+| 4 | Verify properties show property labels and IDs | Labels and IDs visible | Pass ✅ | Format: "Label (P###)" |
+| 5 | Verify properties show their values | Property values displayed | Pass ✅ | Should show text, numbers, or entity links |
+| 6 | Select properties “member of sports team”, “place of birth” and “country of citizenship” during node creation | Properties are selected | Pass ✅ | Multiple selection should work |
+| 7 | Create node with selected properties | Node is created with properties | Pass ✅ | Properties should be saved |
+| 8 | Click on created node | Node detail modal opens | Pass ✅ | Should show node information |
+| 9 | Verify selected properties are displayed under “Node Properties” | Properties are shown | Pass ✅ | Should match selected properties |
+| 10 | Expand "Edit Node Properties" section | Section expands | Pass ✅ | Available properties should load |
+| 11 | Verify additional Wikidata properties are available | More properties shown | Pass ✅ | Should show all Wikidata properties |
+| 12 | Select additional property “educated at” | Properties are selected | Pass ✅ | Should allow adding more |
+| 13 | Click "Save Properties" | Properties are updated | Pass ✅ | New properties should be added |
+| 14 | Verify property values are correctly formatted | Values display correctly | Pass ✅ | Text, numbers, entity links should work |
+| 15 | Verify entity property values are clickable links | Links are clickable | Pass ✅ | Should link to Wikidata pages |
+
+### **Test Scenario 1.4.9: The system shall group node properties by their property ids for improved organization and display.**
+
+| Step | Instructions | Expected | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | Click on node “Dennis Rodman” with multiple properties | Node detail modal opens | Pass ✅ | Modal should display |
+| 2 | View "Node Properties" section | Should show all added properties | Pass ✅ |  |
+| 3 | Verify properties are grouped by property ID | Properties are grouped | Pass ✅ | Same property IDs should be grouped |
+| 4 | Verify each group shows property label and ID | Group headers visible | Pass ✅ | Format: "Label (P###)" |
+| 5 | Verify multiple values for same property are grouped | Values are grouped | Pass ✅ | Same property should show all values |
+| 6 | Expand a property group | Group expands | Pass ✅ | Should show all values in group |
+| 7 | Collapse a property group | Group collapses | Pass ✅ | Should hide values |
+| 8 | View "Edit Node Properties" section | Available properties shown | Pass ✅ | Should display available properties |
+| 9 | Verify available properties are also grouped | Properties are grouped | Pass ✅ | Should use same grouping logic |
+| 10 | Verify group headers allow select/deselect all | Group selection works | Pass ✅ | Should select all values in group |
+| 11 | Select property group “field of work” | All properties in group selected: “wrestling”, “basketball”, “acting” | Pass ✅ | Should highlight all group items |
+| 12 | Verify "Select All Properties" works | All properties selected | Pass ✅ | Should select across all groups |
+
+### **Test Scenario 1.4.10: The system shall visually distinguish nodes by applying color coding based on their instance type groups.**
+
+| Step | Instructions | Expected | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | Navigate to space “The High Renaissance and Rivalries Within” with multiple nodes | Space graph is displayed | Pass ✅ | Graph should show nodes |
+| 2 | Verify nodes have different colors based on instance types | Nodes are color-coded | Pass ✅ | Different instance types should have different colors |
+| 3 | Check node with instance type "Human" | Node has specific color blue | Pass ✅ | Should match Human color scheme |
+| 4 | Check node with instance type "City" | Node has different color orange | Pass ✅ | Should match City color scheme |
+| 5 | Check node with instance type "Work" | Node has different color pink | Pass ✅ | Should match Work color scheme |
+| 6 | Click on a node | Node detail modal opens | Pass ✅ | Modal should display |
+| 7 | Verify instance type information is displayed | Instance type shown | Pass ✅ | Should show type and group |
+| 8 | Verify color matches instance type group | Color is consistent | Pass ✅ | Color should match group definition |
+| 9 | Verify color coding is accessible | Colors are distinguishable | Pass ✅ | Should work for color-blind users |
+| 10 | Check instance type legend  | Legend is displayed | Pass ✅ | Should show color mappings |
+
+### **Test Scenario 1.4.11: The system shall provide filtering functionality that allows users to filter nodes by their instance type.**
+
+| Step | Instructions | Expected | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | Navigate to space “The High Renaissance and Rivalries Within” with multiple node types | Space graph is displayed | Pass ✅ | Graph should show various node types |
+| 2 | Locate instance type filter component on left side of graph | Filter is visible | Pass ✅ | Should be accessible in UI |
+| 3 | Select "Human" instance type filter | Filter is applied and highlights only Human nodes | Pass ✅ | Should show only Human nodes |
+| 4 | Verify filtered node count is displayed | Count is shown,  “9/22 nodes" | Pass ✅ | - |
+| 5 | Select multiple instance types | Multiple filters applied | Pass ✅ | Should highlight nodes of selected types |
+| 6 | Deselect all filters | Should highlight all nodes again | Pass ✅ | - |
+| 7 | Verify graph updates dynamically | Graph refreshes, should update without page reload | Pass ✅ | - |
+| 8 | Verify edge visibility with filtered nodes | Edges adjust | Pass ✅ | Edges should connect visible nodes |
+
+### **Test Scenario 1.4.12: The system shall provide a full-screen mode for the space graph visualization.**
+
+| Step | Instructions | Expected | Result | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | Navigate to space “The High Renaissance and Rivalries Within” | Space graph is displayed | Pass ✅ | Graph should be visible |
+| 2 | Locate "Fullscreen" button | Button is visible on top right of graph | Pass ✅ | - |
+| 3 | Click "Fullscreen" button | Graph enters fullscreen mode | Pass ✅ | - |
+| 5 | Verify graph controls are accessible in fullscreen | Zoom, pan should work | Pass ✅ | - |
+| 6 | Verify nodes and edges are visible | Content is displayed, all elements should be visible | Pass ✅ | - |
+| 7 | Click "Exit Fullscreen" button | Fullscreen exits and should return to regular view | Pass ✅ | - |
+| 8 | Press Escape key | Fullscreen exits | Pass ✅ | - |
+| 10 | Verify no data is lost in fullscreen | All nodes/edges should remain | Pass ✅ | - |
 
 ### Voting
 Test Case 1: Upvote a Discussion Successfully and Verify Persistence
