@@ -385,4 +385,7 @@ Related to the submission of all the project deliverables for the SWE574 Fall 20
 - I am a student in the Software Engineering MS program at Bogazici University and am registered for SWE574 course during the Fall 2025 semester.
 - All the material that I am submitting related to my project (including but not limited to the project repository, the final project report and supplementary documents) have been exclusively prepared by myself.
 - I have prepared this material individually without the assistance of anyone else with the exception of permitted peer assistance, which I have explicitly disclosed in this report.
-Gamze Güneri
+
+**Name:** Gamze Güneri
+
+**Signature** 
