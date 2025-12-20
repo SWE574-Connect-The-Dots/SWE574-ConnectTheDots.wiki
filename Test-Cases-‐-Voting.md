@@ -1,3 +1,4 @@
+Test Case 1: Upvote a Discussion Successfully and Verify Persistence
 | Step | Expected Behavior                                             | Result   |
 |------|---------------------------------------------------------------|----------|
 | Open the application | Login screen displayed | - |
@@ -8,7 +9,7 @@
 | Check the upvote count               | Upvote count increases by 1                          | - |
 | Verify vote persistence              | Refresh page; upvote button remains highlighted      | Passed |
 
-
+Test Case 2: Upvote a Discussion When Login Fails
 | Step | Expected Behavior                                             | Result      |
 |------|---------------------------------------------------------------|-------------|
 | Open the application | Login screen displayed                        | -   |
@@ -30,6 +31,7 @@
 | Check the downvote count                     | Downvote count increases by 1                                  | Blocked  |
 | Verify vote persistence                      | Refresh page; downvote button remains highlighted              | Blocked  |
 
+Test Case 4: Downvote a Discussion Successfully and Verify Persistence
 | Step | Expected Behavior | Result |
 |------|-------------------|--------|
 | Open the application | Login screen displayed | - |
