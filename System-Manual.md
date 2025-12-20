@@ -607,3 +607,147 @@ Full System Access:
 * Access full admin dashboard
 * View all reports
 * Manage system-wide settings
+
+# 11. Deployment Guide
+## 11.1 Development Deployment
+
+```
+# Navigate to infrastructure directory
+cd infra
+
+# Start all services
+docker compose -f docker-compose.yaml up -d --build
+docker compose -f docker-compose-neo4j.yaml up -d --build
+
+# Check logs
+docker compose -f docker-compose.yaml logs -f api
+
+# Stop services
+docker compose -f docker-compose.yaml down
+docker compose -f docker-compose-neo4j.yaml down
+```
+## 11.2 Production Deployment
+
+```
+# On production server
+cd /home/ubuntu/Connect-The-Dots
+
+# Pull latest code
+git pull origin main
+
+# Copy environment file
+cp /home/ubuntu/.env backend/.env
+
+# Build and deploy
+docker compose -f infra/docker-compose.prod.yaml up -d --build
+
+# Run migrations
+docker exec <api-container-name> python manage.py migrate
+```
+
+```
+# On Neo4j server
+cd /home/ubuntu/Connect-The-Dots
+
+# Pull latest code
+git pull origin main
+
+# Copy environment file
+cp /home/ubuntu/.env backend/.env
+
+# Build and deploy
+docker compose -f infra/docker-compose-neo4j.yaml up -d --build
+
+```
+## 11.3 Automated Deployment (CI/CD)
+
+Trigger: Push to main or develop branch
+Platform: GitHub Actions
+Target: AWS EC2 instances
+Process:
+* Run tests
+* Whitelist GitHub runner IP
+* SSH into EC2
+* Pull latest code
+* Rebuild containers
+* Run migrations
+* Remove runner IP whitelist
+
+# 12. Monitoring & Analytics
+## 12.1 Grafana Dashboards
+
+Access: http://localhost:3001 (or production URL:3001)
+Credentials: admin/admin
+
+Available Dashboards:
+
+User Analytics
+
+* Daily new user registrations
+* Weekly active users
+* Monthly user growth
+* User distribution by location
+
+Space Analytics
+
+* Space creation trends
+* Most active spaces
+* Collaborator statistics
+* Discussion activity
+
+Node Analytics
+
+* Node creation over time
+* Most connected nodes
+* Graph growth metrics
+
+## 12.2 Setup Commands
+
+```
+cd infra
+python3 setup_grafana_dashboard_user.py
+python3 setup_grafana_dashboard_space.py
+python3 setup_grafana_dashboard_node.py
+python3 setup_grafana_cards_analytics.py
+```
+
+## 12.3 Application Logs
+
+```
+# View API logs
+docker logs -f <api-container-name>
+
+# View database logs
+docker logs -f <db-container-name>
+
+# View all service logs
+docker compose -f infra/docker-compose.yaml logs -f
+```
+
+## 12.4 Health Checks
+
+PostgreSQL:
+
+```
+docker exec <db-container> pg_isready -U <username>
+```
+
+Django API:
+
+```
+curl http://localhost:8000/api/
+```
+
+Frontend:
+
+```
+curl http://localhost:3000
+```
+
+Grafana:
+
+```
+curl http://localhost:3001/api/health
+```
+
+
