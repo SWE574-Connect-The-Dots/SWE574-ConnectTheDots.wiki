@@ -106,5 +106,7 @@ From the "Reason for report" dropdown, select one of the following:
 * * Unverified source
 
 3.6 Click "Submit Report" to submit your report.
+
 3.7 Wait for the confirmation message: "Thank you for your report. We will review it shortly."
+
 3.8 The modal will automatically close after 1.5 seconds.
