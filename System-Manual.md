@@ -79,6 +79,55 @@
 | Cloud Provider     | AWS EC2          | -       |
 
 
+4. System Requirements
 
+4.1 Development Environment
+
+Minimum Requirements:
+
+* CPU: 4 cores
+* RAM: 8 GB
+* Storage: 20 GB free space
+* OS: Linux, macOS, or Windows 10+
+
+Software Prerequisites:
+
+* Docker 20.10+
+* Docker Compose 1.29+
+* Git 2.30+
+* Node.js 22+ (for frontend development)
+* Python 3.13+ (for backend development)
+* Android Studio (for mobile development)
+
+4.2 Production Environment
+
+Server Specifications:
+
+* CPU: 2+ cores
+* RAM: 4 GB minimum, 8 GB recommended
+* Storage: 50 GB+ with SSD
+* Network: Stable internet connection
+
+Software Requirements:
+
+* Docker Engine 20.10+
+* Docker Compose 1.29+
+* Ubuntu 20.04+ or compatible Linux distribution
+
+4.3 Client Requirements
+
+Web Browser:
+
+* Chrome 90+
+* Firefox 88+
+* Safari 14+
+* Edge 90+
+* Mobile:
+
+Mobile: 
+
+* Android 8.0 (API 26) or higher
+* 100 MB free storage
+* Internet connection
 
 
