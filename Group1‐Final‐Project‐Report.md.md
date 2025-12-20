@@ -2195,3 +2195,58 @@ It is assumed that you are already logged in to the application for all of the s
 ---
 
 # Test Results
+## Automated Unit Tests
+### Web Testing
+There are 182 unit tests for web application build, some of them can be found at below
+<img width="917" height="723" alt="Screenshot from 2025-12-20 20-16-24" src="https://github.com/user-attachments/assets/431e9aaa-6bb2-45de-b65e-f85a3f47c21c" />
+
+### Mobile Testing
+There are 304 unit test for mobile application build, some of them can be found at below
+<img width="1790" height="880" alt="Screenshot from 2025-12-20 20-19-41" src="https://github.com/user-attachments/assets/0fcf2270-caa2-4dbb-b009-3b2357e334a4" />
+
+## Unit Test Cove
+rage Report
+| File / Module | Statements | Miss | Coverage | Missing Lines |
+|--------------|------------|------|----------|---------------|
+| api/__init__.py | 0 | 0 | 100% | - |
+| api/admin.py | 24 | 0 | 100% | - |
+| api/apps.py | 4 | 0 | 100% | - |
+| api/graph.py | 43 | 30 | 30% | 8-9, 12-19, 22-24, 27-31, 34, 37, 40-53, 56-66 |
+| api/management/__init__.py | 0 | 0 | 100% | - |
+| api/management/commands/__init__.py | 0 | 0 | 100% | - |
+| api/management/commands/fetch_missing_p31.py | 111 | 111 | 0% | 14-197 |
+| api/management/commands/migrate_to_neo4j.py | 19 | 19 | 0% | 1-37 |
+| api/migrations/0001_initial.py | 8 | 8 | 0% | 3-17 |
+| api/migrations/0002_tag_wikidata_id_tag_wikidata_label.py | 4 | 4 | 0% | 3-12 |
+| api/migrations/0003_graphsnapshot_node_edge.py | 7 | 7 | 0% | 3-16 |
+| api/migrations/0004_node_space.py | 5 | 5 | 0% | 3-13 |
+| api/migrations/0005_property.py | 5 | 5 | 0% | 3-13 |
+| api/migrations/0006_profile_bio_profile_created_at_profile_updated_at_and_more.py | 5 | 5 | 0% | 3-13 |
+| api/migrations/0007_discussion.py | 7 | 7 | 0% | 3-16 |
+| api/migrations/0008_discussionreaction.py | 6 | 6 | 0% | 1-13 |
+| api/migrations/0009_property_statement_id.py | 4 | 4 | 0% | 3-12 |
+| api/migrations/0010_remove_null_statement_ids.py | 13 | 13 | 0% | 3-27 |
+| api/migrations/0011_profile_user_type_spacemoderator.py | 6 | 6 | 0% | 3-15 |
+| api/migrations/0012_edge_wikidata_property_id.py | 4 | 4 | 0% | 3-12 |
+| api/migrations/0013_profile_latitude_profile_location_name_and_more.py | 4 | 4 | 0% | 3-12 |
+| api/migrations/0014_space_city_space_country_space_district_and_more.py | 4 | 4 | 0% | 3-12 |
+| api/migrations/0015_profile_city_profile_country.py | 4 | 4 | 0% | 3-12 |
+| api/migrations/0016_node_city_node_country_node_district_node_latitude_and_more.py | 4 | 4 | 0% | 3-12 |
+| api/migrations/0017_fix_property_statement_id_constraint.py | 4 | 4 | 0% | 3-12 |
+| api/migrations/0018_discussion_is_reported_discussion_report_count_and_more.py | 6 | 6 | 0% | 3-15 |
+| api/migrations/0019_edge_created_at_node_created_at.py | 5 | 5 | 0% | 3-13 |
+| api/migrations/0020_activity.py | 5 | 5 | 0% | 1-11 |
+| api/migrations/0021_archive_and_more.py | 46 | 46 | 0% | 3-85 |
+| api/migrations/0022_property_value_fields.py | 4 | 4 | 0% | 1-10 |
+| api/migrations/0023_edgeproperty.py | 5 | 5 | 0% | 1-11 |
+| api/migrations/0024_alter_edgeproperty_id.py | 4 | 4 | 0% | 3-12 |
+| api/migrations/0025_node_description.py | 4 | 4 | 0% | 3-12 |
+| api/models.py | 227 | 16 | 93% | 38-42, 45, 102, 106-107, 193, 204, 227-228, 271, 297, 325 |
+| api/neo4j_db.py | 195 | 128 | 34% | 24-27, 32-34, 42, 62-63, 71, 79, 93-94, 110-111, 118-129, 136-145, 161-162, 178-179, 197-424 |
+| api/permissions.py | 96 | 24 | 75% | 15, 25, 35-43, 51, 65-66, 71, 80-81, 89, 127-128, 141, 146, 148-149 |
+| api/reporting.py | 3 | 0 | 100% | - |
+| api/serializers.py | 422 | 144 | 66% | 74-111, 180-201, 206-213, 238-279, 304-307, 314, 321-337, 403-404, 427-433, 482-483, 487-488, 492-493, 498-500, 508, 511, 517-518, 523-536, 545, 550, 567, 604, 610, 618, 623, 652-653, 658-659, 664-666 |
+| api/views.py | 1720 | 731 | 58% | *multiple ranges* |
+| api/wikidata.py | 187 | 130 | 30% | 29-64, 68-82, 91-93, 103, 128, 146-147, 198-235, 240-244, 253-330, 337-400 |
+| **TOTAL** | **5081** | **1508** | **70%** | - |
+
