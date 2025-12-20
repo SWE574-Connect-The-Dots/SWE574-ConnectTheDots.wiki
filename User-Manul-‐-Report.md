@@ -143,7 +143,7 @@ From the "Reason for report" dropdown, select one of the following:
 
 # Managing Reports (Admins & Moderators -> User Type 3 and 2)
 
-1. Accessing the Reports Dashboard
+## 1. Accessing the Reports Dashboard
 
 1.1 Log in with an Admin or Moderator account.
 
