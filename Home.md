@@ -74,4 +74,6 @@ Welcome to the SWE574-ConnectTheDots wiki!
 
 [User Manual - Discussion](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/User-Manual-%E2%80%90-Discussion)
 
+[User Manual - Activity Stream](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/User-Manual-%E2%80%90-Activity-Stream)
+
 [User Manual - Mobile](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/wiki/User-Manual-%E2%80%90-Mobile)
