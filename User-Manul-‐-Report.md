@@ -144,10 +144,15 @@ From the "Reason for report" dropdown, select one of the following:
 # Managing Reports (Admins & Moderators -> User Type 3 and 2)
 
 1. Accessing the Reports Dashboard
+
 1.1 Log in with an Admin or Moderator account.
+
 1.2 Navigate to the admin dashboard by clicking the admin button in the right upper corner.
+
 1.3 Select "Admin Dashboard" from the drop down list.
+
 1.4 Select "Reports" from the left menu in the admin dashboard.
+
 1.5 The Reports Dashboard will display all open reports grouped by content.
 
 Permission Levels:
