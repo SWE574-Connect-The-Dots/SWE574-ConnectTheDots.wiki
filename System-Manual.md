@@ -662,8 +662,11 @@ docker compose -f infra/docker-compose-neo4j.yaml up -d --build
 ## 11.3 Automated Deployment (CI/CD)
 
 Trigger: Push to main or develop branch
+
 Platform: GitHub Actions
+
 Target: AWS EC2 instances
+
 Process:
 * Run tests
 * Whitelist GitHub runner IP
