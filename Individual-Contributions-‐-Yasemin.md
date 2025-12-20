@@ -185,11 +185,21 @@ Admin Dashboard (Backoffice Analytics):
 
 Issue : [#145](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/145)
 
+(Currently not working on django, can be checked from grafana) 
+
+Grafana: http://13.60.88.202:3001/dashboards
+
 Space Analytics:
+
+<img width="1813" height="1003" alt="Screenshot from 2025-12-20 23-24-01" src="https://github.com/user-attachments/assets/bafc239e-19f9-45b6-819c-d23b60cb8784" />
 
 Issue : [#121](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/121)
 
+URL: http://13.60.88.202:3000/spaces/1/analytics
 Geolocation Implementation and Map Visualization : 
+
+<img width="1818" height="980" alt="Screenshot from 2025-12-20 23-25-38" src="https://github.com/user-attachments/assets/63b3c87c-73c8-4c72-9fd1-40f96d226924" />
+
 
 Issue : [#113](https://github.com/SWE574-Connect-The-Dots/SWE574-ConnectTheDots/issues/113)
 
