@@ -22,6 +22,16 @@ Deployment:13.60.88.202:3000
 
 # Table of Content
 
+* [Honor Codes](#honor-codes)
+* [List of Deliverables](#list-of-deliverables)
+* [Application Videos](#application-videos)
+* [Demo User Information](#demo-user-information)
+* [Project Overview](#project-overiview)
+* [Software Requirements Spesifications](#software-requirements-spesifications)
+* [Status of the Project](#status-of-the-project)
+* [Design](#design)
+* [System Manual](#system-manual)
+* [Test Results](#test-results)
 ---
 
 # Honor Codes
@@ -43,7 +53,7 @@ declaration.
 
 ---
 
-# Demo user information for testing
+# Demo User Information
 
 ---
 # Project Overview
@@ -51,7 +61,7 @@ an executive summary of what was to be built and what was
 actually delivered.
 ---
 
-# Demo user information for testing
+# Demo User Information
 Demo user information I need when testing your deployed application
 ---
 
@@ -59,7 +69,7 @@ Demo user information I need when testing your deployed application
 
 ---
 
-# Status of the project
+# Status of the Project
 Status of your project: the status of each requirement (completed, not completed where
 completed means it is documented, tested, and deployed)
 ---
