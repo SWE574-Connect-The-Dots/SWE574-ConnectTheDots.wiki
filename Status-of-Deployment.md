@@ -1,4 +1,4 @@
-.# Status of Deployment
+# Status of Deployment
 
 Local: `http://0.0.0.0:3000/`
 
